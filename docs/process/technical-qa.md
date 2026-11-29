@@ -146,7 +146,7 @@ exploratorio (#296).
   población ([`final-scope.md`](final-scope.md), sección 6).
 - La corrida de la plataforma es de demostración: 20 animales, un fold y hasta 30 épocas
   ([`tests/fixtures/api/README.md`](../../tests/fixtures/api/README.md)).
-- No hay umbral de «diferencia relevante»: es una pregunta abierta para Investigación
-  ([`scenario-comparison.md`](../models/scenario-comparison.md), sección 6).
+- No hay umbral de «diferencia relevante»: Investigación decidió no fijarlo
+  ([decisión de Investigación](../research/decision_platform_open_questions.md), sección 1).
 - La ruta plantada con efecto conocido no se agregó: cambiaría el contrato DS-01
   ([`scenario-comparison.md`](../models/scenario-comparison.md), sección 6).

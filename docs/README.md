@@ -113,3 +113,4 @@
   - [Dieta y sustratos en D1: limitación declarada (#258)](research/decision_diet_substrate_D1.md)
   - [Identidad de los taxones en el grafo de D1 (#239)](research/decision_taxon_identity_D1.md)
   - [Grafo mínimo de D1 y alcance de la ruta mecanística (#256)](research/decision_minimal_graph_D1.md)
+  - [Tres preguntas abiertas de la plataforma de escenarios (29-11-2026)](research/decision_platform_open_questions.md)

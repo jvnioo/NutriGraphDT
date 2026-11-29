@@ -59,7 +59,7 @@ Los pasos S1 a S8 también están automatizados en `tests/integration/test_demo_
 | ID | Severidad | Defecto | Estado |
 |---|---|---|---|
 | P4-1 | Alta (datos erróneos) | El motor predecía con valores imposibles por definición: composición negativa, más de 1000 g/kg, dosis o edad negativas. | Corregido en #290: `ScenarioContractError`; regresión en `test_engine_rejects_physically_impossible_values`. Repetido S6. |
-| P4-2 | Media (interpretación) | Un escenario con una entrada que la corrida nunca vio (en la cohorte sintética toda la dieta es constante) salía «estimable» sin aviso. | Corregido en #290: advertencia `COVERAGE_WARNING`, que no cambia el estado (D-06 §7). Si debe dar `no_estimable` queda como pregunta abierta en `docs/architecture/api-contract.md` §8. Repetidos S3 y S5. |
+| P4-2 | Media (interpretación) | Un escenario con una entrada que la corrida nunca vio (en la cohorte sintética toda la dieta es constante) salía «estimable» sin aviso. | Corregido en #290: advertencia `COVERAGE_WARNING`, que no cambia el estado (D-06 §7). Investigación decidió que siga siendo advertencia ([decisión](../research/decision_platform_open_questions.md), sección 2). Repetidos S3 y S5. |
 | P4-3 | Baja (trazabilidad) | El `run.json` de la corrida `d1_fixture` declaraba `training_config.dataset_id = synthetic_cohort` y un `split_file` inexistente. | Corregido en #290: cada corrida registra su conjunto y su `plan.json`. Corridas regeneradas, idénticas byte a byte en checkpoint y predicciones. |
 | P4-4 | Media (despliegue) | En Streamlit Community Cloud faltaba scikit-learn, que la corrida sintética necesita: el simulador no cargaría. | Corregido en #290: `scripts/requirements.txt`. No se probó en Community Cloud. |
 

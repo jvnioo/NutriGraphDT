@@ -67,9 +67,9 @@ diferencia exactamente cero.
 
 ## 6. Lo que no se define
 
-- **Umbral de «diferencia relevante».** No hay una fuente en `docs/research/` que lo fije, así que
-  no se define. Queda como pregunta abierta para Investigación; mientras tanto se informa la
-  diferencia sin calificarla.
+- **Umbral de «diferencia relevante».** No se define: Investigación decidió no fijarlo, porque
+  no hay fuente y con datos sintéticos no tendría significado biológico. La diferencia se informa
+  con su intervalo, sin calificarla ([decisión de Investigación](../research/decision_platform_open_questions.md), sección 1).
 - **Intervalo de la diferencia.** El contrato v1 no calcula intervalos predictivos (campo
   reservado para A75); la incertidumbre de la cohorte sintética es A101-P1 (#330).
 - **Efecto esperado en las pruebas.** El alcance final (#296, sección 8) dejó para A93 decidir si
