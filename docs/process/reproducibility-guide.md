@@ -78,7 +78,7 @@ python -m pytest -m e2e -q
 ```
 
 Corre la suite E2E de la Web App (A105): abrir, elegir un escenario, simular, exportar, ver el
-grafo y la explicación, sin navegador. Debe terminar con `17 passed`.
+grafo y la explicación, sin navegador. Debe terminar con `18 passed`.
 
 Las verificaciones completas del repositorio, que exige todo PR:
 
@@ -128,8 +128,9 @@ streamlit run scripts/demo_app.py
    no hacen falta.
 2. La página de inicio muestra la **corrida activa** (`synthetic`, de
    [`configs/platform.json`](../../configs/platform.json)).
-3. En **Escenario**, elija un escenario de referencia (por ejemplo `crude-protein-270`) y
-   simúlelo.
+3. En **Escenario**, elija un escenario de referencia en **Escenario del catálogo** (por ejemplo
+   «Proteína bruta 270 g/kg», cuyo identificador es `crude-protein-270`) y pulse **Simular
+   escenario**.
 4. En **Resultados** aparecen el gráfico basal frente a intervenido, las advertencias y la
    exportación a JSON y CSV.
 5. Para cerrar la app, presione `Ctrl+C` en la terminal.
@@ -206,9 +207,9 @@ en #355:
 
 | Campo | Valor |
 |---|---|
-| Quién (célula) | |
-| Fecha | |
-| Sistema y Python | |
-| Hasta dónde llegó | |
-| Pasos que fallaron o confundieron | |
-| Corrección o Issue | |
+| Quién (célula) | Vicente Fuentes (@hirojika), sublíder de Investigación. La Web App se recorrió en Chromium con Playwright. |
+| Fecha | 29-11-2026 |
+| Sistema y Python | Linux 6.12 (Debian 13), 12 CPU, sin GPU; Python 3.13.5. Clon nuevo de `main` en `71005e5`. |
+| Hasta dónde llegó | Secciones 2 a 5 completas. Clonar 3 s; crear el entorno e instalar torch CPU y los extras ≈ 1 min 40 s; `pytest -m e2e` 18 passed (3 min); `ruff check`, `ruff format --check` y `mypy src` sin errores; `run_delivery.py --output ../delivery-out --work-dir ../delivery-work` código 0 (14 s); la app responde en 1 s. En la app: inicio con la corrida sintética, «Proteína bruta 270 g/kg» simulado como estimable, Resultados con el gráfico basal frente a intervenido, intervalo calibrado y advertencias; JSON y CSV descargados y legibles; Grafo y Explicación sin errores. `python -m pytest -q`: 3018 passed, 4 skipped (9 min). `git status` limpio al terminar. |
+| Pasos que fallaron o confundieron | 1) La sección 3 decía `17 passed`; hoy son 18. 2) El paso 5.3 nombraba `crude-protein-270`, que la app no muestra: la opción se llama «Proteína bruta 270 g/kg». Ninguno impidió avanzar. Observación fuera de la guía: el texto del botón «Reiniciar el escenario» de la barra lateral tiene muy poco contraste. |
+| Corrección o Issue | 1) y 2) corregidos en esta guía (#355). El contraste del botón queda registrado en #355 para A100 (#325). |
