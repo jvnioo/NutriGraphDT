@@ -101,8 +101,8 @@ hallazgo detiene la predicción, porque significaría que cambió algo no declar
 `COVERAGE_WARNING` no cambia el estado: D-06 §7 define `no_estimable` por las fracciones
 predichas, no por las entradas. Una predicción puede caer dentro del soporte con una entrada que
 el modelo nunca vio (en la cohorte sintética de demostración, toda la dieta es constante), y
-la advertencia lo dice. Si una entrada fuera de lo observado debe ser `no_estimable` es una
-pregunta abierta para Investigación (§8).
+la advertencia lo dice. Investigación decidió que siga siendo advertencia y no
+`no_estimable` ([decisión de Investigación](../research/decision_platform_open_questions.md), sección 2).
 
 ## 6. Uso
 
@@ -138,13 +138,14 @@ cambian la versión: el campo ya existe, es opcional y `method` es texto libre.
 
 ## 8. Preguntas abiertas y limitaciones
 
-- **Cobertura de las entradas.** ¿Una entrada fuera de lo observado en el train debe dar
-  `no_estimable`, además de la advertencia? D-06 §7 solo habla de las fracciones. Pregunta para
-  Investigación.
+- **Cobertura de las entradas.** Resuelta: una entrada fuera de lo observado en el train es
+  advertencia, no `no_estimable` ([decisión de Investigación](../research/decision_platform_open_questions.md), sección 2).
 - **Covariables de lote.** En D1, `trial_code` y `sampling_day` son entradas del modelo y por eso
   se pueden intervenir. Cambiarlas no describe una intervención nutricional; la interfaz las
-  muestra como entradas del modelo, sin más. Pregunta para Investigación: ¿se excluyen del
-  vocabulario?
+  muestra como entradas del modelo, sin más. Investigación decidió excluirlas del vocabulario
+  intervenible y mantenerlas como entradas del modelo; el ajuste es P3 y solo afecta a
+  `d1_fixture` ([decisión de Investigación](../research/decision_platform_open_questions.md),
+  sección 3).
 - **Soporte global.** El soporte usa el mínimo y el máximo del train de la corrida, no por día:
   con pocos animales por día, el intervalo diario sería casi un punto.
 - **Corridas de demostración.** Las corridas de `tests/fixtures/api/` no tienen valor científico.
