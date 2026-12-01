@@ -25,6 +25,8 @@
   - [Guion preliminar de la demostración (A123)](process/demo-script-preliminary.md)
   - [Pruebas manuales de la plataforma](process/platform-manual-test.md)
 - **Proceso**
+  - [Inventario de entrega y procedencia (A124)](process/delivery-inventory.md)
+  - [Auditoría de licencias y exclusión de datos/credenciales (A124)](process/delivery-license-audit.md)
   - [Alcance de la etapa final: datos sintéticos (#296)](process/final-scope.md)
   - [Validación del sistema completo con la configuración de entrega (A117)](process/delivery.md)
   - [Preguntas técnicas previsibles y sus respuestas (A132)](process/technical-qa.md)
@@ -59,6 +61,7 @@
   - [Auditoría de procedencia del reporte de grafos reales (#174)](graph/real-graph-provenance-audit.md)
   - [Contrato de datos v2 (aprobado por Investigación el 25-10-2026)](graph/data-contract-v2.md)
 - **Modelos**
+  - [Model card del modelo sintético de entrega (A124)](models/model-card.md)
   - [Interfaz de restricciones y registro de violaciones (A57-P1, #163)](models/constraints.md)
   - [Revisión cruzada de PRs del módulo de restricciones (A57-P6, #165)](models/constraints-pr-cross-review.md)
   - [Revisión de PRs del ciclo de entrenamiento con restricciones (A66-P5, #177)](models/constrained-training-pr-cross-review.md)
