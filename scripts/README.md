@@ -423,3 +423,14 @@ usage guide.
   python scripts/compare_constraints.py --output /tmp/constraints-comparison
   python scripts/compare_constraints.py --verify
   ```
+
+- `smoke_test.py` — prueba de humo del flujo completo (A136-P2, #380): genera la cohorte
+  sintética, entrena una corrida corta (`configs/training/smoke.json`), simula el escenario de
+  referencia `crude-protein-270` y abre la Web App (`AppTest` y `streamlit run` sin navegador).
+  Escribe `results.json` y `report.md` en `reports/smoke/`; la corrida queda en
+  `artifacts/smoke/`. `--no-server` omite levantar el servidor. Código de salida `0` si todo
+  pasa. Véase [`docs/process/smoke-test.md`](../docs/process/smoke-test.md).
+
+  ```bash
+  python scripts/smoke_test.py
+  ```

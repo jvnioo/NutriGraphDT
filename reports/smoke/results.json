@@ -1,0 +1,73 @@
+{
+  "format_version": "1.0.0",
+  "created_at": "2026-12-01T21:29:53+0000",
+  "command": "python scripts/smoke_test.py",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cu132",
+    "torch_geometric": "2.8.1",
+    "sklearn": "1.9.1",
+    "pydantic": "2.14.4",
+    "streamlit": "1.67.0"
+  },
+  "steps": {
+    "datos": {
+      "n_animals": 20,
+      "nodes": 640,
+      "edges": 1602,
+      "findings": {
+        "WARNING": 3
+      },
+      "seconds": 0.04,
+      "ok": true
+    },
+    "modelo": {
+      "training_config": "configs/training/smoke.json",
+      "run_id": "20261201-212951_homo_sage_with_inferred_s0_f0",
+      "n_animals": {
+        "train": 12,
+        "inner_val": 4,
+        "test": 4
+      },
+      "checkpoint": true,
+      "seconds": 2.33,
+      "ok": true
+    },
+    "simulación": {
+      "scenario": "crude-protein-270",
+      "expected": "estimable",
+      "status": "estimable",
+      "is_synthetic": true,
+      "differences": 4,
+      "seconds": 0.11,
+      "ok": true
+    },
+    "app": {
+      "script": {
+        "exceptions": [],
+        "synthetic_label": true,
+        "seconds": 0.24,
+        "ok": true
+      },
+      "server": {
+        "command": "streamlit run scripts/demo_app.py --server.headless=true",
+        "port": 46231,
+        "health": "ok",
+        "page_served": true,
+        "seconds": 0.79,
+        "ok": true,
+        "log_tail": [
+          "  You can now view your Streamlit app in your browser.",
+          "",
+          "  URL: http://127.0.0.1:46231",
+          "",
+          "  Stopping..."
+        ]
+      },
+      "ok": true
+    }
+  },
+  "passed": true,
+  "note": "Datos sintéticos: los targets no dependen de la dieta ni del aditivo (DS-01). Una diferencia entre escenarios describe al modelo, no un efecto causal."
+}
