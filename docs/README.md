@@ -28,6 +28,9 @@
 - **Proceso**
   - [Inventario de entrega y procedencia (A124)](process/delivery-inventory.md)
   - [Auditoría de licencias y exclusión de datos/credenciales (A124)](process/delivery-license-audit.md)
+  - [Borrador técnico del informe final (A133)](process/final-report-draft.md)
+  - [Revisión cruzada informe ↔ código (A133)](process/final-report-cross-review.md)
+  - [Anexos técnicos del informe final (A133)](process/final-report-annexes.md)
   - [Alcance de la etapa final: datos sintéticos (#296)](process/final-scope.md)
   - [Validación del sistema completo con la configuración de entrega (A117)](process/delivery.md)
   - [Prueba de humo del flujo completo (A136)](process/smoke-test.md)
