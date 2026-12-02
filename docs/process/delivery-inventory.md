@@ -12,6 +12,7 @@ como resultado exploratorio y no forma parte del flujo de plataforma ni de simul
 |---|---|---|
 | Código fuente | `src/nutrigraphdt/` | Instalar el paquete editable y ejecutar los checks locales. |
 | Punto de entrada de entrega | `scripts/run_delivery.py` | `python scripts/run_delivery.py`. |
+| Prueba de humo del flujo completo | `scripts/smoke_test.py`, `reports/smoke/` | `python scripts/smoke_test.py` ([smoke-test.md](smoke-test.md)). |
 | Aplicación de demostración | `scripts/demo_app.py` | `streamlit run scripts/demo_app.py`. |
 | Contratos y configuración | `configs/` | Leer o ejecutar la entrega; cada reporte registra sus hashes. |
 | Dataset sintético | `src/nutrigraphdt/data/synthetic.py`, `scripts/generate_synthetic_dataset.py` | `python scripts/generate_synthetic_dataset.py --seed 7 --output artifacts/synthetic/v1`. |

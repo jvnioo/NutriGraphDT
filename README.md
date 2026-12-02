@@ -21,6 +21,7 @@ python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e ".[dev,graph,baselines,demo]"
 python -m pytest -m e2e -q                              # end-to-end suite of the web app
 python scripts/run_delivery.py                          # synthetic pipeline → reports/delivery/
+python scripts/smoke_test.py                            # smoke test of the full flow → reports/smoke/
 streamlit run scripts/demo_app.py                       # web app at http://localhost:8501
 ```
 
