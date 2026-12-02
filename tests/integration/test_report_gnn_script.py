@@ -16,9 +16,11 @@ import pytest
 pytest.importorskip("torch")
 pytest.importorskip("torch_geometric")
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+
 from scripts.report_gnn import _read_evaluation_report  # noqa: E402
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 TRAIN_SCRIPT = REPO_ROOT / "scripts" / "train_gnn.py"
 REPORT_SCRIPT = REPO_ROOT / "scripts" / "report_gnn.py"
 BASELINE_RUN_PATH = REPO_ROOT / "reports" / "baselines" / "run.json"
