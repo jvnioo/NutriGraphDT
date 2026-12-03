@@ -2,11 +2,11 @@
 
 > **Datos sintéticos.** La suite recorre la app con la cohorte sintética y las corridas sintéticas congeladas. Comprueba el flujo y los contratos, no efectos biológicos.
 
-- **Commit:** `4ddc0e71b21c99a66bf6d93fbe536bfb3282a731`
-- **Fecha:** 2026-11-26T00:48:20+00:00
-- **Comando:** `pytest -m e2e tests/e2e` (16.0 s)
+- **Commit:** `964dde5ab84135ac69eb393bb1bb481f3df63105`
+- **Fecha:** 2026-12-03T00:27:25+00:00
+- **Comando:** `pytest -m e2e tests/e2e` (14.3 s)
 - **Entorno:** python 3.13.17, platform Windows-11-10.0.26300-SP0, torch 2.15.0+cpu, torch_geometric 2.8.1, streamlit 1.67.0, plotly 7.2.0, pydantic 2.14.4
-- **Totales:** 17 pruebas; 17 pasan, 0 fallan, 0 omitidas.
+- **Totales:** 18 pruebas; 18 pasan, 0 fallan, 0 omitidas.
 
 ## Casos
 
@@ -23,6 +23,7 @@
 | E2E-09 | 1 | 1 | 0 | — |
 | E2E-10 | 1 | 1 | 0 | — |
 | E2E-11 | 1 | 1 | 0 | — |
+| test_preliminary_demo_script_runs_step_by_step | 1 | 1 | 0 | — |
 
 Qué prueba cada caso y los defectos encontrados y corregidos: [`docs/process/e2e-cases.md`](../../docs/process/e2e-cases.md).
 
