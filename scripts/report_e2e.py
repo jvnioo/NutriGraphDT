@@ -74,7 +74,6 @@ def run_suite() -> tuple[list[dict[str, Any]], float, int]:
     cases: list[dict[str, Any]] = []
     for case in suite.iter("testcase"):
         name = case.get("name", "")
-        match = CASE.search(name)
         outcome = "passed"
         detail = ""
         for tag in ("failure", "error", "skipped"):
@@ -84,7 +83,7 @@ def run_suite() -> tuple[list[dict[str, Any]], float, int]:
                 detail = (element.get("message") or "").splitlines()[0][:200]
         cases.append(
             {
-                "case": f"E2E-{match.group(1)}" if match else "?",
+                "case": case_label(name),
                 "test": name,
                 "outcome": outcome,
                 "seconds": round(float(case.get("time", 0.0)), 2),
@@ -92,6 +91,12 @@ def run_suite() -> tuple[list[dict[str, Any]], float, int]:
             }
         )
     return cases, float(suite.get("time", 0.0)), completed.returncode
+
+
+def case_label(test_name: str) -> str:
+    """Caso de la tabla: `E2E-NN` si la prueba sigue `test_e2e_NN_…`, si no su propio nombre."""
+    match = CASE.search(test_name)
+    return f"E2E-{match.group(1)}" if match else test_name.split("[", 1)[0]
 
 
 def write_report(cases: list[dict[str, Any]], seconds: float, output: Path) -> dict[str, Any]:
