@@ -197,9 +197,9 @@ def build_response_cohort(n_samples: int, first_seed: int) -> SyntheticDataset:
                 node_chemical[(node.graph_id, node.node_id)] = chemical_id
     outputs = []
     for output in cohort.outputs:
-        chemical_id = node_chemical.get((output.graph_id, output.target_id))
-        if chemical_id is not None:
-            output = replace(output, value=concentrations[(output.graph_id, chemical_id)])
+        target = node_chemical.get((output.graph_id, output.target_id))
+        if target is not None:
+            output = replace(output, value=concentrations[(output.graph_id, target)])
         outputs.append(output)
 
     metadata = {

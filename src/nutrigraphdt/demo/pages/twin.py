@@ -144,8 +144,9 @@ def _graph(engine: Any, request: Any, changed_types: set[str], focus: str | None
         selection_mode="points",
         key=GRAPH_KEY,
     )
-    points = (event or {}).get("selection", {}).get("points", []) if event else []
-    picked = [p.get("customdata") for p in points if p.get("customdata")]
+    selection: Any = event.get("selection", {}) if event else {}
+    points: list[dict[str, Any]] = list(selection.get("points", []))
+    picked: list[Any] = [p["customdata"] for p in points if p.get("customdata")]
     if picked:
         node_type = str(picked[0][0])
         if node_type in twin.GROUPS and node_type != focus:
