@@ -190,6 +190,8 @@ def graph_figure(view: GraphView, *, height: int | None = None) -> go.Figure:
                 },
                 hovertext=[_hover(n) for n in nodes],
                 hoverinfo="text",
+                # Tipo e id de cada nodo: la página Gemelo los lee al hacer clic (#412).
+                customdata=[[n["node_type"], n["node_id"]] for n in nodes],
                 showlegend=False,
             )
         )

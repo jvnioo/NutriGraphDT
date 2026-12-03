@@ -1,8 +1,8 @@
-"""Recorrido del guion preliminar de la demostración (A123, #356), paso a paso con `AppTest`.
+"""Recorrido del guion de la demostración (#412), paso a paso con `AppTest`.
 
-Cada bloque corresponde a un paso de `docs/process/demo-script-preliminary.md` y comprueba lo
-que la persona que presenta debería ver. Sin red ni navegador. Requiere los extras `graph`,
-`baselines` y `demo`.
+Cada bloque corresponde a un paso de `docs/process/demo-script.md` y comprueba las cifras que la
+persona que presenta debería ver. Sin red ni navegador. Requiere los extras `graph`, `baselines`
+y `demo`.
 """
 
 from __future__ import annotations
@@ -18,9 +18,13 @@ pytest.importorskip("plotly")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
 from nutrigraphdt.demo import layout  # noqa: E402
+from nutrigraphdt.demo.pages import twin as page  # noqa: E402
 
 pytestmark = pytest.mark.e2e
 TIMEOUT = 300
+FIBER = "ng_tw_diet_composition_crude_fiber"
+FAT = "ng_tw_diet_composition_crude_fat"
+DOSE = "ng_tw_additive_dose"
 
 
 def _app() -> None:
@@ -30,7 +34,7 @@ def _app() -> None:
 
     specs = {spec.url_path: spec for spec in app.PAGES}
     layout.sidebar()
-    app.framed(specs[st.session_state.get("_demo_page", "inicio")].render)()
+    app.framed(specs[st.session_state.get("_demo_page", "gemelo")].render)()
 
 
 def _text(at: AppTest) -> str:
@@ -39,58 +43,71 @@ def _text(at: AppTest) -> str:
     return "\n".join(parts)
 
 
-def _go(at: AppTest, page: str) -> str:
-    at.session_state["_demo_page"] = page
-    at.run()
+def _ok(at: AppTest) -> str:
     assert not at.exception, [str(e.value) for e in at.exception]
     text = _text(at)
     assert layout.SYNTHETIC_LABEL in text
     return text
 
 
-def _simulate(at: AppTest, scenario_id: str) -> None:
-    at.radio(key="ng_mode").set_value("Catálogo de referencia").run()
-    at.selectbox(key="ng_catalog").set_value(scenario_id)
-    labels = [b.label for b in at.button]
-    at.button[labels.index("Simular escenario")].click().run()
-    assert not at.exception, [str(e.value) for e in at.exception]
+def _metrics(at: AppTest) -> dict[str, str]:
+    return {m.label: m.value for m in at.metric}
 
 
-def test_preliminary_demo_script_runs_step_by_step() -> None:
+def test_demo_script_runs_step_by_step() -> None:
     at = AppTest.from_function(_app, default_timeout=TIMEOUT)
     at.run()
     at.button(key="reset_state").click().run()
 
-    # 1. Inicio: rótulo y corrida activa.
-    _go(at, "inicio")
-    assert "Corrida activa" in [s.value for s in at.subheader]
+    # 1. Gemelo: Animal 0101 sin cambios.
+    _ok(at)
+    assert at.selectbox(key=page.ANIMAL_KEY).value == "synthetic:sample:0101"
+    assert _metrics(at) == {
+        "AGCC totales (mmol/kg)": "61.9",
+        "Acetato": "59.0%",
+        "Propionato": "30.0%",
+        "Butirato": "11.1%",
+    }
 
-    # 2. Sintético frente a D1.
-    assert "sintético frente a d1" in _go(at, "comparacion").lower()
+    # 2. Fibra bruta a 60 g/kg.
+    at.slider(key=FIBER).set_value(60.0).run()
+    assert "Modificadas: Fibra bruta" in _ok(at)
+    assert _metrics(at)["AGCC totales (mmol/kg)"] == "98.0"
+    assert _metrics(at)["Butirato"] == "20.2%"
 
-    # 3. Escenario: proteína 270 g/kg desde el catálogo.
-    _go(at, "escenario")
-    _simulate(at, "crude-protein-270")
-    assert at.success and "Estimable" in at.success[0].value
-    assert "no se observó en el train" in _text(at)
+    # 3. Curva de respuesta.
+    at.session_state[page.VIEW_KEY] = page.VIEWS[1]
+    at.run()
+    assert "a lo largo del rango de entrenamiento" in _ok(at)
 
-    # 4. Resultados: intervalo calibrado (#391), panel con violaciones y advertencias.
-    text = _go(at, "resultados")
-    assert "**calibrado**" in text and "Asociación no es causalidad" in text
-    assert len(at.dataframe) == 3
+    # 4. ¿Qué entrada pesa más?
+    at.session_state[page.VIEW_KEY] = page.VIEWS[2]
+    at.run()
+    assert "la entrada que más mueve el total es **Fibra bruta**" in _ok(at)
 
-    # 5. Grafo: filtro por relación y leyenda.
-    _go(at, "grafo")
-    at.multiselect(key="ng_graph_relations").set_value(["modulates", "has_capacity"]).run()
-    assert not at.exception
-    assert "hipotética" in str([d.value for d in at.dataframe])
+    # 5. Grasa al máximo: casi igual.
+    at.slider(key=FAT).set_value(at.slider(key=FAT).max).run()
+    _ok(at)
+    assert abs(float(_metrics(at)["AGCC totales (mmol/kg)"]) - 98.0) < 1.0
 
-    # 6. Explicación de ln T.
-    text = _go(at, "explicacion")
-    assert "GNNExplainer" in text and "no disponible" in text
+    # 6. Probiótico a 1,5 ×10⁹ UFC/kg.
+    at.slider(key=DOSE).set_value(1.5).run()
+    _ok(at)
+    assert float(_metrics(at)["AGCC totales (mmol/kg)"]) > 100.0
 
-    # 7. No estimable: dosis 0.
-    _go(at, "escenario")
-    _simulate(at, "additive-dose-control")
-    assert not at.success
+    # 7. Probiótico al máximo: no estimable, sin cifras.
+    at.slider(key=DOSE).set_value(at.slider(key=DOSE).max).run()
+    _ok(at)
     assert at.warning and "No estimable" in at.warning[0].value
+    assert not at.metric
+
+    # 8. Grafo del animal.
+    at.session_state[page.VIEW_KEY] = page.VIEWS[0]
+    at.run()
+    assert "anillo coral" in _ok(at)
+
+    # 9. Modelo y datos.
+    at.session_state["_demo_page"] = "modelo"
+    at.run()
+    assert "Qué no se puede afirmar" in [s.value for s in at.subheader]
+    _ok(at)

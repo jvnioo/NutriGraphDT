@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import dataclasses
 import math
+from collections.abc import Iterator
 from typing import Any
 
 import pytest
@@ -50,6 +51,15 @@ def _problems(engine: Any, value: form.FormInput) -> list[form.FieldProblem]:
 
 
 # -- valores ofrecidos y prellenado ------------------------------------------
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _legacy_run() -> Iterator[None]:
+    """La página Escenario anterior (fuera del menú desde #412) y su catálogo son de la corrida
+    `synthetic`; la corrida activa de la plataforma ahora es `synthetic_response`."""
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("NUTRIGRAPHDT_RUN", "synthetic")
+        yield
 
 
 def test_only_values_the_run_knows_are_offered(engine: Any, defaults: form.FormDefaults) -> None:

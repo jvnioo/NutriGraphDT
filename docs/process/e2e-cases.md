@@ -1,29 +1,34 @@
-# Casos de prueba E2E de la Web App (A105, #338)
+# Casos de prueba E2E de la Web App (#412; antes A105, #338)
 
 - **Suite:** `tests/e2e/test_web_app_flow.py`, marcador `e2e` (`pytest -m e2e`).
 - **Reporte:** `python scripts/report_e2e.py` → [`reports/e2e/report.md`](../../reports/e2e/report.md).
-- **Datos:** cohorte sintética y corridas sintéticas congeladas (`tests/fixtures/api/frozen_runs/`);
-  escenarios del catálogo [`configs/scenarios/`](../../configs/scenarios/README.md). Sin red ni
-  navegador.
+- **Datos:** cohorte sintética con respuesta declarada y su corrida congelada
+  (`tests/fixtures/api/frozen_runs/synthetic_response/`, #411). Sin red ni navegador.
 
 Cada caso es una prueba cuyo nombre empieza por su identificador (`test_e2e_NN_…`). El recorrido
-usa una sola sesión de Streamlit: lo que una página guarda lo leen las siguientes.
+usa una sola sesión de Streamlit sobre la página Gemelo y la página Modelo y datos (#412).
 
-| Caso | Escenario | Pasos | Resultado esperado |
-|---|---|---|---|
-| E2E-01 | `crude-protein-270` | Inicio → Escenario (catálogo, simular) → Resultados → exportar JSON y CSV → Grafo → Explicación | Estimable; resultados con intervalo «calibrado» (#391) y advertencias; JSON vuelve a cargarse sin pérdida; CSV con 8 filas rotuladas; el grafo es el del escenario y dice «N de 10 taxones»; la explicación se muestra con sus advertencias. |
-| E2E-02 | Todo el catálogo | Escenario (catálogo, simular) → Resultados | Cada escenario da su `expected_status`; uno no estimable lo dice en Resultados. |
-| E2E-03 | Dosis 0 (formulario) | Escenario (formulario, dosis 0, simular) → Resultados | No estimable; sin cifras del intervenido ni «Total T». |
-| E2E-04 | Proteína 195 y 270 g/kg (extremos del diccionario sintético) | Escenario (formulario) | Estimable, con la advertencia de que el valor no se observó en el train. |
-| E2E-05 | `additive-dose-control` (fuera de soporte) | Escenario (catálogo) | No estimable, sin diferencias numéricas; motivos del lado intervenido. |
-| E2E-06 | Entrada inválida (dosis −1) después de un basal | Escenario (catálogo basal) → formulario con dosis −1 | Error que nombra «Dosis del aditivo», sin traza; el resultado anterior no cambia. |
-| E2E-07 | Intervención vacía | Escenario (formulario sin cambios) | Basal: intervención vacía y diferencia cero exacta. |
-| E2E-08 | `crude-protein-195` | Simular → Resultados → recargar → volver a Escenario | El escenario y el resultado se conservan. |
-| E2E-09 | `crude-protein-270` | Simular → cambiar a la corrida con restricciones | Se vuelve a calcular con `synthetic_constrained` y da el estado esperado. |
-| E2E-10 | `crude-protein-270` | Simular → Reiniciar → Resultados | La sesión queda vacía y Resultados dice que no hay resultado. |
-| E2E-11 | Sin escenario | Abrir cada página | Ninguna falla; todas llevan el rótulo de datos sintéticos. |
+| Caso | Pasos | Resultado esperado |
+|---|---|---|
+| E2E-01 | Abrir Gemelo | Animal del test sin cambios: cuatro cifras (total y tres AGCC) «sin cambio», ocho entradas. |
+| E2E-02 | Fibra bruta a 60 g/kg | Sube el total y el butirato; «Modificadas: Fibra bruta»; intervalo del total. |
+| E2E-03 | Grasa bruta al mínimo | El total cambia menos de 5 %: la regla no da efecto a la grasa. |
+| E2E-04 | «Restablecer las entradas del animal» | Todo vuelve a «sin cambio». |
+| E2E-05 | Elegir otro animal | Se cargan sus entradas; 20 animales de test; sin cambios. |
+| E2E-06 | Vista Curva de respuesta | Selector en Fibra bruta y la curva con su nota. |
+| E2E-07 | Vista ¿Qué entrada pesa más? | Nombra la entrada que más mueve el total. |
+| E2E-08 | Vista Grafo del animal | Grafo con la nota de qué se edita. |
+| E2E-09 | Página Modelo y datos | R² de test, la regla y los límites. |
+| E2E-10 | Mover una entrada y «Reiniciar el escenario» (barra lateral) | La página Gemelo vuelve al animal base. |
 
-## Defectos encontrados (A105-P3)
+`tests/e2e/test_demo_script.py` recorre paso a paso el [guion de la demostración](demo-script.md)
+y comprueba sus cifras; en el reporte aparece con el nombre de su prueba.
+
+## Suite anterior (A105)
+
+La suite de A105 recorría las páginas Escenario, Resultados, Grafo y Explicación, que salieron del
+menú en #412. Sus casos E2E-01 a E2E-11 se reemplazaron por los de arriba; sus defectos:
+
 
 | Defecto | Severidad | Caso | Corrección |
 |---|---|---|---|

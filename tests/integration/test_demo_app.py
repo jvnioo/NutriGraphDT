@@ -35,7 +35,7 @@ def _page_app() -> None:
 
     specs = {spec.url_path: spec for spec in app.PAGES}
     layout.sidebar()
-    app.framed(specs[st.session_state.get("_test_page", "inicio")].render)()
+    app.framed(specs[st.session_state.get("_test_page", "gemelo")].render)()
 
 
 def _text(at: AppTest) -> str:
@@ -52,13 +52,13 @@ def pages() -> AppTest:
     return at
 
 
-def test_entry_point_opens_on_home_without_d1_download() -> None:
+def test_entry_point_opens_on_the_twin_without_d1_download() -> None:
     at = AppTest.from_file(str(REPO_ROOT / "scripts" / "demo_app.py"), default_timeout=TIMEOUT)
     at.run()
 
     assert not at.exception, [str(e.value) for e in at.exception]
     assert layout.SYNTHETIC_LABEL in _text(at)
-    assert "Corrida activa" in [s.value for s in at.subheader]
+    assert "**Entradas del escenario**" in _text(at)
 
 
 def test_entry_point_only_builds_the_navigation() -> None:
@@ -69,16 +69,8 @@ def test_entry_point_only_builds_the_navigation() -> None:
 
 
 def test_navigation_has_the_planned_pages() -> None:
-    assert [spec.url_path for spec in web_app.PAGES] == [
-        "inicio",
-        "escenario",
-        "resultados",
-        "grafo",
-        "explicacion",
-        "comparacion",
-        "simulador",
-    ]
-    assert [spec.default for spec in web_app.PAGES].count(True) == 1
+    assert [spec.url_path for spec in web_app.PAGES] == ["gemelo", "modelo"]
+    assert [spec.default for spec in web_app.PAGES] == [True, False]
 
 
 @pytest.mark.parametrize("url_path", [spec.url_path for spec in web_app.PAGES])
@@ -96,7 +88,7 @@ def test_every_page_opens_with_the_synthetic_label(pages: AppTest, url_path: str
 def test_state_survives_page_changes_and_reset_clears_it(pages: AppTest) -> None:
     pages.session_state[state.SCENARIO] = "escenario-de-prueba"
     pages.session_state[state.RESULT] = "resultado-de-prueba"
-    for url_path in ("comparacion", "inicio"):
+    for url_path in ("modelo", "gemelo"):
         pages.session_state[PAGE_KEY] = url_path
         pages.run()
         assert pages.session_state[state.SCENARIO] == "escenario-de-prueba"
