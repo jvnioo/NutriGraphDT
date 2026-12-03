@@ -201,7 +201,12 @@ Con la descarga, la página **Sintético frente a D1** lista los 59 animales con
 
 ## Publicar en Streamlit Community Cloud
 
-El repositorio es público, así que la app se puede desplegar sin credenciales:
+**App publicada:** <https://nutrigraphdt-ggfqsfttkb5bdxfmxrp2g5.streamlit.app/> (cuenta `jvnioo`,
+rama `main`, `scripts/demo_app.py`). Community Cloud vuelve a desplegar en cada push a `main`.
+Si nadie la abre en unos días se duerme: al entrar aparece «Yes, get this app back up!» y tarda
+cerca de un minuto en volver. **Antes de una presentación, abrirla con tiempo.**
+
+Para publicarla de nuevo (el repositorio es público, no hacen falta credenciales):
 
 1. Entrar a <https://share.streamlit.io> con la cuenta de GitHub y elegir **Create app**.
 2. Repositorio `jvnioo/NutriGraphDT`, rama `main` y archivo principal `scripts/demo_app.py`.
@@ -214,6 +219,27 @@ cohorte sintética del simulador), Streamlit y Plotly. El
 proyecto no se instala: `demo_app.py` agrega `src/` al path. En el servidor no están
 `data/raw/` ni `artifacts/`, así que la página usa el fixture de D1 para las instancias y el
 resumen versionado para la cohorte.
+
+Las versiones de `scripts/requirements.txt` son las de `requirements-lock.txt` (la entrega);
+`tests/unit/test_deploy_requirements.py` falla si se separan. Al cambiar el lockfile, actualizar
+también `scripts/requirements.txt`. El tema y `server.headless` salen de `.streamlit/config.toml`.
+
+**Después de publicar o de un push a `main`:**
+
+1. Abrir la URL y esperar a que cargue Inicio, con el rótulo de datos sintéticos y la corrida
+   activa.
+2. Escenario → catálogo → «Simular escenario» con `crude-protein-270`: estimable, con
+   advertencias; con «Dosis del aditivo 0 (control)»: no estimable, sin cifras.
+3. Abrir Resultados, Grafo y Explicación: ninguna muestra un error.
+4. Si falla, «Manage app» (abajo a la derecha) muestra el registro de la instalación.
+
+**Verificación del despliegue (#409, 2026-12-02).** Simulación de Community Cloud en un
+contenedor `python:3.12-slim` con solo los archivos versionados y solo `scripts/requirements.txt`
+(torch 2.15.0+cpu, torch-geometric 2.8.1, streamlit 1.67.0, plotly 7.2.0, pydantic 2.14.4,
+PyYAML 6.0.4, scikit-learn 1.9.1), sin instalar el proyecto: `streamlit run scripts/demo_app.py`
+responde `ok` en `/_stcore/health` y `pytest -m e2e` con `PYTHONPATH=src` da 18 pasan. En la app
+publicada (desde `main` `1ed648b`, con las versiones anteriores de `scripts/requirements.txt`) se
+recorrieron Inicio y Escenario: el control de dosis 0 da «no estimable» con sus advertencias.
 
 ## Pruebas
 
