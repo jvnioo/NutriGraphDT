@@ -28,12 +28,21 @@ SCENARIOS_FILE: Final[Path] = FIXTURES_DIR / "scenarios.json"
 SYNTHETIC_ANIMALS: Final[int] = 20
 """Animales de la cohorte sintética de la corrida `synthetic` (semillas 1 a 20)."""
 SYNTHETIC_FIRST_SEED: Final[int] = 1
+RESPONSE_ANIMALS: Final[int] = 120
+"""Animales de la cohorte con respuesta declarada de la corrida `synthetic_response` (#411)."""
+RESPONSE_FIRST_SEED: Final[int] = 1
 
 
 def _synthetic_base() -> ScenarioBase:
     from nutrigraphdt.api.engine import synthetic_cohort_base
 
     return synthetic_cohort_base(SYNTHETIC_ANIMALS, first_seed=SYNTHETIC_FIRST_SEED)
+
+
+def _response_base() -> ScenarioBase:
+    from nutrigraphdt.api.engine import response_cohort_base
+
+    return response_cohort_base(RESPONSE_ANIMALS, first_seed=RESPONSE_FIRST_SEED)
 
 
 @dataclass(frozen=True)
@@ -90,6 +99,18 @@ DEMO_RUNS: Final[dict[str, DemoRun]] = {
         run_dir=FROZEN_RUNS_DIR / "d1_fixture",
         _base=d1_base,
     ),
+    "synthetic_response": DemoRun(
+        name="synthetic_response",
+        label="Cohorte sintética con respuesta (120 animales)",
+        description=(
+            "Datos sintéticos: 120 animales cuya dieta, dosis del probiótico y edad varían, y "
+            "cuyos AGCC siguen una regla sintética declarada de esas entradas (#411). El modelo "
+            "aprende esa regla; no es un efecto biológico."
+        ),
+        is_synthetic=True,
+        run_dir=FROZEN_RUNS_DIR / "synthetic_response",
+        _base=_response_base,
+    ),
 }
 
 
@@ -136,6 +157,8 @@ __all__ = [
     "SCENARIOS_FILE",
     "SYNTHETIC_ANIMALS",
     "SYNTHETIC_FIRST_SEED",
+    "RESPONSE_ANIMALS",
+    "RESPONSE_FIRST_SEED",
     "DemoRun",
     "DemoScenario",
     "demo_scenarios",

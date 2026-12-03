@@ -51,6 +51,7 @@
   - [Diccionario de datos](synthetic-dataset/synthetic-dataset-dictionary.md)
   - [Guía de uso](synthetic-dataset/synthetic-dataset-usage.md)
   - [Escenarios nutricionales y pruebas del generador](synthetic-dataset/escenarios-y-pruebas-entrega.md)
+  - [Cohorte con respuesta declarada (#411)](synthetic-dataset/response-cohort.md)
 - **Fuentes reales**
   - [D1 HoloFood (pollo; resultados exploratorios)](data-sources/holofood-source.md)
 - **Grafo**
