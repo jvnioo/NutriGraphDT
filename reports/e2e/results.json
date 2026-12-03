@@ -1,8 +1,8 @@
 {
   "format_version": "1.0.0",
-  "created_at": "2026-11-26T00:48:20+00:00",
+  "created_at": "2026-12-03T02:21:15+00:00",
   "git": {
-    "commit": "4ddc0e71b21c99a66bf6d93fbe536bfb3282a731",
+    "commit": "9b97aab9ce7183a7c701e5aa378e159c3420e2e1",
     "dirty": false
   },
   "environment": {
@@ -15,131 +15,89 @@
     "pydantic": "2.14.4"
   },
   "command": "pytest -m e2e tests/e2e",
-  "seconds": 16.0,
+  "seconds": 32.1,
   "totals": {
-    "tests": 17,
-    "passed": 17,
+    "tests": 11,
+    "passed": 11,
     "failed": 0,
     "skipped": 0
   },
   "cases": [
     {
+      "case": "?",
+      "test": "test_demo_script_runs_step_by_step",
+      "outcome": "passed",
+      "seconds": 17.54,
+      "detail": ""
+    },
+    {
       "case": "E2E-01",
-      "test": "test_e2e_01_full_flow_with_a_reference_scenario",
+      "test": "test_e2e_01_opens_on_the_basal_of_a_test_animal",
       "outcome": "passed",
-      "seconds": 1.57,
+      "seconds": 1.25,
       "detail": ""
     },
     {
       "case": "E2E-02",
-      "test": "test_e2e_02_every_reference_scenario_gives_its_expected_status[additive-dose-control]",
+      "test": "test_e2e_02_more_fiber_raises_the_total_and_marks_the_input",
       "outcome": "passed",
-      "seconds": 0.42,
-      "detail": ""
-    },
-    {
-      "case": "E2E-02",
-      "test": "test_e2e_02_every_reference_scenario_gives_its_expected_status[additive-dose-null]",
-      "outcome": "passed",
-      "seconds": 0.59,
-      "detail": ""
-    },
-    {
-      "case": "E2E-02",
-      "test": "test_e2e_02_every_reference_scenario_gives_its_expected_status[basal]",
-      "outcome": "passed",
-      "seconds": 0.61,
-      "detail": ""
-    },
-    {
-      "case": "E2E-02",
-      "test": "test_e2e_02_every_reference_scenario_gives_its_expected_status[crude-protein-195]",
-      "outcome": "passed",
-      "seconds": 0.6,
-      "detail": ""
-    },
-    {
-      "case": "E2E-02",
-      "test": "test_e2e_02_every_reference_scenario_gives_its_expected_status[crude-protein-270]",
-      "outcome": "passed",
-      "seconds": 0.61,
-      "detail": ""
-    },
-    {
-      "case": "E2E-02",
-      "test": "test_e2e_02_every_reference_scenario_gives_its_expected_status[crude-protein-null]",
-      "outcome": "passed",
-      "seconds": 0.6,
+      "seconds": 0.88,
       "detail": ""
     },
     {
       "case": "E2E-03",
-      "test": "test_e2e_03_dose_zero_from_the_form_is_not_estimable_and_shows_no_numbers",
+      "test": "test_e2e_03_an_input_without_effect_barely_moves_the_prediction",
       "outcome": "passed",
-      "seconds": 0.42,
+      "seconds": 1.05,
       "detail": ""
     },
     {
       "case": "E2E-04",
-      "test": "test_e2e_04_extreme_dictionary_protein_values[min-dictionary]",
+      "test": "test_e2e_04_reset_returns_to_the_animal_values",
       "outcome": "passed",
-      "seconds": 0.6,
-      "detail": ""
-    },
-    {
-      "case": "E2E-04",
-      "test": "test_e2e_04_extreme_dictionary_protein_values[max-dictionary]",
-      "outcome": "passed",
-      "seconds": 0.83,
+      "seconds": 0.05,
       "detail": ""
     },
     {
       "case": "E2E-05",
-      "test": "test_e2e_05_out_of_support_from_the_catalog",
+      "test": "test_e2e_05_changing_the_animal_loads_its_inputs",
       "outcome": "passed",
-      "seconds": 0.41,
+      "seconds": 0.89,
       "detail": ""
     },
     {
       "case": "E2E-06",
-      "test": "test_e2e_06_invalid_input_names_the_field_and_keeps_the_previous_result",
+      "test": "test_e2e_06_response_curve_view",
       "outcome": "passed",
-      "seconds": 0.61,
+      "seconds": 1.63,
       "detail": ""
     },
     {
       "case": "E2E-07",
-      "test": "test_e2e_07_empty_intervention_is_the_basal_with_zero_difference",
+      "test": "test_e2e_07_sensitivity_view_names_the_strongest_input",
       "outcome": "passed",
-      "seconds": 0.58,
+      "seconds": 2.5,
       "detail": ""
     },
     {
       "case": "E2E-08",
-      "test": "test_e2e_08_reloading_a_page_keeps_the_scenario_and_result",
+      "test": "test_e2e_08_graph_view_explains_what_can_be_edited",
       "outcome": "passed",
-      "seconds": 0.61,
+      "seconds": 0.04,
       "detail": ""
     },
     {
       "case": "E2E-09",
-      "test": "test_e2e_09_switching_to_the_constrained_run_recomputes",
+      "test": "test_e2e_09_model_page_shows_fit_rule_and_limits",
       "outcome": "passed",
-      "seconds": 1.03,
+      "seconds": 0.01,
       "detail": ""
     },
     {
       "case": "E2E-10",
-      "test": "test_e2e_10_reset_clears_the_session",
+      "test": "test_e2e_10_sidebar_reset_clears_the_twin",
       "outcome": "passed",
-      "seconds": 0.57,
-      "detail": ""
-    },
-    {
-      "case": "E2E-11",
-      "test": "test_e2e_11_every_page_opens_without_a_scenario",
-      "outcome": "passed",
-      "seconds": 0.46,
+      "seconds": 1.96,
       "detail": ""
     }
   ]
