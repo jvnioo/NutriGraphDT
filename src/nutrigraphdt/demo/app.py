@@ -14,15 +14,7 @@ from typing import Final
 import streamlit as st
 
 from nutrigraphdt.demo import layout, ui
-from nutrigraphdt.demo.pages import (
-    explanation,
-    graph,
-    graph_comparison,
-    home,
-    results,
-    scenario,
-    scenario_simulator,
-)
+from nutrigraphdt.demo.pages import model, twin
 
 LOGO: Final[Path] = Path(ui.__file__).parent / "assets" / "logo.svg"
 
@@ -36,14 +28,12 @@ class PageSpec:
 
 
 PAGES: Final[tuple[PageSpec, ...]] = (
-    PageSpec("Inicio", "inicio", home.render, default=True),
-    PageSpec("Escenario", "escenario", scenario.render),
-    PageSpec("Resultados", "resultados", results.render),
-    PageSpec("Grafo", "grafo", graph.render),
-    PageSpec("Explicación", "explicacion", explanation.render),
-    PageSpec("Sintético frente a D1", "comparacion", graph_comparison.render),
-    PageSpec("Simulador (A81, demostración)", "simulador", scenario_simulator.render),
+    PageSpec("Gemelo", "gemelo", twin.render, default=True),
+    PageSpec("Modelo y datos", "modelo", model.render),
 )
+"""Páginas de la plataforma (#412). Las páginas anteriores (Escenario, Resultados, Grafo,
+Explicación, Sintético frente a D1 y Simulador A81) quedan en `nutrigraphdt.demo.pages` con sus
+pruebas, fuera del menú: la página Gemelo reúne su flujo en una sola vista."""
 
 
 def framed(render: Callable[[], None]) -> Callable[[], None]:

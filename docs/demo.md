@@ -8,17 +8,20 @@ layout, el estado de sesión y la caché del motor están en `nutrigraphdt.demo`
 > congelada; no describe animales reales y un escenario no es un efecto causal. Todas las páginas
 > lo dicen en un rótulo permanente. Ver [alcance de la etapa final](process/final-scope.md).
 
-## Páginas
+## Páginas (#412)
 
-| Página | Estado | Actividad |
-|---|---|---|
-| Inicio | Qué es la plataforma, la corrida activa y las páginas | A88 |
-| Escenario | Catálogo de referencia o formulario, y la comparación basal frente a intervenido con el mismo modelo (se describe abajo) | A90 (#302), A96 (#314) |
-| Resultados | AGCC basal frente a intervenido con intervalo, calidad del modelo y exportación (se describe abajo) | A101 (#329) |
-| Grafo | El grafo heterogéneo del escenario activo, con filtros y leyenda de evidencia (se describe abajo) | A97 (#320) |
-| Explicación | Importancias del explicador y subgrafo de los nodos más importantes, con sus advertencias (se describe abajo) | A104 (#334) |
-| Sintético frente a D1 | Por qué la plataforma usa datos sintéticos (se describe abajo) | #296 |
-| Simulador (A81, demostración) | El simulador de A81 (se describe abajo); lo reemplaza la página Escenario | A81 (#286) |
+| Página | Qué hace |
+|---|---|
+| **Gemelo** (inicio) | Se elige un animal del test de la corrida `synthetic_response`, se mueven sus entradas de dieta, aditivo y huésped, y la predicción de AGCC (total, composición e intervalo) se recalcula y se compara con la del mismo animal sin cambios. Tres vistas: el **grafo del animal** (un clic en un nodo de dieta, aditivo o huésped abre sus entradas; un anillo marca las modificadas), la **curva de respuesta** de una entrada en todo su rango y **¿qué entrada pesa más?** (cambio de la predicción del mínimo al máximo de cada entrada). Lógica en `nutrigraphdt.demo.twin`, figuras en `nutrigraphdt.demo.twin_plots`. |
+| **Modelo y datos** | La corrida, su R² en el test, la regla sintética que aprende ([`response-cohort.md`](synthetic-dataset/response-cohort.md)) y lo que no se puede afirmar. |
+
+La corrida `synthetic_response` (#411) es la única cuyas entradas varían en el entrenamiento: con
+ella, mover una entrada cambia la predicción de forma legible. Guion de la demostración:
+[`process/demo-script.md`](process/demo-script.md).
+
+**Páginas anteriores.** Escenario, Resultados, Grafo, Explicación, Sintético frente a D1 y
+Simulador (A81) salieron del menú en #412: la página Gemelo reúne su flujo en una vista. Su código
+y sus pruebas siguen en `nutrigraphdt.demo.pages`, y se describen abajo como referencia.
 
 **Layout y estado.** Cada página se dibuja entre un encabezado con el rótulo «Datos sintéticos: no
 describen animales reales» y un pie con la versión del contrato de la API, la corrida activa y el
@@ -27,9 +30,9 @@ claves tipadas de `nutrigraphdt.demo.state` y se conservan al cambiar de página
 **Reiniciar el escenario** de la barra lateral los borra.
 
 **Corrida activa.** La elige `configs/platform.json` (clave `run`) o la variable de entorno
-`NUTRIGRAPHDT_RUN`, sin tocar código; debe ser una corrida de `nutrigraphdt.api.DEMO_RUNS`. Hoy es
-`synthetic`: la corrida congelada de `tests/fixtures/api/frozen_runs/synthetic` (`homo_sage`,
-cohorte sintética de 20 animales, semilla 0, fold 0). La corrida de entrega se registra en A117.
+`NUTRIGRAPHDT_RUN`, sin tocar código; debe ser una corrida de `nutrigraphdt.api.DEMO_RUNS`. Desde
+#412 es `synthetic_response` (`homo_sage`, cohorte sintética con respuesta declarada de 120
+animales, semilla 0, fold 0); la página Gemelo siempre usa esa corrida.
 El `ScenarioEngine` se carga una vez por proceso del servidor (`st.cache_resource`) y `run.json`,
 las métricas y la versión del contrato se leen con `st.cache_data`.
 

@@ -1,21 +1,18 @@
-"""Suite E2E de la Web App (A105, #338): recorrido completo con `streamlit.testing.v1.AppTest`.
+"""Suite E2E de la Web App (#412): recorrido de la página Gemelo con `streamlit.testing.v1.AppTest`.
 
 Cada prueba es un caso de `docs/process/e2e-cases.md` (`E2E-NN` en el nombre). Recorre la app
-como la usaría una persona: Escenario → Resultados → exportar → Grafo → Explicación, sobre las
-corridas sintéticas congeladas y el catálogo de `configs/scenarios/`. Corre sin navegador ni red.
+como la usaría una persona: elegir un animal, mover entradas, leer la predicción, cambiar de
+vista y abrir Modelo y datos, sobre la corrida congelada `synthetic_response`. Corre sin
+navegador ni red.
 
 `AppTest.switch_page` solo cambia entre páginas de archivo y las de esta app son funciones: el
-script de prueba dibuja la página elegida con el mismo marco que la app (`app.framed`) y la
-misma barra lateral, y el estado de sesión es el de una sola sesión durante todo el recorrido.
+script de prueba dibuja la página elegida con el mismo marco que la app (`app.framed`) y la misma
+barra lateral, y el estado de sesión es el de una sola sesión durante todo el recorrido.
 
 Uso: `pytest -m e2e`. Requiere los extras `graph`, `baselines` y `demo`.
 """
 
 from __future__ import annotations
-
-import csv
-import io
-from typing import Any
 
 import pytest
 
@@ -27,14 +24,15 @@ pytest.importorskip("plotly")
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-from nutrigraphdt import api  # noqa: E402
-from nutrigraphdt.demo import layout, results, service  # noqa: E402
-from nutrigraphdt.simulation import load_catalog, scenario_by_id  # noqa: E402
+from nutrigraphdt.demo import layout  # noqa: E402
+from nutrigraphdt.demo.pages import twin as page  # noqa: E402
 
 pytestmark = pytest.mark.e2e
 
 TIMEOUT = 300
 PAGE_KEY = "_e2e_page"
+FIBER = "ng_tw_diet_composition_crude_fiber"
+FAT = "ng_tw_diet_composition_crude_fat"
 
 
 def _app() -> None:
@@ -44,11 +42,11 @@ def _app() -> None:
 
     specs = {spec.url_path: spec for spec in app.PAGES}
     layout.sidebar()
-    app.framed(specs[st.session_state.get("_e2e_page", "inicio")].render)()
+    app.framed(specs[st.session_state.get("_e2e_page", "gemelo")].render)()
 
 
 class Session:
-    """Una sesión de la app: navegar, leer textos y estado."""
+    """Una sesión de la app: navegar, mover entradas y leer la predicción."""
 
     def __init__(self) -> None:
         self.at = AppTest.from_function(_app, default_timeout=TIMEOUT)
@@ -57,12 +55,12 @@ class Session:
 
     def check(self) -> None:
         assert not self.at.exception, [str(e.value) for e in self.at.exception]
+        assert layout.SYNTHETIC_LABEL in self.text()
 
-    def go(self, page: str) -> Session:
-        self.at.session_state[PAGE_KEY] = page
+    def go(self, page_path: str) -> Session:
+        self.at.session_state[PAGE_KEY] = page_path
         self.at.run()
         self.check()
-        assert layout.SYNTHETIC_LABEL in self.text()
         return self
 
     def text(self) -> str:
@@ -71,156 +69,104 @@ class Session:
         parts += [w.value for w in (*at.info, *at.success, *at.warning, *at.error)]
         return "\n".join(parts)
 
-    def catalog(self, scenario_id: str) -> Session:
-        self.go("escenario")
-        self.at.radio(key="ng_mode").set_value("Catálogo de referencia").run()
-        self.at.selectbox(key="ng_catalog").set_value(scenario_id)
-        return self.submit()
-
-    def form(self, **numbers: float) -> Session:
-        self.go("escenario")
-        self.at.radio(key="ng_mode").set_value("Formulario").run()
-        for key, value in numbers.items():
-            self.at.number_input(key=key).set_value(value)
-        return self.submit()
-
-    def submit(self) -> Session:
-        labels = [b.label for b in self.at.button]
-        self.at.button[labels.index("Simular escenario")].click().run()
+    def set(self, key: str, value: float) -> Session:
+        self.at.slider(key=key).set_value(value).run()
         self.check()
         return self
 
-    @property
-    def result(self) -> Any:
-        try:
-            return self.at.session_state["ng_result"]
-        except KeyError:
-            return None
+    def view(self, name: str) -> Session:
+        self.at.session_state[page.VIEW_KEY] = name
+        self.at.run()
+        self.check()
+        return self
+
+    def metrics(self) -> dict[str, tuple[str, str]]:
+        return {m.label: (m.value, m.delta) for m in self.at.metric}
+
+    def total(self) -> float:
+        return float(self.metrics()["AGCC totales (mmol/kg)"][0])
 
 
-# ---------------------------------------------------------------------------
-# Recorrido completo
-# ---------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def session() -> Session:
+    return Session()
 
 
-def test_e2e_01_full_flow_with_a_reference_scenario() -> None:
-    """Abrir, elegir un escenario de referencia, simular, ver resultados, exportar, grafo y
-    explicación."""
-    session = Session()
-    assert "Corrida activa" in [s.value for s in session.at.subheader]
-
-    session.catalog("crude-protein-270")
-    result = session.result
-    assert result.comparison.status == "estimable"
-    assert session.at.success and "Estimable" in session.at.success[0].value
-
-    session.go("resultados")
-    assert any("**calibrado**" in c.value for c in session.at.caption)
-    assert "Asociación no es causalidad" in session.text()
-    exported = service.to_json(result)
-    assert service.from_json(exported) == result
-    rows = list(csv.DictReader(io.StringIO(results.to_csv(result))))
-    assert len(rows) == 8 and {r["rotulo"] for r in rows} == {service.SYNTHETIC_LABEL}
-
-    session.go("grafo")
-    assert "Escenario de la página Escenario" in session.text()
-    assert "de 10 taxones" in session.text()
-
-    session.go("explicacion")
-    assert "GNNExplainer" in session.text()
-    assert "Asociación no es causalidad" in session.text()
+def test_e2e_01_opens_on_the_basal_of_a_test_animal(session: Session) -> None:
+    session.go("gemelo")
+    metrics = session.metrics()
+    assert set(metrics) == {"AGCC totales (mmol/kg)", "Acetato", "Propionato", "Butirato"}
+    assert all(delta == "sin cambio" for _, delta in metrics.values())
+    assert "Sin cambios: el escenario es el animal base (basal)." in session.text()
+    assert len(session.at.slider) == 8
 
 
-@pytest.mark.parametrize("scenario", load_catalog(), ids=lambda s: s.id)
-def test_e2e_02_every_reference_scenario_gives_its_expected_status(scenario: Any) -> None:
-    session = Session().catalog(scenario.id)
-    assert session.result.comparison.status == scenario.expected_status
-    session.go("resultados")
-    if scenario.expected_status == api.NOT_ESTIMABLE:
-        assert "No estimable: al menos una" in session.text()
+def test_e2e_02_more_fiber_raises_the_total_and_marks_the_input(session: Session) -> None:
+    session.go("gemelo")
+    basal = session.total()
+    session.set(FIBER, 60.0)
+    assert session.total() > basal
+    assert "+" in session.metrics()["Butirato"][1]
+    assert "Modificadas: Fibra bruta" in session.text()
+    assert "Intervalo del 80% del total" in session.text()
 
 
-# ---------------------------------------------------------------------------
-# Bordes
-# ---------------------------------------------------------------------------
+def test_e2e_03_an_input_without_effect_barely_moves_the_prediction(session: Session) -> None:
+    session.go("gemelo")
+    before = session.total()
+    low = session.at.slider(key=FAT).min
+    session.set(FAT, low)
+    assert abs(session.total() - before) < 0.05 * before
 
 
-def test_e2e_03_dose_zero_from_the_form_is_not_estimable_and_shows_no_numbers() -> None:
-    session = Session().form(ng_form_dose=0.0)
-    assert session.result.comparison.status == api.NOT_ESTIMABLE
-    assert not session.at.success
-    assert "Total T" not in session.text()
-    session.go("resultados")
-    rows = [r for r in results.chart_rows(session.result) if r["scenario"] == "intervenido"]
-    assert all(r["value"] is None for r in rows)
-
-
-@pytest.mark.parametrize(
-    ("value", "status"),
-    [(195.0, "estimable"), (270.0, "estimable")],
-    ids=["min-dictionary", "max-dictionary"],
-)
-def test_e2e_04_extreme_dictionary_protein_values(value: float, status: str) -> None:
-    session = Session().form(**{"ng_form_diet_diet.composition.crude_protein": value})
-    assert session.result.comparison.status == status
-    assert "no se observó en el train" in session.text()
-
-
-def test_e2e_05_out_of_support_from_the_catalog() -> None:
-    session = Session().catalog("additive-dose-control")
-    comparison = session.result.comparison
-    assert comparison.status == api.NOT_ESTIMABLE
-    assert comparison.differences == ()
-    assert all(r.startswith("intervenido:") for r in comparison.reasons)
-
-
-def test_e2e_06_invalid_input_names_the_field_and_keeps_the_previous_result() -> None:
-    session = Session().catalog("basal")
-    previous = session.result
-    session.form(ng_form_dose=-1.0)
-    assert session.at.error and "Dosis del aditivo" in session.at.error[0].value
-    assert "Traceback" not in session.text()
-    assert session.result == previous
-
-
-def test_e2e_07_empty_intervention_is_the_basal_with_zero_difference() -> None:
-    session = Session().form()
-    comparison = session.result.comparison
-    assert comparison.intervened.request.intervention == ()
-    assert all(d.difference == 0.0 for d in comparison.differences)
-    assert "ninguna (basal)" in session.text()
-
-
-def test_e2e_08_reloading_a_page_keeps_the_scenario_and_result() -> None:
-    session = Session().catalog("crude-protein-195")
-    result = session.result
-    session.go("resultados")
-    session.at.run()
+def test_e2e_04_reset_returns_to_the_animal_values(session: Session) -> None:
+    session.go("gemelo")
+    session.at.button[
+        [b.label for b in session.at.button].index("Restablecer las entradas del animal")
+    ].click().run()
     session.check()
-    assert session.result == result
-    session.go("escenario")
-    assert session.result == result
+    assert all(delta == "sin cambio" for _, delta in session.metrics().values())
 
 
-def test_e2e_09_switching_to_the_constrained_run_recomputes() -> None:
-    session = Session().catalog("crude-protein-270")
-    session.at.selectbox(key="ng_run_select").set_value("synthetic_constrained").run()
+def test_e2e_05_changing_the_animal_loads_its_inputs(session: Session) -> None:
+    session.go("gemelo")
+    animals = session.at.selectbox(key=page.ANIMAL_KEY).options
+    first = session.at.slider(key=FIBER).value
+    session.at.selectbox(key=page.ANIMAL_KEY).set_value("synthetic:sample:0102").run()
     session.check()
-    assert session.result.run == "synthetic_constrained"
-    expected = scenario_by_id("crude-protein-270").expected_status
-    assert session.result.comparison.status == expected
+    assert len(animals) == 20
+    assert session.at.selectbox(key=page.ANIMAL_KEY).value == "synthetic:sample:0102"
+    assert session.at.slider(key=FIBER).value != first
+    assert all(delta == "sin cambio" for _, delta in session.metrics().values())
 
 
-def test_e2e_10_reset_clears_the_session() -> None:
-    session = Session().catalog("crude-protein-270")
+def test_e2e_06_response_curve_view(session: Session) -> None:
+    session.go("gemelo").view(page.VIEWS[1])
+    assert session.at.selectbox(key=page.CURVE_KEY).value == "diet.composition.crude_fiber"
+    assert "a lo largo del rango de entrenamiento" in session.text()
+
+
+def test_e2e_07_sensitivity_view_names_the_strongest_input(session: Session) -> None:
+    session.go("gemelo").view(page.VIEWS[2])
+    assert "la entrada que más mueve el total es" in session.text()
+
+
+def test_e2e_08_graph_view_explains_what_can_be_edited(session: Session) -> None:
+    session.go("gemelo").view(page.VIEWS[0])
+    assert "El anillo coral marca los nodos con una entrada modificada" in session.text()
+
+
+def test_e2e_09_model_page_shows_fit_rule_and_limits(session: Session) -> None:
+    session.go("modelo")
+    assert len(session.at.dataframe) == 2
+    subheaders = [s.value for s in session.at.subheader]
+    assert "La regla sintética que el modelo aprende" in subheaders
+    assert "Qué no se puede afirmar" in subheaders
+
+
+def test_e2e_10_sidebar_reset_clears_the_twin(session: Session) -> None:
+    session.go("gemelo").set(FIBER, 50.0)
+    assert "Modificadas" in session.text()
     session.at.button(key="reset_state").click().run()
     session.check()
-    assert session.result is None
-    session.go("resultados")
-    assert "Aún no hay resultado" in session.text()
-
-
-def test_e2e_11_every_page_opens_without_a_scenario() -> None:
-    session = Session()
-    for page in ("inicio", "escenario", "resultados", "grafo", "explicacion", "comparacion"):
-        session.go(page)
+    assert "Sin cambios" in session.text()
