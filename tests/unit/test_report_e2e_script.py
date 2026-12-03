@@ -45,3 +45,12 @@ def test_report_counts_match_the_cases(tmp_path: Path) -> None:
     text = (tmp_path / "report.md").read_text(encoding="utf-8")
     assert "| E2E-02 | 2 | 1 | 1 | boom |" in text
     assert "3 pruebas; 2 pasan, 1 fallan" in text
+
+
+def test_case_label_names_tests_outside_the_numbered_cases() -> None:
+    assert report_e2e.case_label("test_e2e_02_catalog[crude-protein-270]") == "E2E-02"
+    assert (
+        report_e2e.case_label("test_preliminary_demo_script_runs_step_by_step")
+        == "test_preliminary_demo_script_runs_step_by_step"
+    )
+    assert report_e2e.case_label("test_demo[a]") == "test_demo"
