@@ -38,6 +38,7 @@ import dataclasses
 import hashlib
 import io
 import json
+import threading
 import warnings
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
@@ -587,6 +588,9 @@ class ScenarioEngine:
         self.run_dir = Path(run_dir)
         self.base = base
         self.loaded = load_compositional_run(self.run_dir, device=device)
+        self._lock = threading.RLock()
+        """Serializa el uso del modelo: la Web App comparte un motor entre sesiones y MC-dropout
+        cambia el modo de sus capas de dropout mientras corre (#412)."""
         info = self.loaded.info
         if info["dataset_id"] != base.dataset_id:
             raise ScenarioContractError(
@@ -772,14 +776,16 @@ class ScenarioEngine:
         from nutrigraphdt.models.uncertainty import PredictiveDistribution, sample_mc_dropout
 
         loaded = self.loaded
-        samples = sample_mc_dropout(
-            loaded.model,
-            [self.model_input(request)],
-            loaded.transform,
-            passes=passes,
-            seed=seed,
-            batch_size=1,
-        )
+        with self._lock:
+            samples = sample_mc_dropout(
+                loaded.model,
+                [self.model_input(request)],
+                loaded.transform,
+                passes=passes,
+                seed=seed,
+                batch_size=1,
+            )
+            loaded.model.eval()
         distribution = PredictiveDistribution.from_samples(samples, [request.base_instance])
         scale = self.calibration.scale if self.calibration is not None else None
         lower, upper = distribution.interval(level, scale)
@@ -826,7 +832,9 @@ class ScenarioEngine:
                     ]
                 ) from error
         graph = self._aligned(self._prepared(self.base.graph(request.base_instance, request)))
-        _, outputs = predict_compositional(self.loaded, [graph])
+        with self._lock:
+            self.loaded.model.eval()
+            _, outputs = predict_compositional(self.loaded, [graph])
         z1, z2, log_total = (float(v) for v in outputs[0])
         fractions = fractions_from_log_ratios(z1, z2)
         result = self.support.check([fractions])[0]
