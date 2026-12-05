@@ -66,6 +66,8 @@ Validación de valores en el motor:
 - Las magnitudes en `g_kg`, `MJ_kg`, `CFU_kg`, `d` y `g` no pueden ser negativas, y un componente
   de la dieta en g/kg no supera 1000 g/kg. Son cotas de la unidad, no umbrales científicos
   (A81-P4, #290).
+- Ningún valor numérico supera en magnitud el máximo de `float32` (`MODEL_FLOAT_MAX`), el tipo
+  de los tensores del modelo. Es una cota numérica, no científica (A129, #425).
 
 INS-05 a INS-07 comparan la instancia derivada de un animal real con su origen; cualquier
 hallazgo detiene la predicción, porque significaría que cambió algo no declarado.
@@ -76,7 +78,7 @@ hallazgo detiene la predicción, porque significaría que cambió algo no declar
 |---|---|
 | `contract_version` | `"1.0.0"` |
 | `request` | La petición validada. |
-| `status` | `estimable` o `no_estimable`, según `EmpiricalSupport.check` (#245). |
+| `status` | `estimable` o `no_estimable`, según `EmpiricalSupport.check` (#245). También `no_estimable` si la salida del modelo no es finita (`NON_FINITE_REASON`, A129). |
 | `fractions` | Fracciones molares de acetato, propionato y n-butirato (suman 1), o `null` si no es estimable. |
 | `log_total` | `ln T`, con `T` la suma de los tres AGCC en mmol/kg de digesta fresca, o `null` si no es estimable. |
 | `reasons` | Por qué no es estimable: qué fracción, con qué valor y fuera de qué intervalo. Vacío si es estimable. |
