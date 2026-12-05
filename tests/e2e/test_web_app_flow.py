@@ -170,3 +170,40 @@ def test_e2e_10_sidebar_reset_clears_the_twin(session: Session) -> None:
     session.at.button(key="reset_state").click().run()
     session.check()
     assert "Sin cambios" in session.text()
+
+
+# -- robustez (A129, #425) -------------------------------------------------------
+
+
+def _all_sliders_to(session: Session, end: str) -> None:
+    for slider in list(session.at.slider):
+        key = slider.key
+        assert key is not None
+        session.set(key, getattr(session.at.slider(key=key), end))
+
+
+def test_e2e_11_all_inputs_at_their_maximum_show_not_estimable(session: Session) -> None:
+    session.go("gemelo")
+    session.at.selectbox(key=page.ANIMAL_KEY).set_value("synthetic:sample:0101").run()
+    session.check()
+    _all_sliders_to(session, "max")
+    assert "No estimable." in session.text()
+    assert session.metrics() == {}
+
+
+def test_e2e_12_views_survive_a_not_estimable_scenario(session: Session) -> None:
+    for name in page.VIEWS:
+        session.go("gemelo").view(name)
+        assert "No estimable." in session.text()
+    session.view(page.VIEWS[0])
+
+
+def test_e2e_13_all_inputs_at_their_minimum_and_back(session: Session) -> None:
+    session.go("gemelo")
+    _all_sliders_to(session, "min")
+    assert "AGCC totales (mmol/kg)" in session.metrics()
+    session.at.button[
+        [b.label for b in session.at.button].index("Restablecer las entradas del animal")
+    ].click().run()
+    session.check()
+    assert all(delta == "sin cambio" for _, delta in session.metrics().values())
