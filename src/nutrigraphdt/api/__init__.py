@@ -44,6 +44,8 @@ _ENGINE_NAMES = frozenset(
         "INTERVAL_PASSES",
         "IN_TRAIN_WARNING",
         "INTERVENABLE_NODE_TYPES",
+        "MODEL_FLOAT_MAX",
+        "NON_FINITE_REASON",
         "ScenarioBase",
         "ScenarioEngine",
         "d1_base",

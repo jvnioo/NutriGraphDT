@@ -20,9 +20,54 @@ usa una sola sesión de Streamlit sobre la página Gemelo y la página Modelo y 
 | E2E-08 | Vista Grafo del animal | Grafo con la nota de qué se edita. |
 | E2E-09 | Página Modelo y datos | R² de test, la regla y los límites. |
 | E2E-10 | Mover una entrada y «Reiniciar el escenario» (barra lateral) | La página Gemelo vuelve al animal base. |
+| E2E-11 | Animal 0101 con las ocho entradas en el máximo del control (A129) | Aviso «No estimable.» con sus motivos y ninguna cifra. |
+| E2E-12 | Las tres vistas con ese escenario no estimable (A129) | Cada vista se dibuja sin error y mantiene el aviso. |
+| E2E-13 | Las ocho entradas en el mínimo y «Restablecer» (A129) | Muestra cifras; al restablecer, todo vuelve a «sin cambio». |
 
 `tests/e2e/test_demo_script.py` recorre paso a paso el [guion de la demostración](demo-script.md)
 y comprueba sus cifras; en el reporte aparece con el nombre de su prueba.
+
+## Robustez ante entradas incompletas y extremas (A129, #425)
+
+- **Suite:** `tests/integration/test_api_robustness.py` (motor y lógica de la página Gemelo) y
+  los casos E2E-11 a E2E-13 de arriba (la app). Corren con `pytest`; los E2E también con
+  `pytest -m e2e`.
+- **Datos:** corrida congelada `synthetic_response` y el animal `synthetic:sample:0101` de su test.
+
+Propiedad comprobada en todos los casos: una entrada inválida se rechaza con
+`ScenarioContractError` y un mensaje que nombra la variable o el campo; una entrada válida da una
+respuesta del contrato, y si es `no_estimable` no lleva fracciones, `ln T` ni intervalo. Si es
+estimable, sus fracciones están dentro del soporte, y una entrada fuera del rango de entrenamiento
+se advierte.
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| ROB-01 | Petición incompleta: sin versión, sin animal, animal vacío, `intervention` nula, ítem sin variable o sin valor, valor nulo, petición nula o de texto | Error que nombra el campo que falta. |
+| ROB-02 | Sin la clave `intervention` | Igual al basal con lista vacía. |
+| ROB-03 | Animal inexistente, solo espacios o de otra cohorte | Error «no existe». |
+| ROB-04 | Variable fuera del vocabulario de la corrida (`host.covariates.sex`, `taxon.abundance`, `diet.name`) | Error «no es una variable declarada». |
+| ROB-05 | Valor booleano, texto, lista u objeto en una variable numérica | Error. |
+| ROB-06 | `NaN`, `inf`, `-inf` | Error «finito». |
+| ROB-07 | Valor negativo en cada una de las nueve variables | Error «no puede ser negativo». |
+| ROB-08 | Componente de la dieta en g/kg sobre 1000 | Error «supera 1000 g/kg». |
+| ROB-09 | Cada variable en 1e39, 1.7e308 y 10⁴⁰⁰ (fuera de `float32`) | Error «rango numérico» (defecto corregido, abajo). El límite `float32` exacto se acepta. |
+| ROB-10 | Energía metabolizable en 3e38 MJ/kg (la salida del modelo no es finita) | `no_estimable` con el motivo de salida no finita (defecto corregido, abajo). |
+| ROB-11 | Barrido de cada variable en 0, 1e-9, 1000, 1e6, 1e12, 1e30 y 3e38, con intervalo | Error de esa variable o respuesta válida; si es estimable fuera del train, lleva la advertencia y su intervalo. |
+| ROB-12 | Las ocho entradas a la vez en 0, en el mínimo y en el máximo de entrenamiento | Respuesta válida. |
+| ROB-13 | Las ocho entradas en el máximo de entrenamiento | `no_estimable`: los controles de la app pueden llegar a un escenario fuera del soporte, y la app lo muestra (E2E-11). |
+| ROB-14 | Curva, «¿Qué entrada pesa más?» y comparación con puntos no estimables | Esos puntos quedan sin cifras; la comparación queda vacía. |
+| ROB-15 | Entradas que el animal no tiene | No entran a la petición. |
+| ROB-16 | Valores fuera del rango de un control | `Control.clamp` los lleva al mínimo o al máximo de entrenamiento. |
+
+### Defectos (A129)
+
+| Defecto | Severidad | Caso | Corrección |
+|---|---|---|---|
+| Un valor de magnitud mayor que el máximo de `float32` (p. ej. dosis 1e100 UFC/kg o un entero de 400 cifras) llegaba al modelo y salía un `RuntimeError` u `OverflowError` de PyTorch en vez de un error del contrato. | P1: la API se cae con una entrada | ROB-09 | `ScenarioBase` rechaza el valor con `ScenarioContractError` («fuera del rango numérico que el modelo puede representar»), antes de construir el grafo (`MODEL_FLOAT_MAX`). |
+| Un valor representable pero enorme (energía 3e38 MJ/kg) daba log-razones `NaN` y un `ValueError` al pasar a fracciones. | P1: la API se cae con una entrada | ROB-10 | `ScenarioEngine.predict` responde `no_estimable` con el motivo `NON_FINITE_REASON` cuando la salida del modelo no es finita. |
+
+Los controles de la página Gemelo se limitan al rango de entrenamiento, así que ninguno de los dos
+defectos se alcanzaba desde la app; sí desde la API.
 
 ## Suite anterior (A105)
 

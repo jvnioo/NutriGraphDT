@@ -1,24 +1,24 @@
 {
   "format_version": "1.0.0",
-  "created_at": "2026-12-03T12:45:16+00:00",
+  "created_at": "2026-12-05T00:47:44+00:00",
   "git": {
-    "commit": "366a824608bd5a4a00a01ffd0e50dcc4575f7496",
+    "commit": "aae654f2fd9e0ede1e715dc998f0a88cfeb96f0c",
     "dirty": true
   },
   "environment": {
-    "python": "3.13.17",
-    "platform": "Windows-11-10.0.26300-SP0",
-    "torch": "2.15.0+cpu",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cu132",
     "torch_geometric": "2.8.1",
     "streamlit": "1.67.0",
     "plotly": "7.2.0",
     "pydantic": "2.14.4"
   },
   "command": "pytest -m e2e tests/e2e",
-  "seconds": 28.1,
+  "seconds": 93.7,
   "totals": {
-    "tests": 11,
-    "passed": 11,
+    "tests": 14,
+    "passed": 14,
     "failed": 0,
     "skipped": 0
   },
@@ -27,63 +27,63 @@
       "case": "test_demo_script_runs_step_by_step",
       "test": "test_demo_script_runs_step_by_step",
       "outcome": "passed",
-      "seconds": 15.28,
+      "seconds": 33.24,
       "detail": ""
     },
     {
       "case": "E2E-01",
       "test": "test_e2e_01_opens_on_the_basal_of_a_test_animal",
       "outcome": "passed",
-      "seconds": 1.32,
+      "seconds": 1.91,
       "detail": ""
     },
     {
       "case": "E2E-02",
       "test": "test_e2e_02_more_fiber_raises_the_total_and_marks_the_input",
       "outcome": "passed",
-      "seconds": 0.77,
+      "seconds": 1.83,
       "detail": ""
     },
     {
       "case": "E2E-03",
       "test": "test_e2e_03_an_input_without_effect_barely_moves_the_prediction",
       "outcome": "passed",
-      "seconds": 0.93,
+      "seconds": 1.79,
       "detail": ""
     },
     {
       "case": "E2E-04",
       "test": "test_e2e_04_reset_returns_to_the_animal_values",
       "outcome": "passed",
-      "seconds": 0.04,
+      "seconds": 0.09,
       "detail": ""
     },
     {
       "case": "E2E-05",
       "test": "test_e2e_05_changing_the_animal_loads_its_inputs",
       "outcome": "passed",
-      "seconds": 0.72,
+      "seconds": 2.05,
       "detail": ""
     },
     {
       "case": "E2E-06",
       "test": "test_e2e_06_response_curve_view",
       "outcome": "passed",
-      "seconds": 1.34,
+      "seconds": 2.88,
       "detail": ""
     },
     {
       "case": "E2E-07",
       "test": "test_e2e_07_sensitivity_view_names_the_strongest_input",
       "outcome": "passed",
-      "seconds": 2.04,
+      "seconds": 4.51,
       "detail": ""
     },
     {
       "case": "E2E-08",
       "test": "test_e2e_08_graph_view_explains_what_can_be_edited",
       "outcome": "passed",
-      "seconds": 0.03,
+      "seconds": 0.1,
       "detail": ""
     },
     {
@@ -97,7 +97,28 @@
       "case": "E2E-10",
       "test": "test_e2e_10_sidebar_reset_clears_the_twin",
       "outcome": "passed",
-      "seconds": 1.59,
+      "seconds": 3.79,
+      "detail": ""
+    },
+    {
+      "case": "E2E-11",
+      "test": "test_e2e_11_all_inputs_at_their_maximum_show_not_estimable",
+      "outcome": "passed",
+      "seconds": 13.82,
+      "detail": ""
+    },
+    {
+      "case": "E2E-12",
+      "test": "test_e2e_12_views_survive_a_not_estimable_scenario",
+      "outcome": "passed",
+      "seconds": 7.45,
+      "detail": ""
+    },
+    {
+      "case": "E2E-13",
+      "test": "test_e2e_13_all_inputs_at_their_minimum_and_back",
+      "outcome": "passed",
+      "seconds": 12.62,
       "detail": ""
     }
   ]
