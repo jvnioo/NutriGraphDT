@@ -38,6 +38,7 @@ import dataclasses
 import hashlib
 import io
 import json
+import math
 import threading
 import warnings
 from collections import defaultdict
@@ -51,6 +52,7 @@ from nutrigraphdt.api.contract import (
     API_CONTRACT_VERSION,
     CAUSAL_WARNING,
     ESTIMABLE,
+    NOT_ESTIMABLE,
     SCFA_COMPONENTS,
     SYNTHETIC_WARNING,
     Bounds,
@@ -108,6 +110,13 @@ NONNEGATIVE_UNITS: Final[frozenset[str]] = frozenset({"g_kg", "MJ_kg", "CFU_kg",
 MASS_FRACTION_UNIT: Final[str] = "g_kg"
 MASS_FRACTION_MAX: Final[float] = 1000.0
 """Un componente en g/kg de alimento no supera 1000 g/kg: es una cota de la unidad."""
+MODEL_FLOAT_MAX: Final[float] = 3.4028234663852886e38
+"""Mayor valor finito de `float32`, el tipo de los tensores del modelo: una entrada de mayor
+magnitud no se puede representar (A129, #425). Es una cota numérica, no científica."""
+NON_FINITE_REASON: Final[str] = (
+    "el modelo no da una predicción finita para estas entradas (valores fuera de toda escala)"
+)
+"""Motivo `no_estimable` cuando la salida del modelo no es finita (A129, #425)."""
 
 INTERVAL_METHOD: Final[str] = "mc_dropout_sin_calibrar"
 """Intervalo MC-dropout del modelo congelado, sin factor de calibración (A101-P1)."""
@@ -305,6 +314,18 @@ class ScenarioBase:
             if isinstance(value, bool) or not isinstance(value, int | float):
                 raise ScenarioContractError(
                     [f"{variable.variable}: se esperaba un número; se recibió {value!r}."]
+                )
+            try:
+                magnitude = abs(float(value))
+            except OverflowError:
+                magnitude = math.inf
+            if magnitude > MODEL_FLOAT_MAX:
+                shown = f"{value:.6g}" if math.isfinite(magnitude) else "el valor"
+                raise ScenarioContractError(
+                    [
+                        f"{variable.variable}: {shown} {variable.unit} está fuera del rango "
+                        f"numérico que el modelo puede representar (±{MODEL_FLOAT_MAX:.4g})."
+                    ]
                 )
             units = {unit.strip() for unit in variable.unit.split("|")}
             if value < 0 and units <= NONNEGATIVE_UNITS:
@@ -836,26 +857,31 @@ class ScenarioEngine:
             self.loaded.model.eval()
             _, outputs = predict_compositional(self.loaded, [graph])
         z1, z2, log_total = (float(v) for v in outputs[0])
-        fractions = fractions_from_log_ratios(z1, z2)
-        result = self.support.check([fractions])[0]
+        finite = all(math.isfinite(v) for v in (z1, z2, log_total))
+        if finite:
+            fractions = fractions_from_log_ratios(z1, z2)
+            result = self.support.check([fractions])[0]
+            status, reasons = result.status, result.reasons
+        else:
+            status, reasons = NOT_ESTIMABLE, (NON_FINITE_REASON,)
         notes = [CAUSAL_WARNING, *self.base.warnings]
         if not request.intervention:
             notes.append(BASAL_WARNING)
         if request.base_instance in self.train_ids:
             notes.append(IN_TRAIN_WARNING)
         notes.extend(self._coverage_warnings(request))
-        estimable = result.status == ESTIMABLE
+        estimable = status == ESTIMABLE
         return ScenarioResponse(
             contract_version=API_CONTRACT_VERSION,
             request=request,
-            status=result.status,
+            status=status,
             fractions=(
                 SCFAFractions(**dict(zip(SCFA_COMPONENTS, fractions, strict=True)))
                 if estimable
                 else None
             ),
             log_total=log_total if estimable else None,
-            reasons=result.reasons,
+            reasons=reasons,
             interval=self.interval(request) if (with_interval and estimable) else None,
             model=self.model_ref,
             support=self.support_ref,
@@ -892,6 +918,8 @@ __all__ = [
     "INTERVAL_METHOD",
     "INTERVAL_PASSES",
     "IN_TRAIN_WARNING",
+    "MODEL_FLOAT_MAX",
+    "NON_FINITE_REASON",
     "RESPONSE_WARNING",
     "INTERVENABLE_NODE_TYPES",
     "ScenarioBase",
