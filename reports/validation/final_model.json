@@ -1,0 +1,370 @@
+{
+  "final_validation_version": "1.0.0",
+  "environment": {
+    "python": "3.13.17",
+    "torch": "2.15.0+cpu",
+    "torch_geometric": "2.8.1",
+    "pydantic": "2.14.4"
+  },
+  "synthetic": {
+    "is_synthetic": true,
+    "delivery_run": "synthetic_response",
+    "delivery_run_id": "20261203-011006_homo_sage_with_inferred_s0_f0",
+    "reproduction": {
+      "animals": 20,
+      "max_abs_difference": 1.1920928955078125e-07,
+      "tolerance": 0.0001,
+      "passed": true
+    },
+    "fit": {
+      "fraction_mae_pp": 0.7112076371061127,
+      "fraction_r2": 0.9151102655347327,
+      "log_total_mae": 0.04404829223283833,
+      "log_total_r2": 0.9185829615732725,
+      "reconstructed_mae": 1.2402302810383095,
+      "reconstructed_r2": 0.8781162149424984
+    },
+    "rule_recovery": [
+      {
+        "variable": "diet.composition.crude_protein",
+        "label": "Proteína bruta",
+        "estimable_pairs": 19,
+        "animals": 20,
+        "declared": {
+          "log_total": -0.24,
+          "logit_propionate": 0.6,
+          "logit_butyrate": 0.0
+        },
+        "recovered": {
+          "log_total": -0.2320050314853066,
+          "logit_propionate": 0.5182391750185114,
+          "logit_butyrate": 0.023391033473767687
+        },
+        "direction_ok": true
+      },
+      {
+        "variable": "diet.composition.crude_fiber",
+        "label": "Fibra bruta",
+        "estimable_pairs": 19,
+        "animals": 20,
+        "declared": {
+          "log_total": 0.6,
+          "logit_propionate": -0.2,
+          "logit_butyrate": 0.9
+        },
+        "recovered": {
+          "log_total": 0.5816409085926256,
+          "logit_propionate": -0.1996666883167468,
+          "logit_butyrate": 0.7923021849833036
+        },
+        "direction_ok": true
+      },
+      {
+        "variable": "diet.composition.crude_fat",
+        "label": "Grasa bruta",
+        "estimable_pairs": 20,
+        "animals": 20,
+        "declared": {
+          "log_total": 0.0,
+          "logit_propionate": 0.0,
+          "logit_butyrate": 0.0
+        },
+        "recovered": {
+          "log_total": 0.0016809940338134766,
+          "logit_propionate": 0.013174754381179838,
+          "logit_butyrate": -0.008585888147354104
+        },
+        "direction_ok": true
+      },
+      {
+        "variable": "diet.composition.metabolizable_energy",
+        "label": "Energía metabolizable",
+        "estimable_pairs": 20,
+        "animals": 20,
+        "declared": {
+          "log_total": 0.3,
+          "logit_propionate": 0.0,
+          "logit_butyrate": 0.0
+        },
+        "recovered": {
+          "log_total": 0.22454345226287842,
+          "logit_propionate": 0.02996632158756255,
+          "logit_butyrate": 0.01797319650650021
+        },
+        "direction_ok": true
+      },
+      {
+        "variable": "diet.composition.calcium",
+        "label": "Calcio",
+        "estimable_pairs": 20,
+        "animals": 20,
+        "declared": {
+          "log_total": 0.0,
+          "logit_propionate": 0.0,
+          "logit_butyrate": 0.0
+        },
+        "recovered": {
+          "log_total": -0.008772826194763184,
+          "logit_propionate": -0.0007762819528579934,
+          "logit_butyrate": -0.015830439329147284
+        },
+        "direction_ok": true
+      },
+      {
+        "variable": "diet.composition.total_phosphorus",
+        "label": "Fósforo total",
+        "estimable_pairs": 20,
+        "animals": 20,
+        "declared": {
+          "log_total": 0.0,
+          "logit_propionate": 0.0,
+          "logit_butyrate": 0.0
+        },
+        "recovered": {
+          "log_total": -0.021835184097290038,
+          "logit_propionate": -0.01973580121994014,
+          "logit_butyrate": -0.03857735395431516
+        },
+        "direction_ok": true
+      },
+      {
+        "variable": "additive.dose",
+        "label": "Dosis del probiótico",
+        "estimable_pairs": 19,
+        "animals": 20,
+        "declared": {
+          "log_total": 0.24,
+          "logit_propionate": 0.0,
+          "logit_butyrate": 0.6
+        },
+        "recovered": {
+          "log_total": 0.24540928790443822,
+          "logit_propionate": 0.016670440372667798,
+          "logit_butyrate": 0.5459738122789484
+        },
+        "direction_ok": true
+      },
+      {
+        "variable": "host.covariates.age_days",
+        "label": "Edad",
+        "estimable_pairs": 20,
+        "animals": 20,
+        "declared": {
+          "log_total": 0.4,
+          "logit_propionate": -0.3,
+          "logit_butyrate": 0.0
+        },
+        "recovered": {
+          "log_total": 0.40635383129119873,
+          "logit_propionate": -0.28666508495807647,
+          "logit_butyrate": 0.04624928832054136
+        },
+        "direction_ok": true
+      }
+    ],
+    "catalog_run": "synthetic",
+    "catalog_run_id": "20261113-031630_homo_sage_with_inferred_s0_f0",
+    "scenarios": [
+      {
+        "scenario": "additive-dose-control",
+        "expected_status": "no_estimable",
+        "status": "no_estimable",
+        "passed": true,
+        "differences": {}
+      },
+      {
+        "scenario": "additive-dose-null",
+        "expected_status": "estimable",
+        "status": "estimable",
+        "passed": true,
+        "differences": {
+          "acetate": 0.0,
+          "propionate": 0.0,
+          "butyrate": 0.0,
+          "log_total": 0.0
+        }
+      },
+      {
+        "scenario": "basal",
+        "expected_status": "estimable",
+        "status": "estimable",
+        "passed": true,
+        "differences": {
+          "acetate": 0.0,
+          "propionate": 0.0,
+          "butyrate": 0.0,
+          "log_total": 0.0
+        }
+      },
+      {
+        "scenario": "crude-protein-195",
+        "expected_status": "estimable",
+        "status": "estimable",
+        "passed": true,
+        "differences": {
+          "acetate": 0.0012536685024491234,
+          "propionate": 0.0018854306625043782,
+          "butyrate": -0.003139099164953446,
+          "log_total": 0.008250713348388672
+        }
+      },
+      {
+        "scenario": "crude-protein-270",
+        "expected_status": "estimable",
+        "status": "estimable",
+        "passed": true,
+        "differences": {
+          "acetate": -0.0023692608897917244,
+          "propionate": -0.0060683251039040376,
+          "butyrate": 0.00843758599369579,
+          "log_total": -0.02699136734008789
+        }
+      },
+      {
+        "scenario": "crude-protein-null",
+        "expected_status": "estimable",
+        "status": "estimable",
+        "passed": true,
+        "differences": {
+          "acetate": 0.0,
+          "propionate": 0.0,
+          "butyrate": 0.0,
+          "log_total": 0.0
+        }
+      }
+    ]
+  },
+  "d1": {
+    "is_exploratory": true,
+    "models": [
+      {
+        "family": "baseline",
+        "model": "random_forest",
+        "fraction_mae_pp_mean": 3.7962916063745906,
+        "fraction_mae_pp_std": 0.7140026520737535,
+        "fraction_r2_mean": 0.14776659240255074,
+        "fraction_r2_std": 0.2697228929492526,
+        "log_total_r2_mean": -0.2658143224087139,
+        "log_total_r2_std": 0.5926072128571584
+      },
+      {
+        "family": "baseline",
+        "model": "elasticnet",
+        "fraction_mae_pp_mean": 3.954774356434356,
+        "fraction_mae_pp_std": 0.7035237025388437,
+        "fraction_r2_mean": 0.0715630025958572,
+        "fraction_r2_std": 0.31865693423985564,
+        "log_total_r2_mean": -0.40661394663162637,
+        "log_total_r2_std": 0.7907528860790556
+      },
+      {
+        "family": "baseline",
+        "model": "ridge_design",
+        "fraction_mae_pp_mean": 3.976387392255342,
+        "fraction_mae_pp_std": 0.7186226627067677,
+        "fraction_r2_mean": 0.05963032860954516,
+        "fraction_r2_std": 0.29018577175201404,
+        "log_total_r2_mean": -0.3409435125364269,
+        "log_total_r2_std": 0.4511779922967002
+      },
+      {
+        "family": "baseline",
+        "model": "day_only",
+        "fraction_mae_pp_mean": 4.02722035303304,
+        "fraction_mae_pp_std": 0.6354172594415314,
+        "fraction_r2_mean": 0.03605785708816808,
+        "fraction_r2_std": 0.29802286972200115,
+        "log_total_r2_mean": -0.32465472770291315,
+        "log_total_r2_std": 0.7228111022299518
+      },
+      {
+        "family": "baseline",
+        "model": "hist_gradient_boosting",
+        "fraction_mae_pp_mean": 4.266614836967825,
+        "fraction_mae_pp_std": 0.6713895730186539,
+        "fraction_r2_mean": -0.10822106354287996,
+        "fraction_r2_std": 0.35143172030743675,
+        "log_total_r2_mean": -0.8357365396371673,
+        "log_total_r2_std": 1.3866833368963567
+      },
+      {
+        "family": "baseline",
+        "model": "dummy_mean",
+        "fraction_mae_pp_mean": 4.63227739681836,
+        "fraction_mae_pp_std": 0.7511889862072344,
+        "fraction_r2_mean": -0.238442221522132,
+        "fraction_r2_std": 0.3032608096705505,
+        "log_total_r2_mean": -0.32189527856096517,
+        "log_total_r2_std": 0.5113612708301465
+      },
+      {
+        "family": "baseline",
+        "model": "ridge",
+        "fraction_mae_pp_mean": 4.395001211888359,
+        "fraction_mae_pp_std": 1.535674309254202,
+        "fraction_r2_mean": -0.5457747665198789,
+        "fraction_r2_std": 1.9930725664695768,
+        "log_total_r2_mean": -0.6327392097315537,
+        "log_total_r2_std": 0.9444949534400124
+      },
+      {
+        "family": "gnn",
+        "model": "homo_sage",
+        "fraction_mae_pp_mean": 3.888790540550258,
+        "fraction_mae_pp_std": 0.6627585828661251,
+        "fraction_r2_mean": 0.06787548150927743,
+        "fraction_r2_std": 0.31107240627520255,
+        "log_total_r2_mean": -0.3542741529157712,
+        "log_total_r2_std": 0.6130054270330497
+      },
+      {
+        "family": "gnn",
+        "model": "hetero_gat",
+        "fraction_mae_pp_mean": 3.9466646153195146,
+        "fraction_mae_pp_std": 0.6823402948203274,
+        "fraction_r2_mean": 0.05626519967286848,
+        "fraction_r2_std": 0.32610393262927656,
+        "log_total_r2_mean": -0.38428310619720824,
+        "log_total_r2_std": 0.7130166972452637
+      },
+      {
+        "family": "gnn",
+        "model": "hetero_sage",
+        "fraction_mae_pp_mean": 3.9420019737274608,
+        "fraction_mae_pp_std": 0.6595479063049943,
+        "fraction_r2_mean": 0.044536059563323044,
+        "fraction_r2_std": 0.2704932741233863,
+        "log_total_r2_mean": -0.3838017969501331,
+        "log_total_r2_std": 0.5396947066997871
+      }
+    ]
+  },
+  "previous": {
+    "response_fraction_r2": 0.92,
+    "response_log_total_r2": 0.92,
+    "response_reconstructed_r2": 0.88
+  },
+  "passed": true,
+  "deviations": [
+    {
+      "deviation": "Proteína bruta: 1 de 20 animales con un extremo no estimable",
+      "explanation": "La combinación de ese extremo con las demás entradas del animal cae fuera del soporte de las fracciones (D-06 §7); se informa sin cifras, como debe."
+    },
+    {
+      "deviation": "Fibra bruta: 1 de 20 animales con un extremo no estimable",
+      "explanation": "La combinación de ese extremo con las demás entradas del animal cae fuera del soporte de las fracciones (D-06 §7); se informa sin cifras, como debe."
+    },
+    {
+      "deviation": "Energía metabolizable, `log_total`: recuperado +0.225 frente a +0.300 declarado (75%)",
+      "explanation": "El modelo atenúa el efecto. Es una estimación con 80 animales de train, ruido de 0,04 en cada línea, `weight_decay` y detención temprana (`configs/training/api_response.json`); la dirección es la correcta."
+    },
+    {
+      "deviation": "Dosis del probiótico: 1 de 20 animales con un extremo no estimable",
+      "explanation": "La combinación de ese extremo con las demás entradas del animal cae fuera del soporte de las fracciones (D-06 §7); se informa sin cifras, como debe."
+    },
+    {
+      "deviation": "D1: la mejor GNN (`homo_sage`, R² 0.07) no alcanza al mejor baseline (`random_forest`, 0.15)",
+      "explanation": "Ya registrado en #142 (criterio de F4 no cumplido en D1). Con 56 animales, 3 de 11 relaciones y una dispersión entre folds mayor que la diferencia, no es concluyente. D1 es exploratorio (#296)."
+    }
+  ]
+}

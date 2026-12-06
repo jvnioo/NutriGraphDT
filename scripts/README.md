@@ -443,4 +443,13 @@ usage guide.
 
   ```bash
   python scripts/check_reference_scenarios.py
+
+- `validate_final_model.py` — final validation of the delivery model (A121, #424): reproduction,
+  out-of-sample fit and recovery of the declared rule for `synthetic_response`, catalog scenarios
+  with the `synthetic` run, and the exploratory D1 pen-CV metrics from the versioned reports.
+  Writes `reports/validation/final_model.{json,md}`; exits with 1 if a check fails. See
+  [`docs/models/final-validation.md`](../docs/models/final-validation.md).
+
+  ```bash
+  python scripts/validate_final_model.py
   ```
