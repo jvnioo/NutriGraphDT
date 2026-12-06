@@ -139,6 +139,52 @@
           }
         ]
       }
+    },
+    {
+      "id": "response-basal",
+      "run": "synthetic_response",
+      "label": "Sintético con respuesta · basal del animal 0101 (test)",
+      "note": "Datos sintéticos. No cambia ninguna variable: control de calidad del simulador.",
+      "expected_status": "estimable",
+      "request": {
+        "contract_version": "1.0.0",
+        "base_instance": "synthetic:sample:0101",
+        "intervention": []
+      }
+    },
+    {
+      "id": "response-high-fiber",
+      "run": "synthetic_response",
+      "label": "Sintético con respuesta · fibra bruta 65 g/kg (animal 0101)",
+      "note": "Datos sintéticos. 65 g/kg es el extremo del rango de entrenamiento; la regla sintética sube el total y el butirato con la fibra (#411).",
+      "expected_status": "estimable",
+      "request": {
+        "contract_version": "1.0.0",
+        "base_instance": "synthetic:sample:0101",
+        "intervention": [
+          {
+            "variable": "diet.composition.crude_fiber",
+            "value": 65.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "response-extreme-fiber",
+      "run": "synthetic_response",
+      "label": "Sintético con respuesta · fibra bruta 200 g/kg (animal 0101)",
+      "note": "Datos sintéticos. 200 g/kg está muy lejos del rango de entrenamiento (25 a 65 g/kg); la predicción cae fuera del soporte y no se informa como número.",
+      "expected_status": "no_estimable",
+      "request": {
+        "contract_version": "1.0.0",
+        "base_instance": "synthetic:sample:0101",
+        "intervention": [
+          {
+            "variable": "diet.composition.crude_fiber",
+            "value": 200.0
+          }
+        ]
+      }
     }
   ]
 }

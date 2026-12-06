@@ -21,7 +21,8 @@
   - [Módulos de la entrega y API pública (A120)](architecture/modules.md)
 - **Demo**
   - [Web App en Streamlit (A88)](demo.md)
-  - [Casos de prueba E2E de la Web App (A105)](process/e2e-cases.md)
+  - [Casos de prueba E2E de la Web App (#412)](process/e2e-cases.md)
+  - [Guion de la demostración: página Gemelo (#412)](process/demo-script.md)
   - [Guion preliminar de la demostración (A123)](process/demo-script-preliminary.md)
   - [Pruebas manuales de la plataforma](process/platform-manual-test.md)
   - [Guion de la prueba de usabilidad con Investigación (A100)](process/usability-test.md)
@@ -52,6 +53,7 @@
   - [Diccionario de datos](synthetic-dataset/synthetic-dataset-dictionary.md)
   - [Guía de uso](synthetic-dataset/synthetic-dataset-usage.md)
   - [Escenarios nutricionales y pruebas del generador](synthetic-dataset/escenarios-y-pruebas-entrega.md)
+  - [Cohorte con respuesta declarada (#411)](synthetic-dataset/response-cohort.md)
 - **Fuentes reales**
   - [D1 HoloFood (pollo; resultados exploratorios)](data-sources/holofood-source.md)
 - **Grafo**

@@ -9,6 +9,7 @@ del catálogo en la página Escenario con `AppTest`. Requiere los extras `graph`
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -44,6 +45,15 @@ def test_prepared_graph_passes_validate_graph(engines: dict[str, Any], scenario:
     prepared = service.prepare(engines["synthetic"], scenario.request())
     assert prepared.instance["derived_from"] == scenario.base_instance
     assert prepared.nodes and prepared.edges
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _legacy_run() -> Iterator[None]:
+    """La página Escenario anterior (fuera del menú desde #412) y su catálogo son de la corrida
+    `synthetic`; la corrida activa de la plataforma ahora es `synthetic_response`."""
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("NUTRIGRAPHDT_RUN", "synthetic")
+        yield
 
 
 def test_requests_do_not_write_to_disk(

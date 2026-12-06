@@ -37,6 +37,8 @@ _CSS: Final[str] = f"""
 .block-container {{ padding-top: 3.6rem; max-width: 1200px; }}
 [data-testid="stSidebar"] {{ background: {NAVY}; }}
 [data-testid="stSidebar"] * {{ color: #E8F1F2 !important; }}
+[data-testid="stSidebar"] button {{ background: transparent;
+  border: 1px solid rgba(232,241,242,.45); }}
 [data-testid="stSidebarNav"] a[aria-current="page"] {{ background: rgba(37,163,168,.22); }}
 .ng-kicker {{ letter-spacing: .14em; text-transform: uppercase; font-size: .72rem;
   color: {MUTED}; margin-bottom: .2rem; }}

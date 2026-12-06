@@ -38,6 +38,7 @@ import dataclasses
 import hashlib
 import io
 import json
+import threading
 import warnings
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
@@ -85,6 +86,10 @@ D1_FIXTURE_WARNING: Final[str] = (
 )
 BASAL_WARNING: Final[str] = (
     "Escenario basal: no cambia ninguna variable; sirve de control de calidad del simulador."
+)
+RESPONSE_WARNING: Final[str] = (
+    "Cohorte con respuesta declarada (#411): los AGCC de entrenamiento siguen una regla sintética "
+    "de la dieta, el aditivo y la edad. El modelo aprende esa regla; no es un efecto biológico."
 )
 IN_TRAIN_WARNING: Final[str] = (
     "El animal base está en el train de la corrida: la predicción no es una evaluación fuera de "
@@ -477,6 +482,23 @@ def synthetic_cohort_base(n_animals: int, first_seed: int) -> ScenarioBase:
     )
 
 
+def response_cohort_base(n_animals: int, first_seed: int) -> ScenarioBase:
+    """Base de la cohorte con respuesta declarada de `build_response_cohort` (datos **sintéticos**,
+    #411)."""
+    from nutrigraphdt.data.synthetic.response import RESPONSE_COHORT_ID, build_response_cohort
+    from nutrigraphdt.graph.heterodata import derive_schema
+
+    dataset = build_response_cohort(n_animals, first_seed=first_seed)
+    schema = derive_schema(dataset.nodes, dataset.edges, dataset.outputs)
+    return ScenarioBase.from_records(
+        dataset,
+        schema,
+        dataset_id=RESPONSE_COHORT_ID,
+        is_synthetic=True,
+        warnings=(SYNTHETIC_WARNING, RESPONSE_WARNING),
+    )
+
+
 def d1_base(
     directory: str | Path = D1_FIXTURE_DIR, *, dataset_id: str = D1_FIXTURE_DATASET_ID
 ) -> ScenarioBase:
@@ -566,6 +588,9 @@ class ScenarioEngine:
         self.run_dir = Path(run_dir)
         self.base = base
         self.loaded = load_compositional_run(self.run_dir, device=device)
+        self._lock = threading.RLock()
+        """Serializa el uso del modelo: la Web App comparte un motor entre sesiones y MC-dropout
+        cambia el modo de sus capas de dropout mientras corre (#412)."""
         info = self.loaded.info
         if info["dataset_id"] != base.dataset_id:
             raise ScenarioContractError(
@@ -751,14 +776,16 @@ class ScenarioEngine:
         from nutrigraphdt.models.uncertainty import PredictiveDistribution, sample_mc_dropout
 
         loaded = self.loaded
-        samples = sample_mc_dropout(
-            loaded.model,
-            [self.model_input(request)],
-            loaded.transform,
-            passes=passes,
-            seed=seed,
-            batch_size=1,
-        )
+        with self._lock:
+            samples = sample_mc_dropout(
+                loaded.model,
+                [self.model_input(request)],
+                loaded.transform,
+                passes=passes,
+                seed=seed,
+                batch_size=1,
+            )
+            loaded.model.eval()
         distribution = PredictiveDistribution.from_samples(samples, [request.base_instance])
         scale = self.calibration.scale if self.calibration is not None else None
         lower, upper = distribution.interval(level, scale)
@@ -805,7 +832,9 @@ class ScenarioEngine:
                     ]
                 ) from error
         graph = self._aligned(self._prepared(self.base.graph(request.base_instance, request)))
-        _, outputs = predict_compositional(self.loaded, [graph])
+        with self._lock:
+            self.loaded.model.eval()
+            _, outputs = predict_compositional(self.loaded, [graph])
         z1, z2, log_total = (float(v) for v in outputs[0])
         fractions = fractions_from_log_ratios(z1, z2)
         result = self.support.check([fractions])[0]
@@ -863,10 +892,12 @@ __all__ = [
     "INTERVAL_METHOD",
     "INTERVAL_PASSES",
     "IN_TRAIN_WARNING",
+    "RESPONSE_WARNING",
     "INTERVENABLE_NODE_TYPES",
     "ScenarioBase",
     "ScenarioEngine",
     "d1_base",
     "predict_scenario",
+    "response_cohort_base",
     "synthetic_cohort_base",
 ]

@@ -14,8 +14,9 @@ descarga completa de D1 (A81-P2, #288). Las usan `nutrigraphdt.api.demo` (`DEMO_
 |---|---|---|
 | `frozen_runs/synthetic/` | **Sintéticos** | Corrida `homo_sage` (`with_inferred`), semilla 0, fold 0, entrenada con la cohorte sintética de 20 animales de `build_synthetic_cohort` (semillas 1 a 20; `dataset_id = synthetic_cohort`). Train: 12 animales; val interno: 4; test: los 4 últimos (`synthetic:sample:0017` a `0020`). |
 | `frozen_runs/synthetic_constrained/` | **Sintéticos** | La misma cohorte, partición y semilla que `synthetic`, entrenada con la restricción D-06 `d06.hydrogen.propionate_bound` y λ = 0,1 (`configs/training/api_fixture_constrained.json`; λ elegida por el barrido sintético para `homo_sage`, `reports/constraints/lambda_sweep/synthetic/selection.json`). A96-P1 (#315). |
+| `frozen_runs/synthetic_response/` | **Sintéticos** | Corrida `homo_sage` (`with_inferred`), semilla 0, fold 0, entrenada con la cohorte de 120 animales con respuesta declarada de `build_response_cohort` (semillas 1 a 120; `dataset_id = synthetic_response_cohort`; `configs/training/api_response.json`). Train: 80; val interno: 20; test: los 20 últimos. Dieta, dosis del probiótico y edad varían, y los AGCC siguen una regla sintética de ellas ([`docs/synthetic-dataset/response-cohort.md`](../../../docs/synthetic-dataset/response-cohort.md)). #411. |
 | `frozen_runs/d1_fixture/` | **Reales** (D1, HoloFood) | Corrida `homo_sage` (`with_inferred`), semilla 0, fold 0, entrenada con los seis animales de `tests/fixtures/holofood/` (`dataset_id = D1_holofood_fixture`). Train: 4; val interno: 1; test: `SAMEA112904810` (Control). |
-| `scenarios.json` | Mixto, rotulado por escenario | Nueve escenarios de ejemplo, tres por corrida, con el estado que devuelve la corrida: en cada una, un basal y una intervención `estimable`, y una intervención `no_estimable`. |
+| `scenarios.json` | Mixto, rotulado por escenario | Doce escenarios de ejemplo, tres por corrida, con el estado que devuelve la corrida: en cada una, un basal y una intervención `estimable`, y una intervención `no_estimable`. |
 
 Cada corrida tiene el formato de `save_compositional_run` (#180): `run.json`, `checkpoint.pt`
 (unos 180 KB), `history.csv`, `metrics.csv` y `predictions.csv`, más `plan.json` con la
@@ -35,6 +36,8 @@ commit de git y las versiones de Python, PyTorch y PyG.
 - La respuesta del motor lleva `is_synthetic` y estas advertencias en `warnings`.
 
 ## Regenerar
+
+La corrida `synthetic_response` se regenera aparte con `python scripts/build_response_run.py`.
 
 ```bash
 pip install -e ".[graph,baselines]"

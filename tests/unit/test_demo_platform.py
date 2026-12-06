@@ -12,7 +12,7 @@ from nutrigraphdt.demo import platform
 
 def test_active_run_comes_from_the_config(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv(platform.RUN_ENV, raising=False)
-    assert platform.active_run_name() == "synthetic"
+    assert platform.active_run_name() == "synthetic_response"
 
 
 def test_environment_overrides_the_config(monkeypatch: pytest.MonkeyPatch) -> None:
