@@ -76,3 +76,25 @@ diferencia exactamente cero.
   se agrega al generador una ruta plantada con efecto conocido. **No se agrega**: cambiaría el
   contrato sintético DS-01 y exige una decisión de Investigación. Las pruebas verifican el flujo y
   los contratos (estado esperado, invariancia, mismo modelo, intervención nula), no un efecto.
+
+## 7. Comprobación de las salidas (A83, #417)
+
+`nutrigraphdt.simulation.reference_check` corre cada escenario del catálogo con la corrida
+sintética congelada y contrasta su comparación con los criterios de este documento: estado
+esperado (C1), mismo checkpoint (C2), sin números si no es estimable (C3), diferencias completas,
+con sus unidades y coherentes (C4), intervención nula exacta (C5), advertencias (C6) y advertencia
+de extrapolación solo para entradas que el train no vio (C7). Se regenera con
+`python scripts/check_reference_scenarios.py`, que escribe la tabla escenario → salida → criterio
+→ resultado en [`reports/scenarios/reference_check.md`](../../reports/scenarios/reference_check.md)
+y sale con error si un criterio falla. `tests/integration/test_reference_check.py` exige que todos
+se cumplan y que el registro versionado coincida con la ejecución.
+
+Resultado: los seis escenarios cumplen los siete criterios; no hay discrepancias ni defectos
+nuevos. Dos observaciones, que no son defectos:
+
+- Los cambios de proteína bruta mueven las fracciones menos de 1 punto porcentual y `ln T` menos
+  de 0,03. Es lo esperable: los targets sintéticos no dependen de la dieta (DS-01) y el train solo
+  tiene 215 g/kg.
+- Con la dosis 0 (`additive-dose-control`) el modelo predice una composición degenerada (acetato y
+  propionato 0, butirato 1). El soporte la marca `no_estimable` y no se informa ningún número, como
+  exige D-06 §7.

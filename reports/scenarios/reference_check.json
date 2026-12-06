@@ -1,0 +1,403 @@
+{
+  "reference_check_version": "1.0.0",
+  "run": "synthetic",
+  "run_id": "20261113-031630_homo_sage_with_inferred_s0_f0",
+  "checkpoint_sha256": "5765323c7724b98027ff69b90f23e92bfda193a05b2b0f80a5db97403615ccf4",
+  "is_synthetic": true,
+  "environment": {
+    "python": "3.13.17",
+    "torch": "2.15.0+cpu",
+    "torch_geometric": "2.8.1",
+    "pydantic": "2.14.4"
+  },
+  "criteria": {
+    "C1": "Estado igual al esperado del escenario.",
+    "C2": "Basal e intervenido con el mismo checkpoint (corrida y SHA-256).",
+    "C3": "Si no es estimable: sin números y con motivo.",
+    "C4": "Si es estimable: una diferencia por cantidad, unidades de A93, fracciones que suman 1 y diferencias que suman 0.",
+    "C5": "Intervención nula: diferencia cero exacta.",
+    "C6": "Advertencias de efecto no causal, de diferencia del modelo y de datos sintéticos.",
+    "C7": "Advertencia de extrapolación si y solo si la entrada no se observó en el train."
+  },
+  "passed": true,
+  "scenarios": [
+    {
+      "scenario": "additive-dose-control",
+      "version": 1,
+      "intervention": [
+        [
+          "additive.dose",
+          0.0
+        ]
+      ],
+      "expected_status": "no_estimable",
+      "status": "no_estimable",
+      "differences": {},
+      "reasons": [
+        "intervenido: acetate = 0 fuera de [0.500372, 0.734653]",
+        "intervenido: propionate = 0 fuera de [0.129717, 0.334962]",
+        "intervenido: butyrate = 1 fuera de [0.125918, 0.284607]"
+      ],
+      "criteria": [
+        {
+          "criterion": "C1",
+          "passed": true,
+          "applies": true,
+          "detail": "esperado no_estimable, obtenido no_estimable"
+        },
+        {
+          "criterion": "C2",
+          "passed": true,
+          "applies": true,
+          "detail": "20261113-031630_homo_sage_with_inferred_s0_f0, sha256 5765323c7724"
+        },
+        {
+          "criterion": "C3",
+          "passed": true,
+          "applies": true,
+          "detail": "intervenido: acetate = 0 fuera de [0.500372, 0.734653]; intervenido: propionate = 0 fuera de [0.129717, 0.334962]; intervenido: butyrate = 1 fuera de [0.125918, 0.284607]"
+        },
+        {
+          "criterion": "C4",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C5",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C6",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C7",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "additive-dose-null",
+      "version": 1,
+      "intervention": [
+        [
+          "additive.dose",
+          1000000000.0
+        ]
+      ],
+      "expected_status": "estimable",
+      "status": "estimable",
+      "differences": {
+        "acetate": 0.0,
+        "propionate": 0.0,
+        "butyrate": 0.0,
+        "log_total": 0.0
+      },
+      "reasons": [],
+      "criteria": [
+        {
+          "criterion": "C1",
+          "passed": true,
+          "applies": true,
+          "detail": "esperado estimable, obtenido estimable"
+        },
+        {
+          "criterion": "C2",
+          "passed": true,
+          "applies": true,
+          "detail": "20261113-031630_homo_sage_with_inferred_s0_f0, sha256 5765323c7724"
+        },
+        {
+          "criterion": "C3",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C4",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C5",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C6",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C7",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "basal",
+      "version": 1,
+      "intervention": [],
+      "expected_status": "estimable",
+      "status": "estimable",
+      "differences": {
+        "acetate": 0.0,
+        "propionate": 0.0,
+        "butyrate": 0.0,
+        "log_total": 0.0
+      },
+      "reasons": [],
+      "criteria": [
+        {
+          "criterion": "C1",
+          "passed": true,
+          "applies": true,
+          "detail": "esperado estimable, obtenido estimable"
+        },
+        {
+          "criterion": "C2",
+          "passed": true,
+          "applies": true,
+          "detail": "20261113-031630_homo_sage_with_inferred_s0_f0, sha256 5765323c7724"
+        },
+        {
+          "criterion": "C3",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C4",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C5",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C6",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C7",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "crude-protein-195",
+      "version": 1,
+      "intervention": [
+        [
+          "diet.composition.crude_protein",
+          195.0
+        ]
+      ],
+      "expected_status": "estimable",
+      "status": "estimable",
+      "differences": {
+        "acetate": 0.001254,
+        "propionate": 0.001885,
+        "butyrate": -0.003139,
+        "log_total": 0.008251
+      },
+      "reasons": [],
+      "criteria": [
+        {
+          "criterion": "C1",
+          "passed": true,
+          "applies": true,
+          "detail": "esperado estimable, obtenido estimable"
+        },
+        {
+          "criterion": "C2",
+          "passed": true,
+          "applies": true,
+          "detail": "20261113-031630_homo_sage_with_inferred_s0_f0, sha256 5765323c7724"
+        },
+        {
+          "criterion": "C3",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C4",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C5",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C6",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C7",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "crude-protein-270",
+      "version": 1,
+      "intervention": [
+        [
+          "diet.composition.crude_protein",
+          270.0
+        ]
+      ],
+      "expected_status": "estimable",
+      "status": "estimable",
+      "differences": {
+        "acetate": -0.002369,
+        "propionate": -0.006068,
+        "butyrate": 0.008438,
+        "log_total": -0.026991
+      },
+      "reasons": [],
+      "criteria": [
+        {
+          "criterion": "C1",
+          "passed": true,
+          "applies": true,
+          "detail": "esperado estimable, obtenido estimable"
+        },
+        {
+          "criterion": "C2",
+          "passed": true,
+          "applies": true,
+          "detail": "20261113-031630_homo_sage_with_inferred_s0_f0, sha256 5765323c7724"
+        },
+        {
+          "criterion": "C3",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C4",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C5",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C6",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C7",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "crude-protein-null",
+      "version": 1,
+      "intervention": [
+        [
+          "diet.composition.crude_protein",
+          215.0
+        ]
+      ],
+      "expected_status": "estimable",
+      "status": "estimable",
+      "differences": {
+        "acetate": 0.0,
+        "propionate": 0.0,
+        "butyrate": 0.0,
+        "log_total": 0.0
+      },
+      "reasons": [],
+      "criteria": [
+        {
+          "criterion": "C1",
+          "passed": true,
+          "applies": true,
+          "detail": "esperado estimable, obtenido estimable"
+        },
+        {
+          "criterion": "C2",
+          "passed": true,
+          "applies": true,
+          "detail": "20261113-031630_homo_sage_with_inferred_s0_f0, sha256 5765323c7724"
+        },
+        {
+          "criterion": "C3",
+          "passed": true,
+          "applies": false,
+          "detail": ""
+        },
+        {
+          "criterion": "C4",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C5",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C6",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        },
+        {
+          "criterion": "C7",
+          "passed": true,
+          "applies": true,
+          "detail": ""
+        }
+      ],
+      "passed": true
+    }
+  ]
+}
