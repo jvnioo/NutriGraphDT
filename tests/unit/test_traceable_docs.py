@@ -1,0 +1,41 @@
+"""Los documentos trazables de la etapa final enlazan evidencia que existe (A113, #422).
+
+`limitations.md` debe enlazar la evidencia de cada limitación, y el informe final y la model card
+deben enlazarlo.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+DOCS = Path(__file__).resolve().parents[2] / "docs"
+TRACEABLE = ("models/limitations.md", "models/interpretation-criteria.md")
+
+
+@pytest.mark.parametrize("name", TRACEABLE)
+def test_every_relative_link_exists(name: str) -> None:
+    doc = DOCS / name
+    for target in re.findall(r"\]\(([^)#]+)", doc.read_text(encoding="utf-8")):
+        if target.startswith("http"):
+            continue
+        assert (doc.parent / target).resolve().exists(), target
+
+
+def test_every_limitation_row_cites_evidence() -> None:
+    rows = [
+        line
+        for line in (DOCS / "models" / "limitations.md").read_text(encoding="utf-8").splitlines()
+        if re.match(r"^\| [DMSP]\d ", line)
+    ]
+    assert len(rows) >= 20
+    for row in rows:
+        evidence = row.rstrip(" |").rsplit("|", 1)[-1]
+        assert "](" in evidence or "#" in evidence, row
+
+
+@pytest.mark.parametrize("name", ["process/final-report-draft.md", "models/model-card.md"])
+def test_final_report_and_model_card_link_the_limitations(name: str) -> None:
+    assert "limitations.md" in (DOCS / name).read_text(encoding="utf-8")

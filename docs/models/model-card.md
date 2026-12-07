@@ -71,6 +71,9 @@ experimentación externa.
 
 ## Limitaciones
 
+Lista completa, con evidencia y fuentes de incertidumbre: [`limitations.md`](limitations.md)
+(A113, #422).
+
 - Datos sintéticos, no observaciones animales.
 - Cobertura reducida y relaciones sintéticas.
 - Incertidumbre y soporte definidos por el contrato del proyecto.

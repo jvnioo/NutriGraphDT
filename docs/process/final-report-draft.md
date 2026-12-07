@@ -100,11 +100,15 @@ Fuente principal: [Validación del sistema completo](delivery.md),
 
 ## 7. Limitaciones
 
+La lista completa y trazable, con la evidencia de cada limitación y las fuentes de
+incertidumbre, está en [`limitations.md`](../models/limitations.md) (A113, #422).
+
 - Los datos sintéticos no representan animales reales ni validan efectos biológicos.
 - D1 no puede validar el flujo completo de dieta o aditivo.
 - El tamaño de test de la entrega es pequeño: 4 animales.
 - Las métricas sintéticas no estiman capacidad predictiva en producción.
-- Los intervalos MC-dropout no están calibrados para la plataforma.
+- Los intervalos MC-dropout de la corrida `synthetic` están calibrados (#391); los de
+  `synthetic_response` (página Gemelo) no lo están para esa cohorte.
 - La estabilidad y utilidad biológica de las explicaciones no están validadas.
 - El repositorio todavía no tiene una licencia de software asignada.
 
