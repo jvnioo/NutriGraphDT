@@ -3,6 +3,8 @@
 - `catalog`: catálogo versionado de escenarios de `configs/scenarios/` (A93-P2).
 - `compare`: comparación basal / intervenido con el mismo modelo congelado y criterios de
   resultado por AGCC (A93-P1 y A93-P3).
+- `reference_check`: comprobación de las salidas de cada escenario del catálogo contra esos
+  criterios (A83, #417).
 
 Reutiliza el motor de `nutrigraphdt.api` (#287); no crea otro. Ninguno de los dos módulos importa
 PyTorch: el motor se carga solo al construir un `ScenarioEngine`.

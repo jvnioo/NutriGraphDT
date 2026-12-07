@@ -434,3 +434,13 @@ usage guide.
   ```bash
   python scripts/smoke_test.py
   ```
+
+- `check_reference_scenarios.py` — runs every scenario of `configs/scenarios/` with the frozen
+  synthetic run, checks each output against the A93 criteria and writes
+  `reports/scenarios/reference_check.{json,md}` (A83, #417; see
+  [`docs/models/scenario-comparison.md`](../docs/models/scenario-comparison.md) §7). Exits with 1
+  if a criterion fails. Requires the `graph` and `baselines` extras.
+
+  ```bash
+  python scripts/check_reference_scenarios.py
+  ```
