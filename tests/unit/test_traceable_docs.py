@@ -16,6 +16,7 @@ TRACEABLE = (
     "models/limitations.md",
     "models/interpretation-criteria.md",
     "models/scientific-results.md",
+    "models/conclusions.md",
 )
 
 
@@ -54,3 +55,14 @@ def test_every_result_links_a_versioned_report_and_has_a_status() -> None:
     for row in rows:
         status = row.rstrip(" |").rsplit("|", 1)[-1]
         assert "Sintético" in status or "Exploratorio D1" in status, row
+
+
+def test_every_conclusion_links_evidence_and_none_claims_research_approval() -> None:
+    text = (DOCS / "models" / "conclusions.md").read_text(encoding="utf-8")
+    rows = [line for line in text.splitlines() if re.match(r"^\| [CN]\d ", line)]
+    assert len(rows) >= 10
+    for row in rows:
+        assert "](" in row.rstrip(" |").rsplit("|", 1)[-1], row
+    lowered = text.lower()
+    assert "aprobado por investigación" not in lowered
+    assert "investigación aprobó" not in lowered

@@ -114,6 +114,9 @@ incertidumbre, está en [`limitations.md`](../models/limitations.md) (A113, #422
 
 ## 8. Conclusión
 
+Las conclusiones con su evidencia enlazada están en [`conclusions.md`](../models/conclusions.md)
+(A114, #423); los resultados, en [`scientific-results.md`](../models/scientific-results.md) (A112).
+
 El prototipo demuestra viabilidad técnica de integrar datos sintéticos, grafos heterogéneos,
 GNN, restricciones, simulación, explicabilidad y una interfaz local. La contribución principal
 es reproducibilidad y trazabilidad del pipeline. Cualquier afirmación clínica, nutricional o
