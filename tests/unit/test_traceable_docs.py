@@ -12,7 +12,11 @@ from pathlib import Path
 import pytest
 
 DOCS = Path(__file__).resolve().parents[2] / "docs"
-TRACEABLE = ("models/limitations.md", "models/interpretation-criteria.md")
+TRACEABLE = (
+    "models/limitations.md",
+    "models/interpretation-criteria.md",
+    "models/scientific-results.md",
+)
 
 
 @pytest.mark.parametrize("name", TRACEABLE)
@@ -39,3 +43,14 @@ def test_every_limitation_row_cites_evidence() -> None:
 @pytest.mark.parametrize("name", ["process/final-report-draft.md", "models/model-card.md"])
 def test_final_report_and_model_card_link_the_limitations(name: str) -> None:
     assert "limitations.md" in (DOCS / name).read_text(encoding="utf-8")
+
+
+def test_every_result_links_a_versioned_report_and_has_a_status() -> None:
+    text = (DOCS / "models" / "scientific-results.md").read_text(encoding="utf-8")
+    rows = [
+        line for line in text.splitlines() if line.startswith("| ") and "](../../reports/" in line
+    ]
+    assert len(rows) >= 20
+    for row in rows:
+        status = row.rstrip(" |").rsplit("|", 1)[-1]
+        assert "Sintético" in status or "Exploratorio D1" in status, row
