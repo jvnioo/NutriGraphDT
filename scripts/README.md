@@ -453,3 +453,13 @@ usage guide.
   ```bash
   python scripts/validate_final_model.py
   ```
+
+- `check_scenario_coherence.py` — Development review of the biochemical coherence of the platform's
+  scenario outputs (A84, #418): applies the active constraints (non-negativity, simplex closure,
+  D-06 propionate bound) to the catalog and Gemelo predictions and writes
+  `reports/scenarios/coherence.{json,md}` with each finding, its status and its source. See
+  [`docs/models/scenario-coherence.md`](../docs/models/scenario-coherence.md).
+
+  ```bash
+  python scripts/check_scenario_coherence.py
+  ```
