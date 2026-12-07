@@ -1,0 +1,221 @@
+{
+  "coherence_version": "1.0.0",
+  "is_synthetic": true,
+  "catalog": {
+    "run": "synthetic",
+    "estimable": 11,
+    "not_estimable": 1,
+    "constraints": [
+      {
+        "constraint": "structural.non_negative.fractions.acetate",
+        "space": "fractions",
+        "samples": 11,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.fractions.propionate",
+        "space": "fractions",
+        "samples": 11,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.fractions.butyrate",
+        "space": "fractions",
+        "samples": 11,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.concentrations.acetate",
+        "space": "concentrations",
+        "samples": 11,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.concentrations.propionate",
+        "space": "concentrations",
+        "samples": 11,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.concentrations.butyrate",
+        "space": "concentrations",
+        "samples": 11,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.simplex_closure",
+        "space": "fractions",
+        "samples": 11,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "d06.hydrogen.propionate_bound",
+        "space": "fractions",
+        "samples": 11,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      }
+    ],
+    "ranges": {
+      "acetate_min": 0.614939845286453,
+      "acetate_max": 0.6185627746786937,
+      "propionate_min": 0.1562797372499498,
+      "propionate_max": 0.1642334930163582,
+      "butyrate_min": 0.21720373230494808,
+      "butyrate_max": 0.22878041746359726,
+      "log_total_min": 4.409502983093262,
+      "log_total_max": 4.444745063781738
+    }
+  },
+  "twin": {
+    "run": "synthetic_response",
+    "estimable": 337,
+    "not_estimable": 3,
+    "constraints": [
+      {
+        "constraint": "structural.non_negative.fractions.acetate",
+        "space": "fractions",
+        "samples": 337,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.fractions.propionate",
+        "space": "fractions",
+        "samples": 337,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.fractions.butyrate",
+        "space": "fractions",
+        "samples": 337,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.concentrations.acetate",
+        "space": "concentrations",
+        "samples": 337,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.concentrations.propionate",
+        "space": "concentrations",
+        "samples": 337,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.non_negative.concentrations.butyrate",
+        "space": "concentrations",
+        "samples": 337,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "structural.simplex_closure",
+        "space": "fractions",
+        "samples": 337,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      },
+      {
+        "constraint": "d06.hydrogen.propionate_bound",
+        "space": "fractions",
+        "samples": 337,
+        "violations": 0,
+        "violation_rate_percent": 0.0,
+        "worst_case_magnitude": 0.0,
+        "status": "coherente"
+      }
+    ],
+    "ranges": {
+      "acetate_min": 0.5208792452328238,
+      "acetate_max": 0.6646499170834145,
+      "propionate_min": 0.16900525469420083,
+      "propionate_max": 0.336403746553395,
+      "butyrate_min": 0.08306775759998947,
+      "butyrate_max": 0.2742196911406551,
+      "log_total_min": 3.8443596363067627,
+      "log_total_max": 4.952729225158691
+    }
+  },
+  "passed": true,
+  "findings": [
+    {
+      "finding": "Cierre de las fracciones (`sum(p) = 1`, tolerancia 1e-6)",
+      "status": "coherente",
+      "evidence": "VR 0 % en las dos fuentes.",
+      "source": "[`constraints.md`](../../docs/models/constraints.md) (cierre simplex)"
+    },
+    {
+      "finding": "No negatividad de fracciones y concentraciones",
+      "status": "coherente",
+      "evidence": "VR 0 % en las dos fuentes. Es una garantía matemática de la inversa `softmax · exp(ln T)`, no evidencia de mejora del modelo.",
+      "source": "[`constraints.md`](../../docs/models/constraints.md) (política `intrinsic_softmax`)"
+    },
+    {
+      "finding": "Cota de propionato de D-06 (`p_p ≤ 2/3`)",
+      "status": "coherente",
+      "evidence": "VR 0 %; propionato máximo 0.336. D-06 se derivó para el ciego de D1 con los supuestos S1–S3: en datos sintéticos solo comprueba la mecánica, no la plausibilidad biológica.",
+      "source": "[D-06 v1](../../docs/research/D-06%20%E2%80%94%20Restricciones%20bioqu%C3%ADmicas%20para%20D1.md) §3.5"
+    },
+    {
+      "finding": "Predicciones no estimables (4)",
+      "status": "coherente",
+      "evidence": "No llevan cifras y no entran en la revisión; entre ellas la composición degenerada de `additive-dose-control` (A83).",
+      "source": "D-06 §7; [`scenario-support.md`](../../docs/models/scenario-support.md)"
+    },
+    {
+      "finding": "Total de AGCC entre 46.7 y 141.6 mmol/kg",
+      "status": "sin fuente",
+      "evidence": "Ninguna restricción aprobada acota el total. Pregunta abierta para Investigación en #431; no bloquea esta revisión.",
+      "source": "[`constraints.md`](../../docs/models/constraints.md) (la cota no es el balance completo de Wolin)"
+    },
+    {
+      "finding": "Lactato y succinato",
+      "status": "sin fuente",
+      "evidence": "El modelo no los predice (contrato v2: acetato, propionato y butirato); no hay restricción que revisar.",
+      "source": "[`response-cohort.md`](../../docs/synthetic-dataset/response-cohort.md)"
+    }
+  ]
+}
