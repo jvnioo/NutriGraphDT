@@ -205,6 +205,7 @@ def d1_cv() -> list[dict[str, Any]]:
 
 
 def coherence_summary(path: Path = COHERENCE_REPORT) -> dict[str, Any]:
+    """Predicciones revisadas y tasa de violación de A84, leídas de `coherence.json`."""
     data = json.loads(path.read_text(encoding="utf-8"))
     return {
         name: {
@@ -244,6 +245,7 @@ def calibration_summary(path: Path = COVERAGE) -> list[dict[str, Any]]:
 
 
 def run_performance() -> dict[str, Any]:
+    """Junta todas las secciones del análisis final (A131) en un diccionario serializable."""
     return {
         "performance_version": PERFORMANCE_VERSION,
         "delivery": {
