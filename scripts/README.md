@@ -473,3 +473,13 @@ usage guide.
   ```bash
   python scripts/compare_scenarios.py
   ```
+
+- `analyze_final_performance.py` — final performance analysis (A131, #426): delivery model against
+  `dummy_mean` and `ridge` baselines (same test and 5-fold CV over seeds 0–9), DS-01 and D1 CV
+  tables from the versioned reports, biochemical coherence and calibration. Writes
+  `reports/performance/final.{json,md}`. See
+  [`docs/models/final-performance.md`](../docs/models/final-performance.md).
+
+  ```bash
+  python scripts/analyze_final_performance.py
+  ```

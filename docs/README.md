@@ -72,6 +72,7 @@
 - **Modelos**
   - [Model card del modelo sintético de entrega (A124)](models/model-card.md)
   - [Validación final del modelo de entrega (A121, #424)](models/final-validation.md)
+  - [Análisis final de desempeño, coherencia e incertidumbre (A131, #426)](models/final-performance.md)
   - [Interfaz de restricciones y registro de violaciones (A57-P1, #163)](models/constraints.md)
   - [Revisión cruzada de PRs del módulo de restricciones (A57-P6, #165)](models/constraints-pr-cross-review.md)
   - [Revisión de PRs del ciclo de entrenamiento con restricciones (A66-P5, #177)](models/constrained-training-pr-cross-review.md)
