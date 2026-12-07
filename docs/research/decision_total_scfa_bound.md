@@ -1,6 +1,6 @@
 # Decisión: cota del total de AGCC para revisar las salidas del simulador (#431)
 
-**Emite:** Investigación. **Estado:** pendiente de emisión (versión 1.0).
+**Emite:** Investigación. **Estado:** emitido el 07-12-2026 (versión 1.0).
 **Responde a:** la pregunta de [#431](https://github.com/jvnioo/NutriGraphDT/issues/431), surgida en
 la revisión de coherencia de A84 (#418,
 [`reports/scenarios/coherence.md`](../../reports/scenarios/coherence.md)).
@@ -68,7 +68,7 @@ reciba el total.
 
 | Versión | Fecha | Cambios | Responsable |
 |---|---|---|---|
-| 1.0 | 07-12-2026 | Decisión de no fijar una cota del total de AGCC (#431). | Vicente Fuentes Rodríguez (pendiente de emisión) |
+| 1.0 | 07-12-2026 | Decisión de no fijar una cota del total de AGCC (#431). | Vicente Fuentes Rodríguez |
 
 ## Referencias
 
