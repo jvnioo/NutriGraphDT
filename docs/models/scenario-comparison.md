@@ -98,3 +98,20 @@ nuevos. Dos observaciones, que no son defectos:
 - Con la dosis 0 (`additive-dose-control`) el modelo predice una composición degenerada (acetato y
   propionato 0, butirato 1). El soporte la marca `no_estimable` y no se informa ningún número, como
   exige D-06 §7.
+
+## 8. Comparación entre escenarios (A85, #419)
+
+`nutrigraphdt.simulation.between` compara escenarios del catálogo entre sí (por ejemplo, proteína
+195 frente a 270 g/kg, o dosis 0 frente a 1 × 10⁹ UFC/kg), no solo con su basal. Cada predicción
+lleva su intervalo MC-dropout calibrado (#391) y su estado de soporte (#245); una comparación con
+un lado `no_estimable` no lleva cifras. No se califica ninguna diferencia como relevante (§6): se
+informa la diferencia puntual y si los intervalos se superponen.
+
+Se regenera con `python scripts/compare_scenarios.py` (extras `graph`, `baselines` y `plots`):
+tabla, figura y lectura en [`reports/scenarios/between.md`](../../reports/scenarios/between.md).
+Prueba: `tests/integration/test_scenario_between.py`.
+
+Resultado (2026-12-06): entre 195 y 270 g/kg las fracciones cambian menos de 1,2 puntos
+porcentuales y el total un 3,6 %, con intervalos que se superponen en todo: el modelo casi no
+distingue los escenarios, como se espera con un train de 215 g/kg y targets que no dependen de la
+dieta. La comparación de dosis 0 es `no_estimable`.

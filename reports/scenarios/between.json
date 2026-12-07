@@ -1,0 +1,336 @@
+{
+  "between_version": "1.0.0",
+  "run": "synthetic",
+  "run_id": "20261113-031630_homo_sage_with_inferred_s0_f0",
+  "is_synthetic": true,
+  "calibration_note": "calibrado con el factor de reports/uncertainty/synthetic (50 folds de synthetic_cohort; cobertura en el test al 80 %: log_propionate_acetate 74 %, log_butyrate_acetate 71 %, log_total 71 %, acetate 71 %, propionate 78 %, butyrate 76 %).",
+  "scenarios": {
+    "additive-dose-control": {
+      "label": "Dosis del aditivo 0 (control)",
+      "intervention": [
+        [
+          "additive.dose",
+          0.0
+        ]
+      ],
+      "status": "no_estimable",
+      "reasons": [
+        "acetate = 0 fuera de [0.500372, 0.734653]",
+        "propionate = 0 fuera de [0.129717, 0.334962]",
+        "butyrate = 1 fuera de [0.125918, 0.284607]"
+      ],
+      "warnings": [
+        "Escenario hipotético: es la predicción del modelo para una instancia que no se observó, no un efecto causal de la intervención.",
+        "Datos sintéticos: la instancia base y el modelo no describen animales reales.",
+        "additive.dose = 0.0 no se observó en el train de la corrida (valores vistos: 1e+09): el modelo extrapola en esa entrada."
+      ]
+    },
+    "additive-dose-null": {
+      "label": "Dosis del probiótico 1e9 UFC/kg (intervención nula)",
+      "intervention": [
+        [
+          "additive.dose",
+          1000000000.0
+        ]
+      ],
+      "status": "estimable",
+      "reasons": [],
+      "warnings": [
+        "Escenario hipotético: es la predicción del modelo para una instancia que no se observó, no un efecto causal de la intervención.",
+        "Datos sintéticos: la instancia base y el modelo no describen animales reales."
+      ],
+      "values": {
+        "acetate": 0.6173091061762447,
+        "propionate": 0.16234806235385385,
+        "butyrate": 0.2203428314699015,
+        "log_total": 4.43649435043335
+      },
+      "interval": {
+        "method": "mc_dropout_calibrado",
+        "level": 0.8,
+        "bounds": {
+          "acetate": [
+            0.24514343158378415,
+            0.8057293576422269
+          ],
+          "propionate": [
+            0.024082958041704874,
+            0.5409262237384322
+          ],
+          "butyrate": [
+            0.04815356467173895,
+            0.5120801209593636
+          ],
+          "log_total": [
+            3.7833866524571222,
+            5.093825172595776
+          ]
+        }
+      }
+    },
+    "basal": {
+      "label": "Basal del animal 0017",
+      "intervention": [],
+      "status": "estimable",
+      "reasons": [],
+      "warnings": [
+        "Escenario hipotético: es la predicción del modelo para una instancia que no se observó, no un efecto causal de la intervención.",
+        "Datos sintéticos: la instancia base y el modelo no describen animales reales.",
+        "Escenario basal: no cambia ninguna variable; sirve de control de calidad del simulador."
+      ],
+      "values": {
+        "acetate": 0.6173091061762447,
+        "propionate": 0.16234806235385385,
+        "butyrate": 0.2203428314699015,
+        "log_total": 4.43649435043335
+      },
+      "interval": {
+        "method": "mc_dropout_calibrado",
+        "level": 0.8,
+        "bounds": {
+          "acetate": [
+            0.24514343158378415,
+            0.8057293576422269
+          ],
+          "propionate": [
+            0.024082958041704874,
+            0.5409262237384322
+          ],
+          "butyrate": [
+            0.04815356467173895,
+            0.5120801209593636
+          ],
+          "log_total": [
+            3.7833866524571222,
+            5.093825172595776
+          ]
+        }
+      }
+    },
+    "crude-protein-195": {
+      "label": "Proteína bruta 195 g/kg",
+      "intervention": [
+        [
+          "diet.composition.crude_protein",
+          195.0
+        ]
+      ],
+      "status": "estimable",
+      "reasons": [],
+      "warnings": [
+        "Escenario hipotético: es la predicción del modelo para una instancia que no se observó, no un efecto causal de la intervención.",
+        "Datos sintéticos: la instancia base y el modelo no describen animales reales.",
+        "diet.composition.crude_protein = 195.0 no se observó en el train de la corrida (valores vistos: 215): el modelo extrapola en esa entrada."
+      ],
+      "values": {
+        "acetate": 0.6185627746786938,
+        "propionate": 0.16423349301635823,
+        "butyrate": 0.21720373230494805,
+        "log_total": 4.444745063781738
+      },
+      "interval": {
+        "method": "mc_dropout_calibrado",
+        "level": 0.8,
+        "bounds": {
+          "acetate": [
+            0.26662324417387934,
+            0.8007307415515799
+          ],
+          "propionate": [
+            0.027536992660829065,
+            0.51844963901898
+          ],
+          "butyrate": [
+            0.052302678106684965,
+            0.49272340995627456
+          ],
+          "log_total": [
+            3.823870609630698,
+            5.068829013477213
+          ]
+        }
+      }
+    },
+    "crude-protein-270": {
+      "label": "Proteína bruta 270 g/kg",
+      "intervention": [
+        [
+          "diet.composition.crude_protein",
+          270.0
+        ]
+      ],
+      "status": "estimable",
+      "reasons": [],
+      "warnings": [
+        "Escenario hipotético: es la predicción del modelo para una instancia que no se observó, no un efecto causal de la intervención.",
+        "Datos sintéticos: la instancia base y el modelo no describen animales reales.",
+        "diet.composition.crude_protein = 270.0 no se observó en el train de la corrida (valores vistos: 215): el modelo extrapola en esa entrada."
+      ],
+      "values": {
+        "acetate": 0.614939845286453,
+        "propionate": 0.1562797372499498,
+        "butyrate": 0.22878041746359729,
+        "log_total": 4.409502983093262
+      },
+      "interval": {
+        "method": "mc_dropout_calibrado",
+        "level": 0.8,
+        "bounds": {
+          "acetate": [
+            0.19162183506513433,
+            0.8205318417463473
+          ],
+          "propionate": [
+            0.015782738142014575,
+            0.6109936323538491
+          ],
+          "butyrate": [
+            0.03844331702605388,
+            0.5607171295131186
+          ],
+          "log_total": [
+            3.6427822494590854,
+            5.183412100465638
+          ]
+        }
+      }
+    },
+    "crude-protein-null": {
+      "label": "Proteína bruta 215 g/kg (intervención nula)",
+      "intervention": [
+        [
+          "diet.composition.crude_protein",
+          215.0
+        ]
+      ],
+      "status": "estimable",
+      "reasons": [],
+      "warnings": [
+        "Escenario hipotético: es la predicción del modelo para una instancia que no se observó, no un efecto causal de la intervención.",
+        "Datos sintéticos: la instancia base y el modelo no describen animales reales."
+      ],
+      "values": {
+        "acetate": 0.6173091061762447,
+        "propionate": 0.16234806235385385,
+        "butyrate": 0.2203428314699015,
+        "log_total": 4.43649435043335
+      },
+      "interval": {
+        "method": "mc_dropout_calibrado",
+        "level": 0.8,
+        "bounds": {
+          "acetate": [
+            0.24514343158378415,
+            0.8057293576422269
+          ],
+          "propionate": [
+            0.024082958041704874,
+            0.5409262237384322
+          ],
+          "butyrate": [
+            0.04815356467173895,
+            0.5120801209593636
+          ],
+          "log_total": [
+            3.7833866524571222,
+            5.093825172595776
+          ]
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "crude-protein-195",
+      "b": "crude-protein-270",
+      "status": "estimable",
+      "differences": {
+        "acetate": 0.003622929392240848,
+        "propionate": 0.007953755766408416,
+        "butyrate": -0.011576685158649236,
+        "log_total": 0.03524208068847656
+      },
+      "overlap": {
+        "acetate": true,
+        "propionate": true,
+        "butyrate": true,
+        "log_total": true
+      }
+    },
+    {
+      "a": "crude-protein-195",
+      "b": "basal",
+      "status": "estimable",
+      "differences": {
+        "acetate": 0.0012536685024491234,
+        "propionate": 0.0018854306625043782,
+        "butyrate": -0.003139099164953446,
+        "log_total": 0.008250713348388672
+      },
+      "overlap": {
+        "acetate": true,
+        "propionate": true,
+        "butyrate": true,
+        "log_total": true
+      }
+    },
+    {
+      "a": "crude-protein-270",
+      "b": "basal",
+      "status": "estimable",
+      "differences": {
+        "acetate": -0.0023692608897917244,
+        "propionate": -0.0060683251039040376,
+        "butyrate": 0.00843758599369579,
+        "log_total": -0.02699136734008789
+      },
+      "overlap": {
+        "acetate": true,
+        "propionate": true,
+        "butyrate": true,
+        "log_total": true
+      }
+    },
+    {
+      "a": "additive-dose-control",
+      "b": "additive-dose-null",
+      "status": "no_estimable",
+      "differences": {},
+      "overlap": {}
+    },
+    {
+      "a": "crude-protein-null",
+      "b": "basal",
+      "status": "estimable",
+      "differences": {
+        "acetate": 0.0,
+        "propionate": 0.0,
+        "butyrate": 0.0,
+        "log_total": 0.0
+      },
+      "overlap": {
+        "acetate": true,
+        "propionate": true,
+        "butyrate": true,
+        "log_total": true
+      }
+    },
+    {
+      "a": "additive-dose-null",
+      "b": "basal",
+      "status": "estimable",
+      "differences": {
+        "acetate": 0.0,
+        "propionate": 0.0,
+        "butyrate": 0.0,
+        "log_total": 0.0
+      },
+      "overlap": {
+        "acetate": true,
+        "propionate": true,
+        "butyrate": true,
+        "log_total": true
+      }
+    }
+  ]
+}

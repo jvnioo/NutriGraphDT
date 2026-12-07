@@ -463,3 +463,13 @@ usage guide.
   ```bash
   python scripts/check_scenario_coherence.py
   ```
+
+- `compare_scenarios.py` — compares the catalog scenarios with each other (A85, #419), with the
+  calibrated interval and support status of each prediction; writes
+  `reports/scenarios/between.{json,md}` and `reports/scenarios/figures/between.png`. Requires the
+  `graph`, `baselines` and `plots` extras. See
+  [`docs/models/scenario-comparison.md`](../docs/models/scenario-comparison.md) §8.
+
+  ```bash
+  python scripts/compare_scenarios.py
+  ```
