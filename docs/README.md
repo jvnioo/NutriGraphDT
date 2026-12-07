@@ -105,6 +105,7 @@
   - [Revisión de Pull Requests y criterios del módulo de explicabilidad (A60-P5, #167)](models/explainability-pr-cross-review.md)
   - [Comparación de escenarios y criterios de resultado (A93, #308)](models/scenario-comparison.md)
   - [Coherencia bioquímica de las salidas de los escenarios (A84, #418)](models/scenario-coherence.md)
+  - [Criterios de interpretación de los resultados de la plataforma (A86, #420)](models/interpretation-criteria.md)
 - **Resultados exploratorios en D1** (fuera del alcance de la entrega; ver [alcance](process/final-scope.md))
   - [Validación cruzada por corral de D1 (D-07, #139)](models/cross-validation.md)
   - [Baselines de D1 con objetivo composicional y CV por corral (#140)](models/baselines-d1-composition.md)
