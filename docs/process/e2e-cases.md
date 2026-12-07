@@ -23,7 +23,6 @@ usa una sola sesión de Streamlit sobre la página Gemelo y la página Modelo y 
 | E2E-11 | Animal 0101 con las ocho entradas en el máximo del control (A129) | Aviso «No estimable.» con sus motivos y ninguna cifra. |
 | E2E-12 | Las tres vistas con ese escenario no estimable (A129) | Cada vista se dibuja sin error y mantiene el aviso. |
 | E2E-13 | Las ocho entradas en el mínimo y «Restablecer» (A129) | Muestra cifras; al restablecer, todo vuelve a «sin cambio». |
-| E2E-14 | Cargar cada escenario precargado del guion (A134-P2) | Totales 61,9, 98,0, 97,7 y 104,0 mmol/kg; el último paso, «No estimable.» sin cifras. |
 
 `tests/e2e/test_demo_script.py` recorre paso a paso el [guion de la demostración](demo-script.md)
 y comprueba sus cifras; en el reporte aparece con el nombre de su prueba.

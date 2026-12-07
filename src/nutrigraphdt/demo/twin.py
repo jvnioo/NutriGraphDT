@@ -18,11 +18,9 @@ biológico.
 
 from __future__ import annotations
 
-import json
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any, Final
 
 from nutrigraphdt.api.contract import API_CONTRACT_VERSION, ESTIMABLE, ScenarioRequest
@@ -98,56 +96,6 @@ def controls(engine: Any) -> list[Control]:
         )
     order = list(GROUPS)
     return sorted(found, key=lambda c: order.index(c.group) if c.group in order else len(order))
-
-
-PRESETS_FILE: Final[Path] = (
-    Path(__file__).resolve().parents[3] / "configs" / "demo" / "presets.json"
-)
-"""Escenarios precargados de la página Gemelo, uno por paso del guion (A134-P2, #376)."""
-
-
-@dataclass(frozen=True)
-class Preset:
-    """Escenario precargado: animal base y valores de las entradas que cambian."""
-
-    id: str
-    label: str
-    animal: str
-    values: Mapping[str, float]
-    expected_status: str
-
-
-def load_presets(path: Path = PRESETS_FILE) -> list[Preset]:
-    """Escenarios precargados de `configs/demo/presets.json`, en orden."""
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("run") != TWIN_RUN:
-        raise ValueError(f"{path}: los escenarios precargados son de la corrida {TWIN_RUN!r}.")
-    return [
-        Preset(
-            id=str(item["id"]),
-            label=str(item["label"]),
-            animal=str(item["animal"]),
-            values={str(k): float(v) for k, v in item["values"].items()},
-            expected_status=str(item["expected_status"]),
-        )
-        for item in data["presets"]
-    ]
-
-
-def preset_values(
-    preset: Preset, items: Sequence[Control], base: Mapping[str, float]
-) -> dict[str, float]:
-    """Valores de todos los controles para `preset`: los del animal base y los del escenario,
-    cada uno limitado al rango de entrenamiento de su control."""
-    known = {c.variable for c in items}
-    unknown = sorted(set(preset.values) - known)
-    if unknown:
-        raise ValueError(f"{preset.id}: entradas que no son controles de la página: {unknown}.")
-    return {
-        c.variable: c.clamp(preset.values.get(c.variable, base[c.variable]))
-        for c in items
-        if c.variable in base
-    }
 
 
 def test_animals(engine: Any) -> list[str]:
@@ -325,20 +273,16 @@ __all__ = [
     "COMPONENT_LABELS",
     "CURVE_POINTS",
     "GROUPS",
-    "PRESETS_FILE",
     "TWIN_RUN",
     "UNIT_LABELS",
     "Control",
     "Pair",
-    "Preset",
     "base_values",
     "build_request",
     "changed",
     "concentrations",
     "controls",
-    "load_presets",
     "predict_pair",
-    "preset_values",
     "response_curve",
     "sensitivity",
     "summary_rows",

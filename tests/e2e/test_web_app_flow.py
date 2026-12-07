@@ -207,29 +207,3 @@ def test_e2e_13_all_inputs_at_their_minimum_and_back(session: Session) -> None:
     ].click().run()
     session.check()
     assert all(delta == "sin cambio" for _, delta in session.metrics().values())
-
-
-# -- escenarios precargados (A134-P2, #376) -------------------------------------------
-
-
-def test_e2e_14_preloaded_scenarios_follow_the_demo_script(session: Session) -> None:
-    from nutrigraphdt.demo import twin
-
-    session.go("gemelo")
-    totals = {}
-    for preset in twin.load_presets():
-        session.at.selectbox(key=page.PRESET_KEY).set_value(preset.id).run()
-        session.at.button(key="ng_tw_preset_load").click().run()
-        session.check()
-        if preset.expected_status == "estimable":
-            totals[preset.id] = session.total()
-        else:
-            assert "No estimable." in session.text()
-            assert session.metrics() == {}
-    assert totals["paso-1-basal"] == pytest.approx(61.9, abs=0.05)
-    assert totals["paso-2-fibra"] == pytest.approx(98.0, abs=0.05)
-    assert totals["paso-5-grasa"] == pytest.approx(97.7, abs=0.05)
-    assert totals["paso-6-probiotico"] == pytest.approx(104.0, abs=0.05)
-    session.at.selectbox(key=page.PRESET_KEY).set_value("paso-1-basal").run()
-    session.at.button(key="ng_tw_preset_load").click().run()
-    session.check()

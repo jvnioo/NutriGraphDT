@@ -28,7 +28,6 @@ CURVE_KEY: Final[str] = "ng_tw_curve"
 GRAPH_KEY: Final[str] = "ng_tw_graph"
 DOSE_SCALE: Final[float] = 1e9
 VIEW_KEY: Final[str] = "ng_tw_view"
-PRESET_KEY: Final[str] = "ng_tw_preset"
 VIEWS: Final[tuple[str, ...]] = ("Grafo del animal", "Curva de respuesta", "¿Qué entrada pesa más?")
 
 MICROBIOME_NOTE: Final[str] = (
@@ -60,21 +59,6 @@ def _load(controls: list[twin.Control], base: dict[str, float]) -> None:
     for control in controls:
         if control.variable in base:
             st.session_state[widget_key(control)] = _display(control, base[control.variable])
-
-
-def _apply_preset(engine: Any, controls: list[twin.Control]) -> None:
-    """Carga el escenario precargado elegido: animal base y valores de sus entradas."""
-    chosen = st.session_state.get(PRESET_KEY)
-    preset = next((p for p in twin.load_presets() if p.id == chosen), None)
-    if preset is None:
-        return
-    base = twin.base_values(engine, preset.animal, controls)
-    values = twin.preset_values(preset, controls, base)
-    st.session_state[ANIMAL_KEY] = preset.animal
-    st.session_state[LOADED_KEY] = preset.animal
-    for control in controls:
-        if control.variable in values:
-            st.session_state[widget_key(control)] = _display(control, values[control.variable])
 
 
 def _memo(name: str, key: Any, compute: Any) -> Any:
@@ -267,23 +251,6 @@ def render() -> None:
         args=(controls, base),
         width="stretch",
     )
-    presets = twin.load_presets()
-    with st.expander("Escenarios precargados del guion de la demostración"):
-        pick = st.columns([2, 1])
-        pick[0].selectbox(
-            "Escenario",
-            [p.id for p in presets],
-            format_func={p.id: p.label for p in presets}.__getitem__,
-            key=PRESET_KEY,
-            label_visibility="collapsed",
-        )
-        pick[1].button(
-            "Cargar escenario",
-            key="ng_tw_preset_load",
-            on_click=_apply_preset,
-            args=(engine, controls),
-            width="stretch",
-        )
 
     focus = st.session_state.get(FOCUS_KEY)
     left, right = st.columns([1, 2.3], gap="large")

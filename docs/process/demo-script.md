@@ -2,8 +2,8 @@
 
 Recorrido de unos 7 minutos por la plataforma, con las cifras que deben aparecer. Reemplaza al
 [guion preliminar](demo-script-preliminary.md) (A123), que recorría las páginas anteriores.
-`tests/e2e/test_demo_script.py` lo recorre paso a paso. El ensayo cronometrado queda en A139
-(#382).
+`tests/e2e/test_demo_script.py` lo recorre paso a paso. Los escenarios precargados y el ensayo
+cronometrado siguen pendientes en A134 (#376) y A139 (#382).
 
 > **Datos sintéticos.** Todo lo que muestra la plataforma es lo que aprendió el modelo de una
 > regla sintética declarada ([`response-cohort.md`](../synthetic-dataset/response-cohort.md)).
@@ -15,14 +15,6 @@ Recorrido de unos 7 minutos por la plataforma, con las cifras que deben aparecer
   tiempo**: si se durmió, tarda cerca de un minuto en volver. En local:
   `streamlit run scripts/demo_app.py`.
 - Pulsar «Reiniciar el escenario» en la barra lateral. Animal base: **Animal 0101**.
-
-## Escenarios precargados (A134-P2, #376)
-
-Los pasos 1, 2, 5, 6 y 7 están precargados en la página Gemelo: abrir **«Escenarios precargados
-del guion de la demostración»**, elegir el paso y pulsar **«Cargar escenario»**. Pone el animal
-0101 y las entradas de ese paso, así que la demo puede retomarse desde cualquier punto si algo
-falla. Los valores están en [`configs/demo/presets.json`](../../configs/demo/presets.json) y
-`tests/e2e/test_web_app_flow.py` (E2E-14) comprueba que dan las cifras de la tabla.
 
 ## Guion
 
