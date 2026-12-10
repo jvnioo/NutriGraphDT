@@ -1,0 +1,5 @@
+# Outputs written by scripts/ and frozen test fixtures: excluded from GitHub language
+# statistics and collapsed in diffs, so code-mapping tools (GitHub, GitDiagram, DeepWiki)
+# focus on src/, scripts/ and docs/.
+reports/** linguist-generated=true
+tests/fixtures/** linguist-generated=true

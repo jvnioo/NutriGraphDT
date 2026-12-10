@@ -1,0 +1,77 @@
+{
+  "repo_notes": [
+    {
+      "content": "NutriGraphDT is an academic research prototype: a graph-based nutritional digital twin of the animal gut microbiome (heterogeneous graphs, GNNs, biochemical constraints, scenario simulation, explainability). Library code is in src/nutrigraphdt/, thin entry points in scripts/, versioned configuration in configs/, generated reports in reports/ (treat reports/ and tests/fixtures/ as generated outputs, not source). The platform, simulation and delivery run on SYNTHETIC data; the real source D1 (HoloFood, chicken) is exploratory only because it covers 3 of the 11 graph relations (docs/process/final-scope.md). Never present synthetic scenario differences as biological effects. Most docs under docs/architecture/modules.md, docs/models and docs/process are in Spanish; architecture.md and README.md are in English. Existing Mermaid diagrams: README.md (pipeline), docs/architecture/architecture.md (module imports), docs/architecture/data-pipeline-design.md (ingestion), docs/graph/graph-data-dictionary.md (node/relation schema). The api package is an in-process Python boundary (pydantic ScenarioRequest/ScenarioResponse), not an HTTP server."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "Research objective, data scope (synthetic vs D1), quick start and repository structure.",
+      "page_notes": [{ "content": "Base on README.md and docs/process/final-scope.md." }]
+    },
+    {
+      "title": "Architecture",
+      "purpose": "Module boundaries, dependency direction and the real import graph, including known back-edges.",
+      "page_notes": [{ "content": "Base on docs/architecture/architecture.md and docs/architecture/modules.md." }]
+    },
+    {
+      "title": "Data layer",
+      "purpose": "Data contracts, synthetic dataset generator (data/synthetic), D1 HoloFood loaders, preprocessing and splits.",
+      "parent": "Architecture",
+      "page_notes": [{ "content": "src/nutrigraphdt/data/, docs/synthetic-dataset/, docs/data-sources/, docs/architecture/data-pipeline-design.md." }]
+    },
+    {
+      "title": "Heterogeneous graph",
+      "purpose": "Graph schema (8 node types, 11 relations), builder, HeteroData conversion and integrity validation.",
+      "parent": "Architecture",
+      "page_notes": [{ "content": "src/nutrigraphdt/graph/ and graph/validation/, docs/graph/." }]
+    },
+    {
+      "title": "Models: baselines and GNNs",
+      "purpose": "Tabular baselines, HomoSAGE/HeteroSAGE/HeteroGAT, training, tuning, cross-validation and metrics.",
+      "parent": "Architecture",
+      "page_notes": [{ "content": "src/nutrigraphdt/models/, models/gnn/, models/training/, configs/models/, configs/training/, docs/models/." }]
+    },
+    {
+      "title": "Biochemical constraints",
+      "purpose": "Structural and D-06 constraints, penalties and their evaluation.",
+      "parent": "Architecture",
+      "page_notes": [{ "content": "src/nutrigraphdt/constraints/, configs/constraints/, docs/models/constraints.md." }]
+    },
+    {
+      "title": "Uncertainty",
+      "purpose": "MC-dropout predictive distributions and interval calibration.",
+      "parent": "Architecture",
+      "page_notes": [{ "content": "src/nutrigraphdt/models/uncertainty.py, scripts/estimate_uncertainty.py." }]
+    },
+    {
+      "title": "Scenario API and simulation",
+      "purpose": "Versioned ScenarioRequest/ScenarioResponse contract, ScenarioEngine, empirical support and basal vs intervened comparison.",
+      "parent": "Architecture",
+      "page_notes": [{ "content": "src/nutrigraphdt/api/, scenarios/, simulation/, configs/scenarios/, docs/architecture/api-contract.md." }]
+    },
+    {
+      "title": "Explainability",
+      "purpose": "Explanation contract, PyG explainers, importance and subgraph analysis.",
+      "parent": "Architecture",
+      "page_notes": [{ "content": "src/nutrigraphdt/explainability/." }]
+    },
+    {
+      "title": "Web app",
+      "purpose": "Streamlit app: the 'Gemelo' and 'Modelo y datos' pages and their support modules.",
+      "parent": "Architecture",
+      "page_notes": [{ "content": "src/nutrigraphdt/demo/ (PAGES in app.py), scripts/demo_app.py, configs/platform.json, docs/demo.md." }]
+    },
+    {
+      "title": "Scripts and reproducibility",
+      "purpose": "Which script drives each stage, which configs it reads and which reports it writes; delivery, smoke test and final validation.",
+      "page_notes": [{ "content": "scripts/README.md, configs/README.md, docs/process/reproducibility-guide.md, src/nutrigraphdt/delivery.py, smoke.py, final_validation.py." }]
+    },
+    {
+      "title": "Development process",
+      "purpose": "Workflow, branch and commit conventions, local quality checks and cost policy.",
+      "page_notes": [{ "content": "CONTRIBUTING.md, AGENTS.md, docs/process/workflow.md, docs/process/project-board-guide.md, docs/process/cost-policy.md." }]
+    }
+  ]
+}

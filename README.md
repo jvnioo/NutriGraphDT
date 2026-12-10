@@ -1,5 +1,8 @@
 # NutriGraphDT
 
+[![GitDiagram](https://img.shields.io/badge/GitDiagram-architecture-blue)](https://gitdiagram.com/jvnioo/NutriGraphDT)
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/jvnioo/NutriGraphDT)
+
 **Graph-Based Nutritional Digital Twin for In Silico Simulation of the Animal Gut Microbiome**
 
 NutriGraphDT is the software and research framework developed within the academic project **Microbioma Digital (PIA 302)**. The project investigates the feasibility of a nutritional digital twin of the animal gastrointestinal tract using heterogeneous graphs, Graph Neural Networks (GNNs), scientifically informed biochemical constraints, simulation, and explainability.
@@ -27,6 +30,94 @@ streamlit run scripts/demo_app.py                       # web app at http://loca
 
 On Windows, clone into a short path (for example `C:\Users\<user>\NutriGraphDT`): PyTorch fails
 to install under deep folders.
+
+## Architecture at a glance
+
+Library code lives in `src/nutrigraphdt/`; every stage is driven by a thin script in `scripts/`
+that reads versioned configuration from `configs/` and writes reports to `reports/`. Large
+outputs (`data/raw/`, `artifacts/`, `runs/`) are regenerated and not versioned.
+
+```mermaid
+flowchart TB
+    subgraph S1["1 · Data"]
+        direction LR
+        syn[("<b>Synthetic cohort</b><br/>data/synthetic")]
+        d1[("<b>D1 HoloFood</b><br/>exploratory only<br/>data/loaders")]
+    end
+    subgraph S2["2 · Graph"]
+        direction LR
+        graph_b["<b>Heterogeneous graph</b><br/>8 node types · 11 relations<br/>graph"]
+        graph_v{{"<b>Integrity gate</b><br/>graph/validation"}}
+    end
+    subgraph S3["3 · Learning"]
+        direction LR
+        base["<b>Baselines</b><br/>models"]
+        gnn["<b>GNNs</b><br/>HomoSAGE · HeteroSAGE · HeteroGAT<br/>models/gnn"]
+        cons["<b>D-06 constraints</b><br/>constraints"]
+        unc["<b>MC-dropout uncertainty</b><br/>models/uncertainty.py"]
+    end
+    subgraph S4["4 · Scenarios"]
+        direction LR
+        api["<b>Versioned API</b><br/>ScenarioRequest → ScenarioResponse<br/>api · scenarios"]
+        sim["<b>Basal vs intervened</b><br/>simulation"]
+        xai["<b>Explainability</b><br/>explainability"]
+    end
+    subgraph S5["5 · Outputs"]
+        direction LR
+        del(["<b>Delivery and validation</b><br/>delivery.py · smoke.py"])
+        demo(["<b>Streamlit web app</b><br/>demo"])
+    end
+
+    syn --> graph_b
+    d1 -.-> graph_b
+    graph_b --> graph_v
+    graph_v --> base
+    graph_v --> gnn
+    cons -- penalty --> gnn
+    gnn --> unc
+    gnn --> api
+    unc --> api
+    api --> sim
+    gnn --> xai
+    sim --> demo
+    xai --> demo
+    sim --> del
+
+    classDef iface fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef app fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    classDef learn fill:#fef3c7,stroke:#d97706,color:#0f172a
+    classDef graphl fill:#f3e8ff,stroke:#9333ea,color:#0f172a
+    classDef datal fill:#e2e8f0,stroke:#475569,color:#0f172a
+    class syn,d1 datal
+    class graph_b,graph_v graphl
+    class base,gnn,cons,unc learn
+    class api,sim,xai app
+    class demo,del iface
+    style S1 fill:transparent,stroke:#94a3b8
+    style S2 fill:transparent,stroke:#94a3b8
+    style S3 fill:transparent,stroke:#94a3b8
+    style S4 fill:transparent,stroke:#94a3b8
+    style S5 fill:transparent,stroke:#94a3b8
+```
+
+Solid arrows are the synthetic flow used by the platform; the dashed arrow is the exploratory D1
+path, which covers only 3 of the 11 relations.
+
+| Stage | Library (`src/nutrigraphdt/`) | Entry points (`scripts/`) | Config → output |
+|---|---|---|---|
+| Synthetic data | `data/synthetic/` | `generate_synthetic_dataset.py` | → `artifacts/synthetic/` |
+| Real data D1 (exploratory) | `data/loaders/`, `data/acquisition/`, `data/preprocessors/` | `fetch_holofood.py`, `create_split.py`, `create_cv_folds.py` | `configs/sources.json`, `configs/splits/` → `reports/cohort/`, `reports/cv/` |
+| Graph | `graph/`, `graph/validation/` | `build_graph.py`, `validate_graph.py`, `summarize_d1_graphs.py` | → `reports/graphs/` |
+| Baselines | `models/baselines.py`, `models/tabular.py` | `run_linear_baselines.py`, `run_tree_baselines.py`, `compare_baselines.py` | `configs/baselines/` → `reports/baselines/` |
+| GNN training | `models/gnn/`, `models/training/` | `train_gnn.py`, `tune_gnn.py`, `report_gnn.py`, `compare_models.py` | `configs/training/`, `configs/models/` → `runs/`, `reports/gnn/` |
+| Constraints | `constraints/` | `evaluate_constraints.py`, `sweep_constraint_lambda.py`, `compare_constraints.py` | `configs/constraints/` → `reports/constraints/` |
+| Uncertainty | `models/uncertainty.py` | `estimate_uncertainty.py` | → `reports/uncertainty/` |
+| Simulation | `simulation/`, `scenarios/`, `api/` | `compare_scenarios.py`, `check_reference_scenarios.py` | `configs/scenarios/` → `reports/scenarios/` |
+| Explainability | `explainability/` | `explain_gnn.py`, `explain_synthetic.py` | → `reports/explainability/` |
+| Web app | `demo/`, `demo/pages/` | `demo_app.py` | `configs/platform.json` |
+| Delivery and QA | `delivery.py`, `smoke.py`, `final_validation.py`, `performance.py` | `run_delivery.py`, `smoke_test.py`, `validate_final_model.py` | `configs/delivery.json` → `reports/delivery/`, `reports/smoke/`, `reports/validation/` |
+
+Module boundaries and the actual import graph: [`docs/architecture/architecture.md`](docs/architecture/architecture.md).
 
 ## Research objective
 
@@ -72,6 +163,7 @@ activities are documented in [`docs/process/final-scope.md`](docs/process/final-
 ```text
 NutriGraphDT/
 ├── .github/                 # Contribution and issue templates
+├── .devin/wiki.json         # Structure hints for DeepWiki (interactive documentation)
 ├── configs/                 # Versioned experiment/data/model configuration
 ├── docs/                    # Documentation (index: docs/README.md)
 │   ├── process/             # Reproducibility guide, delivery, workflow, development setup
@@ -94,7 +186,10 @@ NutriGraphDT/
 │       ├── explainability/  # Graph explanations and importance analysis
 │       ├── api/             # Versioned contract and scenario engine (public API)
 │       ├── demo/            # Streamlit web app
-│       └── delivery.py      # End-to-end synthetic delivery pipeline
+│       ├── delivery.py      # End-to-end synthetic delivery pipeline
+│       ├── smoke.py         # Smoke test of the full flow
+│       ├── final_validation.py  # Final model validation
+│       └── performance.py   # Performance analysis
 └── tests/
     ├── unit/
     ├── integration/
