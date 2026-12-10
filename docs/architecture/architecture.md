@@ -90,55 +90,55 @@ arrow `A --> B` means "A imports B".
 
 ```mermaid
 flowchart TD
-    demo["demo<br/>Streamlit web app"]
-    delivery["delivery, smoke, final_validation"]
-    simulation["simulation<br/>basal vs intervened"]
-    explainability["explainability"]
-    api["api<br/>versioned contract and engine"]
-    scenarios["scenarios<br/>empirical support"]
-    training["models.training"]
-    constraints["constraints<br/>D-06"]
-    gnn["models.gnn"]
-    models["models<br/>baselines, metrics, uncertainty"]
-    validation["graph.validation"]
-    graph["graph<br/>builder, heterodata, schema"]
-    synthetic["data.synthetic"]
-    data["data<br/>loaders, preprocessing, splits"]
+    m_demo["demo<br/>Streamlit web app"]
+    m_delivery["delivery, smoke, final_validation"]
+    m_simulation["simulation<br/>basal vs intervened"]
+    m_explainability["explainability"]
+    m_api["api<br/>versioned contract and engine"]
+    m_scenarios["scenarios<br/>empirical support"]
+    m_training["models.training"]
+    m_constraints["constraints<br/>D-06"]
+    m_gnn["models.gnn"]
+    m_models["models<br/>baselines, metrics, uncertainty"]
+    m_validation["graph.validation"]
+    m_graph["graph<br/>builder, heterodata, schema"]
+    m_synthetic["data.synthetic"]
+    m_data["data<br/>loaders, preprocessing, splits"]
 
-    demo --> api
-    demo --> simulation
-    demo --> explainability
-    demo --> constraints
-    demo --> graph
-    delivery --> api
-    delivery --> simulation
-    delivery --> validation
-    simulation --> api
-    simulation --> constraints
-    simulation --> synthetic
-    explainability --> training
-    explainability --> gnn
-    api --> training
-    api --> gnn
-    api --> models
-    api --> validation
-    api --> scenarios
-    api --> data
-    training --> gnn
-    training --> constraints
-    training --> validation
-    training --> models
-    training --> data
-    constraints --> gnn
-    gnn --> graph
-    gnn --> models
-    models --> scenarios
-    models --> data
-    validation --> synthetic
-    graph --> data
-    graph --> synthetic
-    data --> synthetic
-    synthetic -.->|"back-edge"| models
+    m_demo --> m_api
+    m_demo --> m_simulation
+    m_demo --> m_explainability
+    m_demo --> m_constraints
+    m_demo --> m_graph
+    m_delivery --> m_api
+    m_delivery --> m_simulation
+    m_delivery --> m_validation
+    m_simulation --> m_api
+    m_simulation --> m_constraints
+    m_simulation --> m_synthetic
+    m_explainability --> m_training
+    m_explainability --> m_gnn
+    m_api --> m_training
+    m_api --> m_gnn
+    m_api --> m_models
+    m_api --> m_validation
+    m_api --> m_scenarios
+    m_api --> m_data
+    m_training --> m_gnn
+    m_training --> m_constraints
+    m_training --> m_validation
+    m_training --> m_models
+    m_training --> m_data
+    m_constraints --> m_gnn
+    m_gnn --> m_graph
+    m_gnn --> m_models
+    m_models --> m_scenarios
+    m_models --> m_data
+    m_validation --> m_synthetic
+    m_graph --> m_data
+    m_graph --> m_synthetic
+    m_data --> m_synthetic
+    m_synthetic -.->|"back-edge"| m_models
 ```
 
 Known deviations from the intended direction, kept visible on purpose:
