@@ -1,5 +1,8 @@
 # NutriGraphDT
 
+[![GitDiagram](https://img.shields.io/badge/GitDiagram-architecture-blue)](https://gitdiagram.com/jvnioo/NutriGraphDT)
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/jvnioo/NutriGraphDT)
+
 **Graph-Based Nutritional Digital Twin for In Silico Simulation of the Animal Gut Microbiome**
 
 NutriGraphDT is the software and research framework developed within the academic project **Microbioma Digital (PIA 302)**. The project investigates the feasibility of a nutritional digital twin of the animal gastrointestinal tract using heterogeneous graphs, Graph Neural Networks (GNNs), scientifically informed biochemical constraints, simulation, and explainability.
@@ -27,6 +30,67 @@ streamlit run scripts/demo_app.py                       # web app at http://loca
 
 On Windows, clone into a short path (for example `C:\Users\<user>\NutriGraphDT`): PyTorch fails
 to install under deep folders.
+
+## Architecture at a glance
+
+Library code lives in `src/nutrigraphdt/`; every stage is driven by a thin script in `scripts/`
+that reads versioned configuration from `configs/` and writes reports to `reports/`. Large
+outputs (`data/raw/`, `artifacts/`, `runs/`) are regenerated and not versioned.
+
+```mermaid
+flowchart LR
+    subgraph sources["Data sources"]
+        SYN["Synthetic cohort<br/>data/synthetic"]
+        D1["D1 HoloFood, exploratory<br/>data/loaders, data/acquisition"]
+    end
+    subgraph core["Graph and models"]
+        GRAPH["Heterogeneous graph<br/>graph, graph/validation"]
+        BASE["Baselines<br/>models"]
+        GNN["GNNs: HomoSAGE, HeteroSAGE, HeteroGAT<br/>models/gnn, models/training"]
+        CONS["Biochemical constraints D-06<br/>constraints"]
+        UNC["MC-dropout uncertainty<br/>models/uncertainty.py"]
+    end
+    subgraph app["Scenarios and interface"]
+        API["Versioned API: ScenarioRequest to ScenarioResponse<br/>api"]
+        SUP["Empirical support<br/>scenarios"]
+        SIM["Basal vs intervened comparison<br/>simulation"]
+        XAI["Explainability<br/>explainability"]
+        DEMO["Streamlit web app<br/>demo"]
+        DEL["Delivery, smoke and final validation<br/>delivery.py, smoke.py, final_validation.py"]
+    end
+    SYN --> GRAPH
+    D1 --> GRAPH
+    GRAPH --> BASE
+    GRAPH --> GNN
+    CONS --> GNN
+    GNN --> UNC
+    GNN --> API
+    UNC --> API
+    SUP --> API
+    API --> SIM
+    GNN --> XAI
+    API --> DEMO
+    SIM --> DEMO
+    XAI --> DEMO
+    API --> DEL
+    SIM --> DEL
+```
+
+| Stage | Library (`src/nutrigraphdt/`) | Entry points (`scripts/`) | Config → output |
+|---|---|---|---|
+| Synthetic data | `data/synthetic/` | `generate_synthetic_dataset.py` | → `artifacts/synthetic/` |
+| Real data D1 (exploratory) | `data/loaders/`, `data/acquisition/`, `data/preprocessors/` | `fetch_holofood.py`, `create_split.py`, `create_cv_folds.py` | `configs/sources.json`, `configs/splits/` → `reports/cohort/`, `reports/cv/` |
+| Graph | `graph/`, `graph/validation/` | `build_graph.py`, `validate_graph.py`, `summarize_d1_graphs.py` | → `reports/graphs/` |
+| Baselines | `models/baselines.py`, `models/tabular.py` | `run_linear_baselines.py`, `run_tree_baselines.py`, `compare_baselines.py` | `configs/baselines/` → `reports/baselines/` |
+| GNN training | `models/gnn/`, `models/training/` | `train_gnn.py`, `tune_gnn.py`, `report_gnn.py`, `compare_models.py` | `configs/training/`, `configs/models/` → `runs/`, `reports/gnn/` |
+| Constraints | `constraints/` | `evaluate_constraints.py`, `sweep_constraint_lambda.py`, `compare_constraints.py` | `configs/constraints/` → `reports/constraints/` |
+| Uncertainty | `models/uncertainty.py` | `estimate_uncertainty.py` | → `reports/uncertainty/` |
+| Simulation | `simulation/`, `scenarios/`, `api/` | `compare_scenarios.py`, `check_reference_scenarios.py` | `configs/scenarios/` → `reports/scenarios/` |
+| Explainability | `explainability/` | `explain_gnn.py`, `explain_synthetic.py` | → `reports/explainability/` |
+| Web app | `demo/`, `demo/pages/` | `demo_app.py` | `configs/platform.json` |
+| Delivery and QA | `delivery.py`, `smoke.py`, `final_validation.py`, `performance.py` | `run_delivery.py`, `smoke_test.py`, `validate_final_model.py` | `configs/delivery.json` → `reports/delivery/`, `reports/smoke/`, `reports/validation/` |
+
+Module boundaries and the actual import graph: [`docs/architecture/architecture.md`](docs/architecture/architecture.md).
 
 ## Research objective
 
@@ -72,6 +136,7 @@ activities are documented in [`docs/process/final-scope.md`](docs/process/final-
 ```text
 NutriGraphDT/
 ├── .github/                 # Contribution and issue templates
+├── .devin/wiki.json         # Structure hints for DeepWiki (interactive documentation)
 ├── configs/                 # Versioned experiment/data/model configuration
 ├── docs/                    # Documentation (index: docs/README.md)
 │   ├── process/             # Reproducibility guide, delivery, workflow, development setup
@@ -94,7 +159,10 @@ NutriGraphDT/
 │       ├── explainability/  # Graph explanations and importance analysis
 │       ├── api/             # Versioned contract and scenario engine (public API)
 │       ├── demo/            # Streamlit web app
-│       └── delivery.py      # End-to-end synthetic delivery pipeline
+│       ├── delivery.py      # End-to-end synthetic delivery pipeline
+│       ├── smoke.py         # Smoke test of the full flow
+│       ├── final_validation.py  # Final model validation
+│       └── performance.py   # Performance analysis
 └── tests/
     ├── unit/
     ├── integration/

@@ -84,18 +84,73 @@ The versioned scenario contract between the engine and the interface (`ScenarioR
 
 ## Dependency direction
 
-A target dependency direction is:
+The intended direction is `data -> graph -> models -> api -> interface`. The diagram below is
+derived from the actual `nutrigraphdt.*` import statements in the delivery state (F9); an
+arrow `A --> B` means "A imports B".
 
-```text
-data -> graph -> models
-                -> constraints
-models + constraints -> simulation -> explainability
-                               |
-                               v
-                              api
+```mermaid
+flowchart TD
+    demo["demo<br/>Streamlit web app"]
+    delivery["delivery, smoke, final_validation"]
+    simulation["simulation<br/>basal vs intervened"]
+    explainability["explainability"]
+    api["api<br/>versioned contract and engine"]
+    scenarios["scenarios<br/>empirical support"]
+    training["models.training"]
+    constraints["constraints<br/>D-06"]
+    gnn["models.gnn"]
+    models["models<br/>baselines, metrics, uncertainty"]
+    validation["graph.validation"]
+    graph["graph<br/>builder, heterodata, schema"]
+    synthetic["data.synthetic"]
+    data["data<br/>loaders, preprocessing, splits"]
+
+    demo --> api
+    demo --> simulation
+    demo --> explainability
+    demo --> constraints
+    demo --> graph
+    delivery --> api
+    delivery --> simulation
+    delivery --> validation
+    simulation --> api
+    simulation --> constraints
+    simulation --> synthetic
+    explainability --> training
+    explainability --> gnn
+    api --> training
+    api --> gnn
+    api --> models
+    api --> validation
+    api --> scenarios
+    api --> data
+    training --> gnn
+    training --> constraints
+    training --> validation
+    training --> models
+    training --> data
+    constraints --> gnn
+    gnn --> graph
+    gnn --> models
+    models --> scenarios
+    models --> data
+    validation --> synthetic
+    graph --> data
+    graph --> synthetic
+    data --> synthetic
+    synthetic -.->|"back-edge"| models
 ```
 
-This is a conceptual guide. It should be refined when interfaces and data contracts are formalized.
+Known deviations from the intended direction, kept visible on purpose:
+
+- `data.synthetic` imports `models.baselines` (dashed arrow).
+- `constraints` imports `models.gnn`, while `models.training` imports `constraints`: the
+  penalties are computed on GNN outputs during training.
+- The web app (`demo`) reaches into `simulation`, `explainability`, `constraints` and `graph`
+  for visualization, besides the `api` contract.
+
+What each module receives and returns is in [`modules.md`](modules.md); the ingestion pipeline
+has its own diagram in [`data-pipeline-design.md`](data-pipeline-design.md).
 
 ## Configuration
 
