@@ -28,7 +28,7 @@ donde se cita una decisión de Investigación, se enlaza el documento en que la 
 | N1 | Ningún efecto biológico ni causal de una dieta o un aditivo: las cohortes son sintéticas y una diferencia entre escenarios describe al modelo. | [`final-scope.md`](../process/final-scope.md) §5; [`interpretation-criteria.md`](interpretation-criteria.md) G1–G2 |
 | N2 | Una ventaja del grafo sobre modelos tabulares: en la cohorte de entrega un ridge sobre las entradas iguala o supera a la GNN, y en D1 la mejor GNN no alcanza al mejor baseline. | [`performance/final.md`](../../reports/performance/final.md) §1 y §3 |
 | N3 | El desempeño en animales reales: las métricas son de cohortes sintéticas y D1 es exploratorio, con 3 de 11 relaciones. | [`limitations.md`](limitations.md) D6, M4 |
-| N4 | Plausibilidad biológica de las salidas: cumplir las restricciones solo comprueba la mecánica, y el total de AGCC no tiene una cota con fuente (#431). | [`scenario-coherence.md`](scenario-coherence.md) |
+| N4 | Plausibilidad biológica de las salidas: cumplir las restricciones solo comprueba la mecánica, y el total de AGCC no tiene una cota con fuente ([decisión de Investigación](../research/decision_total_scfa_bound.md), #431). | [`scenario-coherence.md`](scenario-coherence.md) |
 | N5 | Un mecanismo biológico a partir de las explicaciones: el modelo explicado en D1 no supera a los tabulares y la importancia mide asociación. | [`explainability/d1`](../../reports/explainability/d1/report.md) §1–§2 |
 | N6 | Que la plataforma recomiende una dieta o un aditivo. | [`final-scope.md`](../process/final-scope.md) §5; [`model-card.md`](model-card.md), «Usos no válidos» |
 
@@ -36,7 +36,9 @@ donde se cita una decisión de Investigación, se enlaza el documento en que la 
 
 - Datos reales con el tramo dieta → sustrato → taxón y aditivos, para que el grafo pueda llevar el
   efecto de una intervención ([`final-scope.md`](../process/final-scope.md) §2).
-- Valores con fuente para los escenarios y, si Investigación lo decide, una cota del total de AGCC
-  ([`escenarios-nutricionales.md`](../synthetic-dataset/escenarios-nutricionales.md); #431).
+- Valores con fuente para los escenarios
+  ([`escenarios-nutricionales.md`](../synthetic-dataset/escenarios-nutricionales.md)) y valores
+  por animal del total de AGCC, que hoy no tiene cota
+  ([decisión de Investigación](../research/decision_total_scfa_bound.md), #431).
 - Validación cruzada del modelo de entrega en varias semillas y un baseline que use el grafo, para
   medir si el grafo aporta ([`limitations.md`](limitations.md) M2).

@@ -29,5 +29,5 @@ fracciones y concentraciones, cierre simplex y la cota de propionato de D-06 v1 
   los supuestos S1–S3: en datos sintéticos la revisión solo comprueba la mecánica.
 - Las predicciones no estimables (4) no llevan cifras y quedan fuera, como exige D-06 §7.
 - **Sin fuente:** ninguna restricción aprobada acota el total de AGCC (47 a 142 mmol/kg en estas
-  predicciones). La pregunta para Investigación está en #431 y no bloquea esta revisión. Lactato y
+  predicciones). Investigación decidió no fijar una cota ([decisión de Investigación](../research/decision_total_scfa_bound.md), #431). Lactato y
   succinato no se predicen.
