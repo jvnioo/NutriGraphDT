@@ -89,46 +89,30 @@ derived from the actual `nutrigraphdt.*` import statements in the delivery state
 arrow `A --> B` means "A imports B".
 
 ```mermaid
-flowchart TD
-    m_demo["demo<br/>Streamlit web app"]
-    m_delivery["delivery, smoke, final_validation"]
-    m_simulation["simulation<br/>basal vs intervened"]
-    m_explainability["explainability"]
-    m_api["api<br/>versioned contract and engine"]
-    m_scenarios["scenarios<br/>empirical support"]
-    m_training["models.training"]
-    m_constraints["constraints<br/>D-06"]
-    m_gnn["models.gnn"]
-    m_models["models<br/>baselines, metrics, uncertainty"]
-    m_validation["graph.validation"]
-    m_graph["graph<br/>builder, heterodata, schema"]
-    m_synthetic["data.synthetic"]
-    m_data["data<br/>loaders, preprocessing, splits"]
+flowchart TB
+    m_demo["<b>demo</b><br/>Streamlit web app"]
+    m_delivery["<b>delivery · smoke · final_validation</b><br/>end-to-end runs"]
+    m_simulation["<b>simulation</b><br/>basal vs intervened"]
+    m_explain["<b>explainability</b><br/>importance, subgraphs"]
+    m_api["<b>api</b><br/>versioned contract, engine"]
+    m_training["<b>models.training</b><br/>training, tuning, CV"]
+    m_constraints["<b>constraints</b><br/>D-06 penalties"]
+    m_gnn["<b>models.gnn</b><br/>HomoSAGE, HeteroSAGE, HeteroGAT"]
+    m_models["<b>models</b><br/>baselines, metrics, uncertainty"]
+    m_scenarios["<b>scenarios</b><br/>empirical support"]
+    m_validation["<b>graph.validation</b><br/>integrity rules"]
+    m_graph["<b>graph</b><br/>builder, HeteroData, schema"]
+    m_data["<b>data</b><br/>loaders, preprocessing, splits"]
+    m_synthetic["<b>data.synthetic</b><br/>synthetic cohort"]
 
-    m_demo --> m_api
     m_demo --> m_simulation
-    m_demo --> m_explainability
-    m_demo --> m_constraints
-    m_demo --> m_graph
-    m_delivery --> m_api
-    m_delivery --> m_simulation
-    m_delivery --> m_validation
+    m_demo --> m_explain
+    m_delivery --> m_demo
     m_simulation --> m_api
-    m_simulation --> m_constraints
-    m_simulation --> m_synthetic
-    m_explainability --> m_training
-    m_explainability --> m_gnn
+    m_explain --> m_training
     m_api --> m_training
-    m_api --> m_gnn
-    m_api --> m_models
-    m_api --> m_validation
-    m_api --> m_scenarios
-    m_api --> m_data
-    m_training --> m_gnn
     m_training --> m_constraints
     m_training --> m_validation
-    m_training --> m_models
-    m_training --> m_data
     m_constraints --> m_gnn
     m_gnn --> m_graph
     m_gnn --> m_models
@@ -136,10 +120,46 @@ flowchart TD
     m_models --> m_data
     m_validation --> m_synthetic
     m_graph --> m_data
-    m_graph --> m_synthetic
     m_data --> m_synthetic
-    m_synthetic -.->|"back-edge"| m_models
+    m_synthetic -. back-edge .-> m_models
+
+    classDef iface fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef app fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    classDef learn fill:#fef3c7,stroke:#d97706,color:#0f172a
+    classDef graphl fill:#f3e8ff,stroke:#9333ea,color:#0f172a
+    classDef datal fill:#e2e8f0,stroke:#475569,color:#0f172a
+    class m_demo,m_delivery iface
+    class m_simulation,m_explain,m_api app
+    class m_training,m_constraints,m_gnn,m_models,m_scenarios learn
+    class m_validation,m_graph graphl
+    class m_data,m_synthetic datal
+    linkStyle 16 stroke:#dc2626,stroke-width:2px
 ```
+
+Colour marks the layer: **blue** interface and delivery, **green** application (API, simulation,
+explainability), **amber** learning (models, GNNs, constraints), **purple** graph, **grey** data.
+The red dotted arrow is a back-edge against the intended direction.
+
+Arrows are drawn top-down: `A --> B` means "A imports B". For readability the diagram omits an
+import when another arrow path already reaches the same module (for example `demo` also imports
+`api` directly). The complete list of direct imports between subpackages:
+
+| Module | Imports directly |
+|---|---|
+| `demo` | `api`, `simulation`, `explainability`, `constraints`, `graph`, `graph.validation`, `data` |
+| `delivery`, `smoke`, `final_validation` | `api`, `simulation`, `demo` (report helpers), `graph.validation`, `models`, `data.synthetic` |
+| `simulation` | `api`, `constraints`, `data.synthetic` |
+| `explainability` | `models.training`, `models.gnn`, `models`, `graph`, `data` |
+| `api` | `models.training`, `models.gnn`, `models`, `graph`, `graph.validation`, `scenarios`, `data` |
+| `models.training` | `models.gnn`, `models`, `constraints`, `graph`, `graph.validation`, `data` |
+| `constraints` | `models.gnn` |
+| `models.gnn` | `graph`, `models`, `data.synthetic` |
+| `models` | `scenarios`, `data`, `data.synthetic` |
+| `graph.validation` | `data`, `data.synthetic` |
+| `graph` | `data`, `data.synthetic` |
+| `data` | `data.synthetic` |
+| `data.synthetic` | `data`, `models` (back-edge) |
+
 
 Known deviations from the intended direction, kept visible on purpose:
 
@@ -148,6 +168,7 @@ Known deviations from the intended direction, kept visible on purpose:
   penalties are computed on GNN outputs during training.
 - The web app (`demo`) reaches into `simulation`, `explainability`, `constraints` and `graph`
   for visualization, besides the `api` contract.
+- `delivery` imports report helpers from `demo` (`demo.explanation`, `demo.results`).
 
 What each module receives and returns is in [`modules.md`](modules.md); the ingestion pipeline
 has its own diagram in [`data-pipeline-design.md`](data-pipeline-design.md).

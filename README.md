@@ -39,42 +39,69 @@ outputs (`data/raw/`, `artifacts/`, `runs/`) are regenerated and not versioned.
 
 ```mermaid
 flowchart LR
-    subgraph sources["Data sources"]
-        SYN["Synthetic cohort<br/>data/synthetic"]
-        D1["D1 HoloFood, exploratory<br/>data/loaders, data/acquisition"]
+    subgraph S1["1 · Data"]
+        direction TB
+        syn[("<b>Synthetic cohort</b><br/>data/synthetic")]
+        d1[("<b>D1 HoloFood</b><br/>exploratory only<br/>data/loaders")]
     end
-    subgraph core["Graph and models"]
-        GRAPH["Heterogeneous graph<br/>graph, graph/validation"]
-        BASE["Baselines<br/>models"]
-        GNN["GNNs: HomoSAGE, HeteroSAGE, HeteroGAT<br/>models/gnn, models/training"]
-        CONS["Biochemical constraints D-06<br/>constraints"]
-        UNC["MC-dropout uncertainty<br/>models/uncertainty.py"]
+    subgraph S2["2 · Graph"]
+        direction TB
+        graph_b["<b>Heterogeneous graph</b><br/>8 node types · 11 relations<br/>graph"]
+        graph_v{{"<b>Integrity gate</b><br/>graph/validation"}}
     end
-    subgraph app["Scenarios and interface"]
-        API["Versioned API: ScenarioRequest to ScenarioResponse<br/>api"]
-        SUP["Empirical support<br/>scenarios"]
-        SIM["Basal vs intervened comparison<br/>simulation"]
-        XAI["Explainability<br/>explainability"]
-        DEMO["Streamlit web app<br/>demo"]
-        DEL["Delivery, smoke and final validation<br/>delivery.py, smoke.py, final_validation.py"]
+    subgraph S3["3 · Learning"]
+        direction TB
+        base["<b>Baselines</b><br/>models"]
+        gnn["<b>GNNs</b><br/>HomoSAGE · HeteroSAGE · HeteroGAT<br/>models/gnn"]
+        cons["<b>D-06 constraints</b><br/>constraints"]
+        unc["<b>MC-dropout uncertainty</b><br/>models/uncertainty.py"]
     end
-    SYN --> GRAPH
-    D1 --> GRAPH
-    GRAPH --> BASE
-    GRAPH --> GNN
-    CONS --> GNN
-    GNN --> UNC
-    GNN --> API
-    UNC --> API
-    SUP --> API
-    API --> SIM
-    GNN --> XAI
-    API --> DEMO
-    SIM --> DEMO
-    XAI --> DEMO
-    API --> DEL
-    SIM --> DEL
+    subgraph S4["4 · Scenarios"]
+        direction TB
+        api["<b>Versioned API</b><br/>ScenarioRequest → ScenarioResponse<br/>api · scenarios"]
+        sim["<b>Basal vs intervened</b><br/>simulation"]
+        xai["<b>Explainability</b><br/>explainability"]
+    end
+    subgraph S5["5 · Outputs"]
+        direction TB
+        demo(["<b>Streamlit web app</b><br/>demo"])
+        del(["<b>Delivery and validation</b><br/>delivery.py · smoke.py"])
+    end
+
+    syn --> graph_b
+    d1 -.-> graph_b
+    graph_b --> graph_v
+    graph_v --> base
+    graph_v --> gnn
+    cons -- penalty --> gnn
+    gnn --> unc
+    gnn --> api
+    unc --> api
+    api --> sim
+    gnn --> xai
+    sim --> demo
+    xai --> demo
+    sim --> del
+
+    classDef iface fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef app fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    classDef learn fill:#fef3c7,stroke:#d97706,color:#0f172a
+    classDef graphl fill:#f3e8ff,stroke:#9333ea,color:#0f172a
+    classDef datal fill:#e2e8f0,stroke:#475569,color:#0f172a
+    class syn,d1 datal
+    class graph_b,graph_v graphl
+    class base,gnn,cons,unc learn
+    class api,sim,xai app
+    class demo,del iface
+    style S1 fill:transparent,stroke:#94a3b8
+    style S2 fill:transparent,stroke:#94a3b8
+    style S3 fill:transparent,stroke:#94a3b8
+    style S4 fill:transparent,stroke:#94a3b8
+    style S5 fill:transparent,stroke:#94a3b8
 ```
+
+Solid arrows are the synthetic flow used by the platform; the dashed arrow is the exploratory D1
+path, which covers only 3 of the 11 relations.
 
 | Stage | Library (`src/nutrigraphdt/`) | Entry points (`scripts/`) | Config → output |
 |---|---|---|---|
