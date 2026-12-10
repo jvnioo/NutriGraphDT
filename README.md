@@ -38,34 +38,34 @@ that reads versioned configuration from `configs/` and writes reports to `report
 outputs (`data/raw/`, `artifacts/`, `runs/`) are regenerated and not versioned.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph S1["1 · Data"]
-        direction TB
+        direction LR
         syn[("<b>Synthetic cohort</b><br/>data/synthetic")]
         d1[("<b>D1 HoloFood</b><br/>exploratory only<br/>data/loaders")]
     end
     subgraph S2["2 · Graph"]
-        direction TB
+        direction LR
         graph_b["<b>Heterogeneous graph</b><br/>8 node types · 11 relations<br/>graph"]
         graph_v{{"<b>Integrity gate</b><br/>graph/validation"}}
     end
     subgraph S3["3 · Learning"]
-        direction TB
+        direction LR
         base["<b>Baselines</b><br/>models"]
         gnn["<b>GNNs</b><br/>HomoSAGE · HeteroSAGE · HeteroGAT<br/>models/gnn"]
         cons["<b>D-06 constraints</b><br/>constraints"]
         unc["<b>MC-dropout uncertainty</b><br/>models/uncertainty.py"]
     end
     subgraph S4["4 · Scenarios"]
-        direction TB
+        direction LR
         api["<b>Versioned API</b><br/>ScenarioRequest → ScenarioResponse<br/>api · scenarios"]
         sim["<b>Basal vs intervened</b><br/>simulation"]
         xai["<b>Explainability</b><br/>explainability"]
     end
     subgraph S5["5 · Outputs"]
-        direction TB
-        demo(["<b>Streamlit web app</b><br/>demo"])
+        direction LR
         del(["<b>Delivery and validation</b><br/>delivery.py · smoke.py"])
+        demo(["<b>Streamlit web app</b><br/>demo"])
     end
 
     syn --> graph_b
