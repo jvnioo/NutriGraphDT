@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>NutriGraphDT · Manual de usuario</title>
+<!--
+  Fuente del manual de usuario. El PDF (manual-de-usuario.pdf) se genera imprimiendo este archivo
+  en tamaño Carta, sin márgenes y con gráficos de fondo. Ver README.md de esta carpeta.
+-->
+<style>
+@page { size: 8.5in 11in; margin: 0; }
+:root {
+  --navy: #032E54; --teal: #0E9987; --teal-l: #25A3A8; --mint: #7FD3CF; --cyan: #087F9E;
+  --blue: #0767A0; --amber: #D9973B; --coral: #C8553D; --sage: #8FA15B; --plum: #8E6C8A;
+  --sand: #F6F4EE; --ink: #14232E; --muted: #5D6B75; --line: #DDE3DF; --soft: #EDF1EE;
+  --serif: 'Source Serif', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Source Sans', 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono: 'Source Code Pro', Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #8a9399; }
+body { font-family: var(--sans); color: var(--ink); font-size: 10.6pt; line-height: 1.5;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; position: relative; overflow: hidden; background: white;
+  padding: 0.78in 0.8in 0.9in; margin: 0 auto 0.25in; page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+@media print { html, body { background: white; } .page { margin: 0; } }
+.foot { position: absolute; left: 0.8in; right: 0.8in; bottom: 0.42in; display: flex;
+  justify-content: space-between; font-size: 8.2pt; color: var(--muted); }
+.foot b { color: var(--navy); font-weight: 700; }
+p { margin: 0 0 0.11in; }
+strong, b { color: var(--navy); font-weight: 700; }
+code, .code { font-family: var(--mono); font-size: 8.6pt; background: var(--soft); color: var(--navy);
+  padding: 0.01in 0.05in; border-radius: 4px; }
+
+/* ---------- Portada ---------- */
+.cover { padding: 0; background: linear-gradient(160deg, #032E54 0%, #06406B 48%, #0B6E7E 100%); color: white; }
+.cover svg.net { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover .top { position: absolute; top: 0.55in; left: 0.6in; right: 0.6in; background: rgba(255,255,255,.96);
+  border-radius: 18px; padding: 0.22in 0.32in; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 0.16in; }
+.brand .word { font-family: var(--sans); font-weight: 700; font-size: 20pt; color: var(--navy); letter-spacing: -.01em; }
+.brand .word span { color: var(--teal); }
+.brand .tag { font-size: 8.6pt; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.cover .top .right { text-align: right; border-left: 1px solid var(--line); padding-left: 0.25in; }
+.cover .top .right .k { font-size: 7.4pt; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.cover .top .right .v { font-size: 11pt; font-weight: 700; color: var(--navy); line-height: 1.3; }
+.cover .top .right .s { font-size: 8.4pt; color: var(--muted); }
+.cover .emblem { position: absolute; top: 2.35in; left: 50%; transform: translateX(-50%); width: 2.3in; height: 2.3in;
+  border-radius: 50%; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; }
+.cover .emblem .inner { width: 1.75in; height: 1.75in; border-radius: 50%; background: white; display: flex;
+  align-items: center; justify-content: center; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.cover h1 { position: absolute; top: 4.95in; left: 0; right: 0; text-align: center; margin: 0;
+  font-family: var(--serif); font-weight: 600; font-size: 44pt; letter-spacing: -.01em; }
+.cover .sub { position: absolute; top: 5.85in; left: 0; right: 0; text-align: center; font-size: 13.5pt; color: #D7E9EE; }
+.cover .pills { position: absolute; top: 6.45in; left: 0; right: 0; display: flex; justify-content: center; gap: 0.12in; }
+.pill { display: inline-block; border-radius: 999px; padding: 0.06in 0.18in; font-weight: 700; font-size: 9.6pt; color: #fff; }
+.cover .card { position: absolute; left: 0.6in; right: 0.6in; bottom: 0.6in; border-radius: 16px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.28); padding: 0.26in 0.32in;
+  display: grid; grid-template-columns: 1.25fr 1.1fr 0.8fr; gap: 0.3in; }
+.cover .card .k { font-size: 7.4pt; letter-spacing: .18em; text-transform: uppercase; color: var(--mint); font-weight: 700; margin-bottom: 4px; }
+.cover .card .v { font-size: 9.6pt; color: #EAF3F5; line-height: 1.45; }
+
+/* ---------- Contenido ---------- */
+h1.page-title { font-family: var(--serif); font-weight: 600; font-size: 30pt; color: var(--navy); margin: 0 0 0.12in; }
+.lead { color: var(--muted); font-size: 11.2pt; margin-bottom: 0.3in; }
+.toc { display: flex; flex-direction: column; gap: 0.085in; }
+.toc a { display: grid; grid-template-columns: 0.42in 1fr auto; align-items: center; gap: 0.16in; text-decoration: none;
+  background: #F4F6F3; border-radius: 12px; padding: 0.12in 0.2in; color: inherit; }
+.toc .n { width: 0.36in; height: 0.36in; border-radius: 50%; color: white; font-family: var(--serif); font-weight: 700;
+  display: flex; align-items: center; justify-content: center; font-size: 11pt; }
+.toc .t { font-weight: 700; color: var(--navy); font-size: 11.6pt; line-height: 1.25; }
+.toc .d { font-size: 9pt; color: var(--muted); }
+.toc .p { font-family: var(--serif); font-weight: 700; color: var(--navy); font-size: 12pt; }
+
+/* ---------- Cabecera de sección ---------- */
+.band { position: relative; border-radius: 18px; padding: 0.2in 0.3in; margin: 0 0 0.22in; display: flex;
+  align-items: center; gap: 0.22in; color: white; overflow: hidden; min-height: 0.95in; }
+.band .num { flex: none; width: 0.58in; height: 0.58in; border-radius: 12px; background: rgba(255,255,255,.96);
+  display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 700; font-size: 20pt; }
+.band .k { font-size: 7.6pt; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; opacity: .9; }
+.band h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 21pt; line-height: 1.15; }
+.band > div { position: relative; z-index: 1; }
+.band svg { position: absolute; right: 0; top: 0; height: 100%; width: 2.3in; opacity: .26; z-index: 0; }
+.c-navy  { background: linear-gradient(100deg, #032E54, #0767A0); } .c-navy .num { color: #032E54; }
+.c-teal  { background: linear-gradient(100deg, #0B7F71, #25A3A8); } .c-teal .num { color: #0B7F71; }
+.c-blue  { background: linear-gradient(100deg, #0767A0, #2C9BC0); } .c-blue .num { color: #0767A0; }
+.c-amber { background: linear-gradient(100deg, #B4721C, #D9973B); } .c-amber .num { color: #B4721C; }
+.c-coral { background: linear-gradient(100deg, #A9412C, #D0705A); } .c-coral .num { color: #A9412C; }
+.c-plum  { background: linear-gradient(100deg, #6E4F6B, #9C7C98); } .c-plum .num { color: #6E4F6B; }
+.c-sage  { background: linear-gradient(100deg, #5F7538, #94A866); } .c-sage .num { color: #5F7538; }
+.c-cyan  { background: linear-gradient(100deg, #076A84, #2AA7B8); } .c-cyan .num { color: #076A84; }
+
+h3 { display: flex; align-items: center; gap: 0.1in; font-family: var(--serif); font-weight: 600; font-size: 14pt;
+  color: var(--navy); margin: 0.2in 0 0.1in; }
+h3::before { content: ""; width: 6px; height: 0.2in; border-radius: 4px; background: var(--accent, var(--teal)); }
+
+/* ---------- Pasos ---------- */
+ol.steps { list-style: none; margin: 0.05in 0 0.14in; padding: 0; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 0.42in; margin-bottom: 0.085in; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0.01in; width: 0.25in; height: 0.25in;
+  border-radius: 7px; background: var(--accent, var(--navy)); color: white; font-family: var(--serif); font-weight: 700;
+  font-size: 9.5pt; display: flex; align-items: center; justify-content: center; }
+ul.dots { list-style: none; padding: 0; margin: 0.04in 0 0.12in; }
+ul.dots li { position: relative; padding-left: 0.26in; margin-bottom: 0.06in; }
+ul.dots li::before { content: ""; position: absolute; left: 0.04in; top: 0.075in; width: 0.1in; height: 0.1in;
+  border-radius: 50%; background: var(--accent, var(--teal)); }
+
+/* ---------- Avisos ---------- */
+.note { display: flex; gap: 0.16in; border-radius: 14px; padding: 0.16in 0.22in; margin: 0.12in 0 0.16in; border: 1px solid; }
+.note .ic { flex: none; width: 0.32in; height: 0.32in; border-radius: 50%; color: white; display: flex; align-items: center;
+  justify-content: center; font-family: var(--serif); font-weight: 700; font-style: italic; font-size: 12pt; }
+.note .tt { font-family: var(--serif); font-weight: 700; color: var(--navy); font-size: 11.4pt; margin-bottom: 2px; }
+.note p:last-child { margin-bottom: 0; }
+.note.info { background: #EAF4F6; border-color: #C3DFE5; } .note.info .ic { background: var(--cyan); }
+.note.ok { background: #E8F6F2; border-color: #BFE3D8; } .note.ok .ic { background: var(--teal); font-style: normal; }
+.note.warn { background: #FCF4E6; border-color: #F0D9AE; } .note.warn .ic { background: var(--amber); font-style: normal; }
+
+/* ---------- Tablas ---------- */
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; margin: 0.08in 0 0.16in; font-size: 9.6pt; }
+th { text-align: left; color: white; background: var(--accent, var(--navy)); font-weight: 700; padding: 0.09in 0.14in; }
+td { padding: 0.085in 0.14in; border-top: 1px solid #ECEFEC; vertical-align: top; }
+tr:nth-child(even) td { background: #F7F8F6; }
+td:first-child { font-weight: 700; color: var(--navy); }
+td .sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+/* ---------- Figuras ---------- */
+figure { margin: 0.1in 0 0.16in; }
+figure .frame { background: var(--soft); border-radius: 16px; padding: 0.13in; position: relative; }
+figure .frame img { display: block; width: 100%; border-radius: 9px; box-shadow: 0 2px 10px rgba(3,46,84,.12); border: 1px solid #E2E7E3; }
+figcaption { text-align: center; font-size: 8.6pt; color: var(--muted); font-style: italic; margin-top: 0.07in; }
+figcaption b { font-style: normal; color: var(--accent, var(--teal)); }
+.mark { position: absolute; width: 0.27in; height: 0.27in; border-radius: 50%; background: var(--coral); color: white;
+  font-family: var(--serif); font-weight: 700; font-size: 9.5pt; display: flex; align-items: center; justify-content: center;
+  transform: translate(-50%, -50%); box-shadow: 0 0 0 3px white, 0 3px 8px rgba(0,0,0,.25); }
+.phones { display: flex; justify-content: center; gap: 0.3in; }
+figure .frame.phones img { width: 1.32in; border-radius: 18px; border: 5px solid #0E1E2B; }
+figure.narrow { width: var(--w, 5.6in); margin-left: auto; margin-right: auto; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.22in; }
+.grid-side { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.28in; align-items: start; }
+.cards { display: grid; gap: 0.16in; margin: 0.08in 0 0.16in; }
+.cards.three { grid-template-columns: repeat(3, 1fr); } .cards.two { grid-template-columns: repeat(2, 1fr); }
+.card { background: #F6F8F5; border-radius: 14px; padding: 0.15in 0.18in; border-top: 4px solid var(--c, var(--teal)); }
+.card .t { font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.card p { font-size: 9.6pt; margin: 0; }
+.card pre { margin: 0.06in 0 0; background: #0F2436; color: #DDEFF2; border-radius: 8px; padding: 0.1in 0.12in;
+  font-family: var(--mono); font-size: 7.7pt; line-height: 1.55; white-space: pre-wrap; }
+.flow { display: flex; align-items: stretch; gap: 0.08in; margin: 0.12in 0 0.18in; }
+.flow .box { flex: 1; border-radius: 12px; padding: 0.12in 0.13in; background: #F4F6F3; border-left: 4px solid var(--c); font-size: 9pt; }
+.flow .box b { display: block; font-size: 9.8pt; }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 15pt; }
+.help { display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; margin-top: 0.1in; }
+.help .h { border: 1.5px solid #F2CFC4; border-radius: 14px; padding: 0.14in 0.18in; }
+.help .h .big { font-family: var(--serif); font-weight: 700; font-size: 12.5pt; color: var(--coral); line-height: 1.2; margin-bottom: 3px; }
+.help .h .s { font-size: 8.8pt; color: var(--muted); }
+.kpi { display: inline-block; font-family: var(--serif); font-weight: 700; color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Portada -->
+<section class="page cover">
+  <svg class="net" viewBox="0 0 816 1056" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="rgba(127,211,207,.22)" stroke-width="1.4" fill="none">
+      <path d="M40 300 L150 400 L90 560 L210 640 M150 400 L300 330 M640 270 L760 360 L700 520 L790 610 M760 360 L610 450 M60 760 L180 700 M700 760 L790 700"/>
+    </g>
+    <g>
+      <circle cx="40" cy="300" r="10" fill="#D9973B" opacity=".85"/><circle cx="150" cy="400" r="16" fill="#25A3A8" opacity=".75"/>
+      <circle cx="90" cy="560" r="44" fill="#0E9987" opacity=".35"/><circle cx="210" cy="640" r="9" fill="#7FD3CF" opacity=".8"/>
+      <circle cx="300" cy="330" r="7" fill="#8FA15B" opacity=".85"/><circle cx="640" cy="270" r="12" fill="#C8553D" opacity=".75"/>
+      <circle cx="760" cy="360" r="70" fill="#0767A0" opacity=".45"/><circle cx="700" cy="520" r="14" fill="#7FD3CF" opacity=".7"/>
+      <circle cx="790" cy="610" r="9" fill="#D9973B" opacity=".8"/><circle cx="610" cy="450" r="8" fill="#8E6C8A" opacity=".9"/>
+      <circle cx="60" cy="760" r="8" fill="#C8553D" opacity=".8"/><circle cx="180" cy="700" r="5" fill="#7FD3CF" opacity=".9"/>
+      <circle cx="700" cy="760" r="34" fill="#D9973B" opacity=".55"/><circle cx="790" cy="700" r="6" fill="#25A3A8"/>
+    </g>
+  </svg>
+  <div class="top">
+    <div class="brand">
+      <svg width="58" height="58" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#032E54"/>
+        <g transform="translate(20 20) rotate(45)"><rect x="-9" y="-9" width="18" height="18" rx="2" fill="none" stroke="#25A3A8" stroke-width="3"/>
+        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1" fill="#7FD3CF"/></g></svg>
+      <div><div class="word">NutriGraph<span>DT</span></div>
+        <div class="tag">Gemelo digital nutricional basado en grafos</div></div>
+    </div>
+    <div class="right"><div class="k">Proyecto</div><div class="v">Microbioma Digital · PIA 302</div>
+      <div class="s">Universidad Tecnológica Metropolitana</div></div>
+  </div>
+  <div class="emblem"><div class="inner">
+    <svg width="118" height="118" viewBox="0 0 120 120" aria-hidden="true">
+      <g stroke="#B8C6CC" stroke-width="2.2"><line x1="22" y1="60" x2="52" y2="32"/><line x1="22" y1="60" x2="52" y2="88"/>
+        <line x1="52" y1="32" x2="84" y2="44"/><line x1="52" y1="88" x2="84" y2="76"/><line x1="84" y1="44" x2="102" y2="60"/>
+        <line x1="84" y1="76" x2="102" y2="60"/><line x1="52" y1="32" x2="84" y2="76"/></g>
+      <circle cx="22" cy="60" r="10" fill="#D9973B"/><circle cx="52" cy="32" r="9" fill="#8FA15B"/><circle cx="52" cy="88" r="9" fill="#C8553D"/>
+      <circle cx="84" cy="44" r="10" fill="#0E9987"/><circle cx="84" cy="76" r="10" fill="#4FB7C9"/><circle cx="102" cy="60" r="11" fill="#0767A0"/>
+    </svg>
+  </div></div>
+  <h1>Manual de usuario</h1>
+  <div class="sub">Guía paso a paso para usar la plataforma NutriGraphDT</div>
+  <div class="pills">
+    <span class="pill" style="background:#0E9987">Gemelo</span>
+    <span class="pill" style="background:#0767A0">Curva de respuesta</span>
+    <span class="pill" style="background:#D9973B">Peso de cada entrada</span>
+    <span class="pill" style="background:#8E6C8A">Modelo y datos</span>
+  </div>
+  <div class="card">
+    <div><div class="k">Proyecto</div><div class="v">Microbioma Digital (PIA 302)<br>Prototipo académico de factibilidad computacional · UTEM</div></div>
+    <div><div class="k">Plataforma</div><div class="v">NutriGraphDT Web App · v0.1<br>Contrato de la API v1.0.0 · datos sintéticos</div></div>
+    <div><div class="k">Edición</div><div class="v">Versión 1.0<br>Diciembre 2026</div></div>
+  </div>
+</section>
+
+<!-- 2 · Contenido -->
+<section class="page">
+  <h1 class="page-title">Contenido</h1>
+  <p class="lead">El manual sigue el orden en que usará la plataforma por primera vez: abrirla, reconocer la pantalla, simular un escenario, entender la predicción y saber qué hacer si algo no sale como espera.</p>
+  <nav class="toc">
+    <a href="#s1"><span class="n" style="background:#032E54">1</span><span><div class="t">Qué es NutriGraphDT</div><div class="d">Para qué sirve la plataforma y qué encontrará</div></span><span class="p">3</span></a>
+    <a href="#s2"><span class="n" style="background:#0E9987">2</span><span><div class="t">Antes de empezar</div><div class="d">Requisitos y cómo abrir la plataforma en línea o en su equipo</div></span><span class="p">4</span></a>
+    <a href="#s3"><span class="n" style="background:#0767A0">3</span><span><div class="t">La pantalla y la navegación</div><div class="d">Menú lateral, rótulos, pie y uso en el teléfono</div></span><span class="p">5</span></a>
+    <a href="#s4"><span class="n" style="background:#D9973B">4</span><span><div class="t">Simular un escenario en el Gemelo</div><div class="d">Elegir un animal, mover sus entradas y leer la predicción</div></span><span class="p">7</span></a>
+    <a href="#s5"><span class="n" style="background:#C8553D">5</span><span><div class="t">Explorar la predicción</div><div class="d">Grafo del animal, curva de respuesta y peso de cada entrada</div></span><span class="p">9</span></a>
+    <a href="#s6"><span class="n" style="background:#8E6C8A">6</span><span><div class="t">Cuando la predicción no es estimable</div><div class="d">Qué significa, cómo volver atrás y las advertencias</div></span><span class="p">11</span></a>
+    <a href="#s7"><span class="n" style="background:#8FA15B">7</span><span><div class="t">Modelo y datos</div><div class="d">Qué aprendió el modelo y qué no se puede afirmar</div></span><span class="p">12</span></a>
+    <a href="#s8"><span class="n" style="background:#25A3A8">8</span><span><div class="t">Guía de uso dentro de la plataforma</div><div class="d">Primeros pasos, preguntas frecuentes y este manual en PDF</div></span><span class="p">13</span></a>
+    <a href="#s9"><span class="n" style="background:#087F9E">9</span><span><div class="t">Glosario</div><div class="d">Los términos que verá en pantalla</div></span><span class="p">14</span></a>
+    <a href="#s10"><span class="n" style="background:#A9412C">10</span><span><div class="t">Problemas comunes y dónde pedir ayuda</div><div class="d">Soluciones rápidas y canales de soporte</div></span><span class="p">15</span></a>
+  </nav>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>2</b></span></div>
+</section>
+
+<!-- 3 · Qué es -->
+<section class="page" id="s1" style="--accent:#032E54">
+  <div class="band c-navy"><div class="num">1</div><div><div class="k">Bienvenida</div><h2>Qué es NutriGraphDT</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M60 70 L120 30 L190 55 L240 20 M120 30 L150 85 L190 55"/></g><g fill="#fff"><circle cx="60" cy="70" r="7"/><circle cx="120" cy="30" r="10"/><circle cx="190" cy="55" r="12"/><circle cx="240" cy="20" r="6"/><circle cx="150" cy="85" r="5"/></g></svg></div>
+  <p>NutriGraphDT es un <b>gemelo digital nutricional</b>: una plataforma web que simula cómo cambiaría la producción de <b>ácidos grasos de cadena corta (AGCC)</b> en el ciego de un animal si se modifica su dieta, el aditivo que recibe o una característica del huésped. Usted elige un animal, mueve sus entradas y la plataforma compara la predicción con la del mismo animal sin cambios.</p>
+  <p>Cada animal se representa como un <b>grafo</b>: nodos de dieta, aditivo, sustratos, taxones del microbioma, funciones, metabolitos, huésped y fenotipo, unidos por sus relaciones. Una red neuronal de grafos lee ese grafo y predice el total de AGCC y la fracción de acetato, propionato y butirato.</p>
+  <div class="flow">
+    <div class="box" style="--c:#D9973B"><b>Entradas</b>Dieta, aditivo y huésped que usted ajusta</div><div class="arrow">→</div>
+    <div class="box" style="--c:#0E9987"><b>Grafo del animal</b>Dieta, microbioma, metabolitos y huésped</div><div class="arrow">→</div>
+    <div class="box" style="--c:#0767A0"><b>Red neuronal de grafos</b>El modelo entrenado de la plataforma</div><div class="arrow">→</div>
+    <div class="box" style="--c:#032E54"><b>Predicción</b>AGCC totales y composición, frente al basal</div>
+  </div>
+  <div class="note info"><div class="ic">i</div><div><div class="tt">La plataforma trabaja con datos sintéticos</div>
+    <p>Los animales y sus resultados son sintéticos: no describen animales reales y una diferencia entre escenarios es lo que cambia el modelo, no un efecto causal. Todas las páginas lo recuerdan con un rótulo permanente. Es un prototipo académico de factibilidad, no una herramienta para recomendar dietas.</p></div></div>
+  <table>
+    <tr><th style="width:32%">Página</th><th>Para qué sirve</th></tr>
+    <tr><td><span class="sw" style="background:#0E9987"></span>Gemelo</td><td>Elegir un animal, mover sus entradas y comparar la predicción con el basal. Es la página de inicio.</td></tr>
+    <tr><td><span class="sw" style="background:#0767A0"></span>Modelo y datos</td><td>Ver qué modelo usa el Gemelo, qué tan bien predice y qué no se puede afirmar.</td></tr>
+    <tr><td><span class="sw" style="background:#D9973B"></span>Guía de uso</td><td>Primeros pasos, cómo leer las cifras, preguntas frecuentes y descarga de este manual.</td></tr>
+  </table>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>3</b></span></div>
+</section>
+
+<!-- 4 · Antes de empezar -->
+<section class="page" id="s2" style="--accent:#0E9987">
+  <div class="band c-teal"><div class="num">2</div><div><div class="k">Acceso</div><h2>Antes de empezar</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M40 40 L110 70 L170 25 L235 75"/></g><g fill="#fff"><circle cx="40" cy="40" r="8"/><circle cx="110" cy="70" r="12"/><circle cx="170" cy="25" r="7"/><circle cx="235" cy="75" r="10"/></g></svg></div>
+  <p>Puede usar la plataforma de dos formas: <b>en línea</b>, desde el navegador y sin instalar nada, o <b>en su propio equipo</b>, que funciona sin conexión una vez instalada. Ambas muestran la misma aplicación.</p>
+  <h3>En línea</h3>
+  <ol class="steps">
+    <li>Abra un navegador actualizado (Chrome, Edge, Firefox o Safari) en un computador, tablet o teléfono.</li>
+    <li>Entre a <code>nutrigraphdt-ggfqsfttkb5bdxfmxrp2g5.streamlit.app</code>.</li>
+    <li>Si aparece el mensaje <b>«Yes, get this app back up!»</b>, púlselo: la aplicación estaba en reposo porque nadie la abrió en unos días y tarda cerca de un minuto en volver.</li>
+    <li>Espere a que aparezca la página <b>Gemelo</b> con el rótulo «Datos sintéticos» arriba.</li>
+  </ol>
+  <h3>En su equipo</h3>
+  <p>Necesita Python 3.11 o más nuevo (la versión verificada es la 3.13), Git y unos 3 GB de disco. No hace falta GPU ni servicios pagos. En una terminal:</p>
+  <div class="cards two">
+    <div class="card" style="--c:#0E9987"><div class="t">Instalar (una vez)</div>
+<pre>git clone https://github.com/jvnioo/NutriGraphDT.git
+cd NutriGraphDT
+python -m venv .venv
+source .venv/bin/activate   # Windows: .\.venv\Scripts\Activate.ps1
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[graph,baselines,demo]"</pre></div>
+    <div class="card" style="--c:#0767A0"><div class="t">Abrir la plataforma</div>
+<pre>streamlit run scripts/demo_app.py</pre>
+      <p style="margin-top:.08in">El navegador se abre en <code>http://localhost:8501</code>. Para cerrarla, vuelva a la terminal y presione <b>Ctrl + C</b>.</p>
+      <p style="margin-top:.06in">En Windows, clone en una ruta corta, como <code>C:\Users\&lt;usuario&gt;\NutriGraphDT</code>: PyTorch falla al instalarse en carpetas profundas.</p></div>
+  </div>
+  <div class="note ok"><div class="ic">✓</div><div><p>La primera vez que abre el Gemelo, la plataforma prepara el modelo y tarda unos segundos. Después, cada cambio se recalcula en un instante. El detalle de la instalación está en <code>docs/process/reproducibility-guide.md</code>.</p></div></div>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>4</b></span></div>
+</section>
+
+<!-- 5 · Pantalla -->
+<section class="page" id="s3" style="--accent:#0767A0">
+  <div class="band c-blue"><div class="num">3</div><div><div class="k">Navegación</div><h2>La pantalla y la navegación</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M50 60 L100 25 L160 60 L215 30 M100 25 L215 30"/></g><g fill="#fff"><circle cx="50" cy="60" r="9"/><circle cx="100" cy="25" r="6"/><circle cx="160" cy="60" r="12"/><circle cx="215" cy="30" r="8"/></g></svg></div>
+  <p>Al abrir la plataforma llega al <b>Gemelo</b>. La pantalla tiene un menú a la izquierda y el contenido de la página a la derecha. Los números de la figura se explican en la tabla.</p>
+  <figure class="narrow" style="--w:5.95in"><div class="frame" style="padding:.1in">
+    <div style="position:relative"><img src="img/01-pantalla-principal.jpg" alt="Página Gemelo completa">
+      <span class="mark" style="left:16.5%;top:16.5%">1</span>
+      <span class="mark" style="left:23.8%;top:8.6%">2</span>
+      <span class="mark" style="left:23.8%;top:46.5%">3</span>
+      <span class="mark" style="left:23.8%;top:59.5%">4</span>
+      <span class="mark" style="left:95.4%;top:59.5%">5</span>
+      <span class="mark" style="left:23.8%;top:71%">6</span>
+      <span class="mark" style="left:47%;top:71%">7</span>
+    </div></div>
+    <figcaption><b>Figura 1.</b> La página Gemelo al abrir la plataforma, con el Animal 0101 sin cambios.</figcaption></figure>
+  <table style="font-size:9.2pt">
+    <tr><th style="width:5%">#</th><th style="width:28%">Elemento</th><th>Qué hace</th></tr>
+    <tr><td>1</td><td>Menú lateral</td><td>Cambia entre Gemelo, Modelo y datos y Guía de uso.</td></tr>
+    <tr><td>2</td><td>Rótulo de datos</td><td>Recuerda en todas las páginas que los datos son sintéticos y que un escenario no es un efecto causal.</td></tr>
+    <tr><td>3</td><td>Pasos</td><td>Resumen de cómo se usa la página: elegir un animal, mover sus entradas y leer la predicción.</td></tr>
+    <tr><td>4</td><td>Animal base</td><td>El animal sobre el que se simula. Todos son del test: el modelo no los vio al entrenar.</td></tr>
+    <tr><td>5</td><td>Restablecer</td><td>Devuelve cada entrada al valor del animal base.</td></tr>
+    <tr><td>6</td><td>Entradas del escenario</td><td>Deslizadores de dieta, aditivo y huésped (sección 4).</td></tr>
+    <tr><td>7</td><td>Predicción del modelo</td><td>Tarjetas de AGCC, gráfico basal frente a escenario y tres vistas para explorarla.</td></tr>
+  </table>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>5</b></span></div>
+</section>
+
+<!-- 6 · Pantalla (cont.) -->
+<section class="page" style="--accent:#0767A0">
+  <div class="grid-side">
+    <div>
+      <h3 style="margin-top:0">El menú lateral</h3>
+      <p>Además de las tres páginas, el menú explica en una línea qué hace la plataforma y ofrece dos acciones:</p>
+      <ul class="dots">
+        <li><b>Reiniciar el escenario</b> borra lo guardado en la sesión. Úselo para empezar de cero, por ejemplo antes de una presentación.</li>
+        <li><b>Repositorio</b> abre el código y la documentación del proyecto en GitHub.</li>
+      </ul>
+      <p>El botón <b>«</b> junto al logo esconde el menú para ganar espacio; el botón <b>»</b> lo vuelve a mostrar. El menú <b>⋮</b> de la esquina superior derecha ofrece ayuda, reporte de problemas y la información de la plataforma.</p>
+      <h3>El pie de página</h3>
+      <p>Al final de cada página se indica la versión de la plataforma y, en letra pequeña, la versión del contrato de la API, la corrida del modelo y el <i>commit</i> con que se entrenó. Sirven para saber exactamente qué produjo cada cifra si necesita reportarla.</p>
+    </div>
+    <figure style="margin-top:0"><div class="frame"><img src="img/02-barra-lateral.jpg" alt="Menú lateral"></div>
+      <figcaption><b>Figura 2.</b> El menú lateral.</figcaption></figure>
+  </div>
+  <h3>En el teléfono o la tablet</h3>
+  <p>La plataforma se adapta a pantallas pequeñas: los paneles se apilan uno debajo de otro y el menú se esconde. Toque <b>»</b> arriba a la izquierda para abrirlo y elija una página; el menú se cierra solo.</p>
+  <figure><div class="frame phones"><img src="img/12a-movil.jpg" alt="Gemelo en el teléfono"><img src="img/12b-movil-menu.jpg" alt="Menú abierto en el teléfono"></div>
+    <figcaption><b>Figura 3.</b> El Gemelo en un teléfono y el menú abierto.</figcaption></figure>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>6</b></span></div>
+</section>
+
+<!-- 7 · Simular -->
+<section class="page" id="s4" style="--accent:#D9973B">
+  <div class="band c-amber"><div class="num">4</div><div><div class="k">Gemelo</div><h2>Simular un escenario en el Gemelo</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M30 70 L90 40 L150 70 L210 35 L245 60"/></g><g fill="#fff"><circle cx="30" cy="70" r="6"/><circle cx="90" cy="40" r="11"/><circle cx="150" cy="70" r="8"/><circle cx="210" cy="35" r="12"/><circle cx="245" cy="60" r="5"/></g></svg></div>
+  <div class="grid-side" style="grid-template-columns:1.5fr 1fr">
+    <div>
+      <p>Un <b>escenario</b> es el mismo animal con una o más entradas cambiadas. La plataforma predice el escenario y el <b>basal</b> (el animal sin cambios) y le muestra la diferencia.</p>
+      <h3>Paso a paso</h3>
+      <ol class="steps">
+        <li>En <b>Animal base</b>, elija un animal de la lista. Al cambiar de animal, los deslizadores toman sus valores.</li>
+        <li>En <b>Entradas del escenario</b>, abra el grupo que quiere cambiar: <b>Dieta</b>, <b>Aditivo</b> o <b>Huésped</b>.</li>
+        <li>Arrastre un deslizador, o haga clic en él y use las flechas del teclado para ajustarlo con precisión. La predicción se recalcula al soltarlo.</li>
+        <li>Bajo los deslizadores, la plataforma lista las entradas <b>modificadas</b>, y la etiqueta junto al título cuenta cuántas son.</li>
+        <li>Para volver al animal original, pulse <b>Restablecer las entradas del animal</b>.</li>
+      </ol>
+      <table>
+        <tr><th style="width:30%">Grupo</th><th>Entradas</th></tr>
+        <tr><td>Dieta</td><td>Proteína bruta, fibra bruta, grasa bruta, energía metabolizable, calcio y fósforo total.</td></tr>
+        <tr><td>Aditivo</td><td>Dosis del probiótico, en 10⁹ UFC/kg.</td></tr>
+        <tr><td>Huésped</td><td>Edad del animal, en días.</td></tr>
+      </table>
+      <div class="note info" style="margin-top:.06in"><div class="ic">i</div><div><p>Cada deslizador recorre el <b>rango de entrenamiento</b> declarado para esa entrada. Si un valor queda fuera de lo que el modelo vio, la plataforma lo advierte (sección 6).</p></div></div>
+    </div>
+    <figure style="margin-top:0"><div class="frame"><img src="img/03-entradas.jpg" alt="Panel de entradas"></div>
+      <figcaption><b>Figura 4.</b> El grupo Dieta con la fibra bruta en 60 g/kg y la etiqueta «1 modificada».</figcaption></figure>
+  </div>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>7</b></span></div>
+</section>
+
+<!-- 8 · Leer la predicción -->
+<section class="page" style="--accent:#D9973B">
+  <h3 style="margin-top:0">Leer la predicción</h3>
+  <p>Arriba a la derecha, cuatro tarjetas resumen la predicción del escenario. Bajo cada cifra, una etiqueta indica el cambio frente al basal: <b style="color:#0B7F71">verde</b> si sube, <b style="color:#B5413A">roja</b> si baja y gris con «sin cambio» si es igual. El ícono <b>?</b> junto a cada título explica la cifra.</p>
+  <figure class="narrow" style="--w:4.6in"><div class="frame"><img src="img/04-prediccion.jpg" alt="Tarjetas y gráfico de la predicción"></div>
+    <figcaption><b>Figura 5.</b> Predicción del Animal 0101 con la fibra bruta en 60 g/kg.</figcaption></figure>
+  <table>
+    <tr><th style="width:30%">Elemento</th><th>Cómo se lee</th></tr>
+    <tr><td>AGCC totales (mmol/kg)</td><td>Suma de acetato, propionato y butirato predicha en el ciego. El cambio se da en mmol/kg.</td></tr>
+    <tr><td>Acetato, Propionato, Butirato</td><td>Fracción de cada AGCC en el total. El cambio se da en puntos porcentuales (pp).</td></tr>
+    <tr><td>Intervalo del 80 %</td><td>Rango del total que el modelo considera plausible. «Sin calibrar» indica que su cobertura no se midió en esta cohorte.</td></tr>
+    <tr><td>Gráfico de barras</td><td>Cada AGCC en mmol/kg: gris, el basal; en color, el escenario, con su fracción encima.</td></tr>
+  </table>
+  <div class="note ok"><div class="ic">✓</div><div><div class="tt">Ejemplo</div>
+    <p>Con el Animal 0101, subir la fibra bruta de 29,5 a 60 g/kg lleva el total de <span class="kpi">61,9</span> a <span class="kpi">98,0 mmol/kg</span> (+36,1) y el butirato de 11,1 % a <span class="kpi">20,2 %</span> (+9,2 pp). Es lo que aprendió el modelo de la regla sintética, no un efecto biológico.</p></div></div>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>8</b></span></div>
+</section>
+
+<!-- 9 · Explorar: grafo -->
+<section class="page" id="s5" style="--accent:#C8553D">
+  <div class="band c-coral"><div class="num">5</div><div><div class="k">Vistas</div><h2>Explorar la predicción</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M40 50 L95 20 L95 80 Z M95 20 L170 50 L95 80 M170 50 L235 50"/></g><g fill="#fff"><circle cx="40" cy="50" r="8"/><circle cx="95" cy="20" r="7"/><circle cx="95" cy="80" r="7"/><circle cx="170" cy="50" r="12"/><circle cx="235" cy="50" r="6"/></g></svg></div>
+  <p>Bajo el gráfico de barras hay tres botones. Cada uno abre una vista distinta de la misma predicción; la elegida queda resaltada en verde.</p>
+  <div class="grid-side" style="grid-template-columns:1fr 1.25fr">
+    <div>
+      <h3 style="margin-top:0">Grafo del animal</h3>
+      <p>Muestra el grafo del escenario en columnas, una por tipo de nodo, con el color de cada tipo arriba.</p>
+      <ul class="dots">
+        <li>Un <b>anillo coral</b> marca los nodos cuya entrada usted modificó.</li>
+        <li>Haga <b>clic en un nodo de dieta, aditivo o huésped</b> para abrir directamente sus deslizadores en el panel de entradas.</li>
+        <li>Los nodos del microbioma (sustratos, taxones y funciones) y los metabolitos <b>no se editan</b>: el modelo los recibe del animal base.</li>
+        <li>Pase el cursor sobre un nodo para ver su nombre completo y sus atributos.</li>
+        <li>El trazo de cada arista indica su evidencia: <b>sintética</b> (generada con el conjunto de datos) o <b>hipotética</b> (sin respaldo empírico).</li>
+      </ul>
+    </div>
+    <figure style="margin-top:0"><div class="frame"><img src="img/05-vista-grafo.jpg" alt="Vista Grafo del animal"></div>
+      <figcaption><b>Figura 6.</b> Grafo del animal con la dieta y el aditivo modificados.</figcaption></figure>
+  </div>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>9</b></span></div>
+</section>
+
+<!-- 10 · Explorar: curva y peso -->
+<section class="page" style="--accent:#C8553D">
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Curva de respuesta</h3>
+      <p>Recorre una entrada de su mínimo a su máximo, con las demás fijas, y dibuja cómo cambian el total y cada AGCC. Elija la entrada en <b>Entrada a recorrer</b>. La línea punteada marca el valor <b>basal</b> y la línea coral el valor <b>actual</b>.</p>
+      <figure><div class="frame"><img src="img/06-vista-curva.jpg" alt="Curva de respuesta"></div>
+        <figcaption><b>Figura 7.</b> Curva de respuesta de la fibra bruta.</figcaption></figure>
+    </div>
+    <div>
+      <h3 style="margin-top:0">¿Qué entrada pesa más?</h3>
+      <p>Para el animal y las entradas actuales, cada barra es cuánto cambia el total de AGCC al llevar una entrada de su mínimo a su máximo. Verde si lo sube, coral si lo baja. La primera barra es la entrada que más mueve la predicción.</p>
+      <figure><div class="frame"><img src="img/07-vista-sensibilidad.jpg" alt="Peso de cada entrada"></div>
+        <figcaption><b>Figura 8.</b> Peso de cada entrada en el total de AGCC.</figcaption></figure>
+    </div>
+  </div>
+  <div class="note info"><div class="ic">i</div><div><div class="tt">Las vistas describen al modelo</div>
+    <p>Una curva o una barra muestran lo que el modelo aprendió de la regla sintética. Que una entrada casi no mueva la predicción (por ejemplo, la grasa, el calcio o el fósforo) es esperable: en esa regla no tienen efecto, y el modelo aprendió a ignorarlas.</p></div></div>
+  <div class="note ok"><div class="ic">✓</div><div><p>La curva y el peso de cada entrada hacen varias predicciones, así que tardan un poco más que el grafo. Solo se calculan cuando abre su vista.</p></div></div>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>10</b></span></div>
+</section>
+
+<!-- 11 · No estimable -->
+<section class="page" id="s6" style="--accent:#8E6C8A">
+  <div class="band c-plum"><div class="num">6</div><div><div class="k">Límites</div><h2>Cuando la predicción no es estimable</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M50 30 L120 70 L190 30 L240 70"/></g><g fill="#fff"><circle cx="50" cy="30" r="10"/><circle cx="120" cy="70" r="7"/><circle cx="190" cy="30" r="9"/><circle cx="240" cy="70" r="6"/></g></svg></div>
+  <p>Si la combinación de entradas lleva la predicción fuera de lo que el modelo vio al entrenar, la plataforma <b>no muestra cifras</b>: en lugar de las tarjetas aparece un aviso <b>No estimable</b> con el motivo. Así evita mostrar un número que el modelo no puede respaldar.</p>
+  <figure><div class="frame"><img src="img/08-no-estimable.jpg" alt="Aviso No estimable"></div>
+    <figcaption><b>Figura 9.</b> Fibra bruta en 60 g/kg, grasa bruta y dosis del probiótico al máximo: la predicción no es estimable.</figcaption></figure>
+  <h3>Qué hacer</h3>
+  <ol class="steps">
+    <li>Lea el motivo: indica qué fracción quedó fuera del rango observado en el entrenamiento.</li>
+    <li>Acerque alguna entrada a su valor original, por ejemplo la última que movió.</li>
+    <li>O pulse <b>Restablecer las entradas del animal</b> para volver al basal.</li>
+  </ol>
+  <h3>Advertencias de la predicción</h3>
+  <p>Al final de la página, el panel <b>Advertencias de la predicción</b> se despliega con un clic. Reúne las advertencias que acompañan a cada predicción: que el escenario es hipotético y no un efecto causal, que los datos son sintéticos, cómo se generó la cohorte y si alguna entrada quedó fuera de los valores vistos en el entrenamiento, caso en que el modelo extrapola.</p>
+  <figure><div class="frame"><img src="img/09-advertencias.jpg" alt="Advertencias de la predicción"></div>
+    <figcaption><b>Figura 10.</b> El panel de advertencias desplegado.</figcaption></figure>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>11</b></span></div>
+</section>
+
+<!-- 12 · Modelo y datos -->
+<section class="page" id="s7" style="--accent:#8FA15B">
+  <div class="band c-sage"><div class="num">7</div><div><div class="k">Transparencia</div><h2>Modelo y datos</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M40 75 L100 50 L160 60 L230 20"/></g><g fill="#fff"><circle cx="40" cy="75" r="6"/><circle cx="100" cy="50" r="9"/><circle cx="160" cy="60" r="7"/><circle cx="230" cy="20" r="12"/></g></svg></div>
+  <div class="grid-side" style="grid-template-columns:1fr 1.15fr">
+    <div>
+      <p>La página <b>Modelo y datos</b> explica de dónde salen las cifras del Gemelo. Ábrala desde el menú lateral.</p>
+      <ul class="dots">
+        <li><b>Tarjetas:</b> el modelo, la cohorte con que se entrenó y cuántos animales hay en cada partición (entrenamiento, validación y test).</li>
+        <li><b>Qué tan bien predice:</b> el R² en los animales de test, que el modelo no vio. 1 es perfecto; 0 es predecir siempre el promedio. Un «—» indica que la métrica no aplica a esa columna.</li>
+        <li><b>La regla sintética:</b> cómo se generaron los datos. Para cada entrada, su rango de entrenamiento y su efecto en el total, el propionato y el butirato.</li>
+        <li><b>Qué no se puede afirmar:</b> los límites de la plataforma.</li>
+      </ul>
+      <div class="note warn"><div class="ic">!</div><div><div class="tt">Lo que la plataforma no afirma</div>
+        <p>Ningún efecto biológico de una dieta o un aditivo; que las métricas estimen el desempeño en animales reales; ni que la plataforma recomiende una dieta o un aditivo.</p></div></div>
+    </div>
+    <figure style="margin-top:0"><div class="frame"><img src="img/10-modelo-y-datos.jpg" alt="Página Modelo y datos"></div>
+      <figcaption><b>Figura 11.</b> La página Modelo y datos.</figcaption></figure>
+  </div>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>12</b></span></div>
+</section>
+
+<!-- 13 · Guía de uso -->
+<section class="page" id="s8" style="--accent:#25A3A8">
+  <div class="band c-teal"><div class="num">8</div><div><div class="k">Ayuda en pantalla</div><h2>Guía de uso dentro de la plataforma</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M40 50 L110 25 L180 50 L110 75 Z M180 50 L240 50"/></g><g fill="#fff"><circle cx="40" cy="50" r="7"/><circle cx="110" cy="25" r="9"/><circle cx="180" cy="50" r="12"/><circle cx="110" cy="75" r="6"/><circle cx="240" cy="50" r="5"/></g></svg></div>
+  <p>Si tiene una duda mientras usa la plataforma, abra <b>Guía de uso</b> en el menú lateral. Resume este manual en una sola página:</p>
+  <div class="cards three">
+    <div class="card" style="--c:#0E9987"><div class="t">Primeros pasos</div><p>Las páginas de la plataforma y los cuatro pasos para simular un escenario.</p></div>
+    <div class="card" style="--c:#0767A0"><div class="t">Cómo leer los resultados</div><p>Qué significan AGCC, basal, escenario, pp, intervalo y «no estimable».</p></div>
+    <div class="card" style="--c:#D9973B"><div class="t">Preguntas frecuentes</div><p>Respuestas a las dudas más comunes y el botón para descargar este manual en PDF.</p></div>
+  </div>
+  <figure class="narrow" style="--w:6in"><div class="frame"><img src="img/11-guia.jpg" alt="Página Guía de uso"></div>
+    <figcaption><b>Figura 12.</b> La página Guía de uso.</figcaption></figure>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>13</b></span></div>
+</section>
+
+<!-- 14 · Glosario -->
+<section class="page" id="s9" style="--accent:#087F9E">
+  <div class="band c-cyan"><div class="num">9</div><div><div class="k">Referencia</div><h2>Glosario</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M30 30 L90 60 L150 30 L210 60 L250 35"/></g><g fill="#fff"><circle cx="30" cy="30" r="6"/><circle cx="90" cy="60" r="10"/><circle cx="150" cy="30" r="8"/><circle cx="210" cy="60" r="11"/><circle cx="250" cy="35" r="5"/></g></svg></div>
+  <table>
+    <tr><th style="width:27%">Término</th><th>Significado</th></tr>
+    <tr><td>AGCC</td><td>Ácidos grasos de cadena corta: acetato, propionato y butirato. Los produce el microbioma al fermentar los carbohidratos de la dieta en el ciego.</td></tr>
+    <tr><td>Animal base</td><td>El animal sobre el que se simula. Es del test: el modelo no lo vio al entrenar.</td></tr>
+    <tr><td>Basal</td><td>La predicción del animal base sin ninguna entrada modificada.</td></tr>
+    <tr><td>Escenario</td><td>La predicción del mismo animal con las entradas que usted cambió.</td></tr>
+    <tr><td>Entrada</td><td>Una variable que usted puede mover: un componente de la dieta, la dosis del aditivo o la edad del huésped.</td></tr>
+    <tr><td>Rango de entrenamiento</td><td>Los valores mínimo y máximo de una entrada en los datos con que se entrenó el modelo. Los deslizadores no salen de él.</td></tr>
+    <tr><td>mmol/kg</td><td>Milimoles por kilogramo de contenido del ciego: la unidad del total de AGCC.</td></tr>
+    <tr><td>pp (puntos porcentuales)</td><td>Diferencia entre dos porcentajes: de 24 % a 26 % hay +2 pp.</td></tr>
+    <tr><td>Intervalo (MC-dropout)</td><td>Rango del total que el modelo considera plausible, obtenido repitiendo la predicción con variaciones internas del modelo.</td></tr>
+    <tr><td>No estimable</td><td>La predicción cae fuera de lo que el modelo vio al entrenar; la plataforma no muestra cifras.</td></tr>
+    <tr><td>Grafo heterogéneo</td><td>Red con nodos de distintos tipos (dieta, aditivo, sustrato, taxón, función, metabolito, huésped y fenotipo) y sus relaciones.</td></tr>
+    <tr><td>Red neuronal de grafos</td><td>El tipo de modelo que lee el grafo de cada animal y predice sus AGCC.</td></tr>
+    <tr><td>R²</td><td>Qué tan bien predice el modelo en animales que no vio: 1 es perfecto; 0, predecir siempre el promedio.</td></tr>
+    <tr><td>Datos sintéticos</td><td>Datos generados con una regla declarada, no medidos en animales reales.</td></tr>
+  </table>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>14</b></span></div>
+</section>
+
+<!-- 15 · Problemas comunes -->
+<section class="page" id="s10" style="--accent:#C8553D">
+  <div class="band c-coral"><div class="num">10</div><div><div class="k">Ayuda</div><h2>Problemas comunes y dónde pedir ayuda</h2></div>
+    <svg viewBox="0 0 260 100" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M40 60 L100 30 L160 70 L230 40"/></g><g fill="#fff"><circle cx="40" cy="60" r="9"/><circle cx="100" cy="30" r="6"/><circle cx="160" cy="70" r="11"/><circle cx="230" cy="40" r="7"/></g></svg></div>
+  <table>
+    <tr><th style="width:38%">Situación</th><th>Qué hacer</th></tr>
+    <tr><td>La página en línea muestra «Yes, get this app back up!»</td><td>Púlselo y espere cerca de un minuto: la aplicación estaba en reposo.</td></tr>
+    <tr><td>La primera carga tarda unos segundos</td><td>Es normal: la plataforma prepara el modelo una sola vez. Los cambios siguientes son inmediatos.</td></tr>
+    <tr><td>Moví una entrada y la predicción casi no cambió</td><td>Algunas entradas no tienen efecto en la regla sintética. Revise la vista <b>¿Qué entrada pesa más?</b></td></tr>
+    <tr><td>Aparece «No estimable» y no hay cifras</td><td>Acerque la última entrada a su valor original o pulse <b>Restablecer las entradas del animal</b>.</td></tr>
+    <tr><td>Quiero empezar de cero</td><td>Pulse <b>Reiniciar el escenario</b> en el menú lateral.</td></tr>
+    <tr><td>No veo el menú en el teléfono</td><td>Toque <b>»</b> arriba a la izquierda.</td></tr>
+    <tr><td>La instalación local falla en Windows</td><td>Clone el repositorio en una ruta corta y siga la guía de reproducibilidad.</td></tr>
+    <tr><td>Aparece un error o algo no funciona</td><td>Recargue la página. Si se repite, repórtelo con la corrida y el <i>commit</i> del pie de página.</td></tr>
+  </table>
+  <h3>Dónde pedir ayuda</h3>
+  <div class="help">
+    <div class="h"><div class="big">Guía de uso</div><div class="s">En el menú lateral de la plataforma: preguntas frecuentes y glosario.</div></div>
+    <div class="h"><div class="big">Reportar un problema</div><div class="s">github.com/jvnioo/NutriGraphDT/issues, o desde el menú ⋮ de la plataforma.</div></div>
+    <div class="h"><div class="big">Documentación</div><div class="s"><code>docs/demo.md</code>: cómo funciona cada página de la plataforma.</div></div>
+    <div class="h"><div class="big">Instalación</div><div class="s"><code>docs/process/reproducibility-guide.md</code>: del clon a la app.</div></div>
+  </div>
+  <div class="foot"><span><b>NutriGraphDT</b> · Manual de usuario</span><span><b>15</b></span></div>
+</section>
+
+</body>
+</html>
