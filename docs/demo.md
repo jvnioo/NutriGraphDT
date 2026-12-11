@@ -14,6 +14,7 @@ layout, el estado de sesión y la caché del motor están en `nutrigraphdt.demo`
 |---|---|
 | **Gemelo** (inicio) | Se elige un animal del test de la corrida `synthetic_response`, se mueven sus entradas de dieta, aditivo y huésped, y la predicción de AGCC (total, composición e intervalo) se recalcula y se compara con la del mismo animal sin cambios. Tres vistas: el **grafo del animal** (un clic en un nodo de dieta, aditivo o huésped abre sus entradas; un anillo marca las modificadas), la **curva de respuesta** de una entrada en todo su rango y **¿qué entrada pesa más?** (cambio de la predicción del mínimo al máximo de cada entrada). Lógica en `nutrigraphdt.demo.twin`, figuras en `nutrigraphdt.demo.twin_plots`. |
 | **Modelo y datos** | La corrida, su R² en el test, la regla sintética que aprende ([`response-cohort.md`](synthetic-dataset/response-cohort.md)) y lo que no se puede afirmar. |
+| **Guía de uso** | Para quien abre la plataforma por primera vez: las páginas, los primeros pasos, cómo leer las cifras, preguntas frecuentes y el [manual de usuario](manual/README.md) en PDF para descargar. No calcula nada. Código en `nutrigraphdt.demo.pages.guide`. |
 
 La corrida `synthetic_response` (#411) es la única cuyas entradas varían en el entrenamiento: con
 ella, mover una entrada cambia la predicción de forma legible. Guion de la demostración:
@@ -24,8 +25,8 @@ Simulador (A81) salieron del menú en #412: la página Gemelo reúne su flujo en
 y sus pruebas siguen en `nutrigraphdt.demo.pages`, y se describen abajo como referencia.
 
 **Layout y estado.** Cada página se dibuja entre un encabezado con el rótulo «Datos sintéticos: no
-describen animales reales» y un pie con la versión del contrato de la API, la corrida activa y el
-commit con que se entrenó. El escenario en edición, el último resultado y la corrida activa son
+describen animales reales» y un pie con la versión de la plataforma, la versión del contrato de la
+API, la corrida activa y el commit con que se entrenó. El escenario en edición, el último resultado y la corrida activa son
 claves tipadas de `nutrigraphdt.demo.state` y se conservan al cambiar de página. El botón
 **Reiniciar el escenario** de la barra lateral los borra.
 
@@ -185,7 +186,10 @@ pip install -e ".[dev,graph,baselines,demo]"
 streamlit run scripts/demo_app.py
 ```
 
-Streamlit abre `http://localhost:8501`. El tema está en `.streamlit/config.toml`. La app arranca
+Streamlit abre `http://localhost:8501`. El tema está en `.streamlit/config.toml`: colores del
+proyecto, Source Sans y Source Serif (vienen con Streamlit, así que la app se ve igual sin red) y
+`client.toolbarMode = "viewer"`, que oculta el botón «Deploy» y las opciones de desarrollo. Los
+componentes visuales comunes (encabezado, pasos, tarjetas) están en `nutrigraphdt.demo.ui`. La app arranca
 sin `data/raw/` ni `artifacts/`: la corrida congelada y el resumen de D1 están versionados, y la
 página **Sintético frente a D1** usa el fixture de 6 animales de `tests/fixtures/holofood/`.
 

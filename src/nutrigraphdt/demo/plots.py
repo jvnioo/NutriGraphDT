@@ -9,10 +9,11 @@ from typing import Any
 import plotly.graph_objects as go
 
 from nutrigraphdt.demo.data import NODE_TYPE_LABELS, GraphView
-from nutrigraphdt.demo.ui import AMBER, MUTED, NAVY, NODE_COLORS, TEAL
+from nutrigraphdt.demo.ui import AMBER, LINE, MUTED, NAVY, NODE_COLORS, TEAL
 from nutrigraphdt.explainability.style import evidence_style
 
 LABEL_CHARS = 26
+FONT_FAMILY = "Source Sans, Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif"
 
 
 def _layout(fig: go.Figure, *, height: int) -> go.Figure:
@@ -21,9 +22,16 @@ def _layout(fig: go.Figure, *, height: int) -> go.Figure:
         margin={"l": 10, "r": 10, "t": 10, "b": 30},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font={"color": NAVY},
+        font={"color": NAVY, "family": FONT_FAMILY, "size": 13},
         legend={"orientation": "h", "y": 0, "yanchor": "top"},
+        hoverlabel={
+            "bgcolor": "white",
+            "bordercolor": LINE,
+            "font": {"color": NAVY, "family": FONT_FAMILY, "size": 13},
+        },
     )
+    fig.update_xaxes(gridcolor=LINE, zerolinecolor=LINE, linecolor=LINE)
+    fig.update_yaxes(gridcolor=LINE, zerolinecolor=LINE, linecolor=LINE)
     return fig
 
 
@@ -133,12 +141,15 @@ def schema_figure(
 # ---------------------------------------------------------------------------
 
 
-def graph_figure(view: GraphView, *, height: int | None = None) -> go.Figure:
+def graph_figure(
+    view: GraphView, *, height: int | None = None, label_chars: int = LABEL_CHARS
+) -> go.Figure:
     """Una instancia en columnas por tipo de nodo, con las aristas según su evidencia.
 
     Cada estado de evidencia (DS-01) tiene su trazo y su color (`evidence_style`). Los nodos sin
     aristas se dibujan como círculos vacíos y el tamaño crece con las conexiones. La altura se
-    ajusta a la columna más larga.
+    ajusta a la columna más larga. `label_chars` acorta las etiquetas para que no invadan la
+    columna vecina; el nombre completo aparece al pasar el cursor.
     """
     position = {(n["node_type"], n["node_id"]): (n["x"], n["y"]) for n in view.nodes}
     fig = go.Figure()
@@ -160,8 +171,8 @@ def graph_figure(view: GraphView, *, height: int | None = None) -> go.Figure:
                 x=xs,
                 y=ys,
                 mode="lines",
-                line={"width": 1.2, "color": style.color, "dash": style.dash},
-                opacity=0.55,
+                line={"width": 1.1, "color": style.color, "dash": style.dash},
+                opacity=0.4,
                 hoverinfo="skip",
                 name=f"Arista {style.label}",
                 meta={"evidence_status": status},
@@ -176,7 +187,7 @@ def graph_figure(view: GraphView, *, height: int | None = None) -> go.Figure:
                 x=[n["x"] for n in nodes],
                 y=[n["y"] for n in nodes],
                 mode="markers+text",
-                text=[_short_label(n["label"]) for n in nodes],
+                text=[_short_label(n["label"], label_chars) for n in nodes],
                 textposition="middle right",
                 textfont={"size": 10, "color": MUTED},
                 marker={
@@ -212,8 +223,8 @@ def graph_figure(view: GraphView, *, height: int | None = None) -> go.Figure:
     return _layout(fig, height=height or int(min(760, max(380, 150 + 30 * rows))))
 
 
-def _short_label(label: str) -> str:
-    return label if len(label) <= LABEL_CHARS else label[: LABEL_CHARS - 1] + "…"
+def _short_label(label: str, chars: int = LABEL_CHARS) -> str:
+    return label if len(label) <= chars else label[: chars - 1] + "…"
 
 
 def _hover(node: Mapping[str, Any]) -> str:

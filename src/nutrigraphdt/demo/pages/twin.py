@@ -29,6 +29,21 @@ GRAPH_KEY: Final[str] = "ng_tw_graph"
 DOSE_SCALE: Final[float] = 1e9
 VIEW_KEY: Final[str] = "ng_tw_view"
 VIEWS: Final[tuple[str, ...]] = ("Grafo del animal", "Curva de respuesta", "¿Qué entrada pesa más?")
+VIEW_ICONS: Final[dict[str, str]] = {
+    VIEWS[0]: ":material/hub:",
+    VIEWS[1]: ":material/show_chart:",
+    VIEWS[2]: ":material/bar_chart:",
+}
+GROUP_ICONS: Final[dict[str, str]] = {
+    "diet": ":material/grass:",
+    "additive": ":material/science:",
+    "host": ":material/pets:",
+}
+STEPS: Final[tuple[tuple[str, str], ...]] = (
+    ("Elija un animal", "Uno del test: el modelo no lo vio al entrenar."),
+    ("Mueva sus entradas", "Dieta, aditivo o huésped, con los deslizadores o desde el grafo."),
+    ("Lea la predicción", "AGCC totales y composición, frente al mismo animal sin cambios."),
+)
 
 MICROBIOME_NOTE: Final[str] = (
     "Los nodos del microbioma (sustratos, taxones, funciones) y los metabolitos no se editan a "
@@ -72,6 +87,13 @@ def _memo(name: str, key: Any, compute: Any) -> Any:
     return memo[full]
 
 
+def _reason(reason: str) -> str:
+    """Motivo de «no estimable» con el nombre del AGCC en español y la fracción en %."""
+    for key, label in twin.COMPONENT_LABELS.items():
+        reason = reason.replace(key, f"la fracción de {label.lower()}")
+    return reason
+
+
 def _short(sample_id: str) -> str:
     return "Animal " + sample_id.rsplit(":", 1)[-1]
 
@@ -83,7 +105,7 @@ def _inputs(controls: list[twin.Control], focus: str | None) -> dict[str, float]
         members = [c for c in controls if c.group == group]
         if not members:
             continue
-        with st.expander(title, expanded=focus in (None, group)):
+        with st.expander(title, expanded=focus in (None, group), icon=GROUP_ICONS.get(group)):
             for control in members:
                 factor = scale(control)
                 step = control.step / factor if factor != 1.0 else control.step
@@ -102,25 +124,40 @@ def _inputs(controls: list[twin.Control], focus: str | None) -> dict[str, float]
     return values
 
 
+METRIC_HELP: Final[dict[str, str]] = {
+    "total": "Suma de acetato, propionato y butirato predicha en el ciego, en mmol/kg.",
+    "share": "Fracción del total de AGCC. El cambio está en puntos porcentuales (pp).",
+}
+
+
 def _metrics(pair: twin.Pair, engine: Any) -> None:
     rows = twin.summary_rows(pair)
-    columns = st.columns(len(rows))
+    # El total lleva la etiqueta más larga: su tarjeta es más ancha para que no se corte.
+    columns = st.columns([1.45] + [1.0] * (len(rows) - 1))
     for column, row in zip(columns, rows, strict=True):
         if row["key"] == "total":
             delta = row["scenario"] - row["basal"]
+            moved = abs(delta) >= 0.05
             column.metric(
                 "AGCC totales (mmol/kg)",
                 f"{row['scenario']:.1f}",
-                f"{delta:+.1f} frente al basal" if abs(delta) >= 0.05 else "sin cambio",
-                delta_color="off" if abs(delta) < 0.05 else "normal",
+                f"{delta:+.1f} frente al basal" if moved else "sin cambio",
+                delta_color="normal" if moved else "off",
+                delta_arrow="auto" if moved else "off",
+                help=METRIC_HELP["total"],
+                border=True,
             )
         else:
             change = 100 * (row["share_scenario"] - row["share_basal"])
+            moved = abs(change) >= 0.05
             column.metric(
                 row["label"],
                 f"{row['share_scenario']:.1%}",
-                f"{change:+.1f} pp" if abs(change) >= 0.05 else "sin cambio",
-                delta_color="off" if abs(change) < 0.05 else "normal",
+                f"{change:+.1f} pp" if moved else "sin cambio",
+                delta_color="normal" if moved else "off",
+                delta_arrow="auto" if moved else "off",
+                help=METRIC_HELP["share"],
+                border=True,
             )
     interval = pair.scenario.interval
     if interval is not None:
@@ -130,7 +167,14 @@ def _metrics(pair: twin.Pair, engine: Any) -> None:
             f"Intervalo del {interval.level:.0%} del total: {low:.1f} a {high:.1f} mmol/kg "
             f"(MC-dropout, {'calibrado' if calibrated else 'sin calibrar para esta cohorte'})."
         )
-    st.plotly_chart(twin_plots.comparison_figure(rows), width="stretch", key="ng_tw_bars")
+    with st.container(border=True):
+        ui.panel_title("Composición de AGCC · basal frente a escenario")
+        st.plotly_chart(
+            twin_plots.comparison_figure(rows),
+            width="stretch",
+            key="ng_tw_bars",
+            config=ui.CHART_CONFIG,
+        )
 
 
 def _graph(engine: Any, request: Any, changed_types: set[str], focus: str | None) -> None:
@@ -143,6 +187,7 @@ def _graph(engine: Any, request: Any, changed_types: set[str], focus: str | None
         on_select="rerun",
         selection_mode="points",
         key=GRAPH_KEY,
+        config=ui.CHART_CONFIG,
     )
     selection: Any = event.get("selection", {}) if event else {}
     points: list[dict[str, Any]] = list(selection.get("points", []))
@@ -189,6 +234,7 @@ def _curve(engine: Any, animal: str, values: dict[str, float], base: dict[str, f
         ),
         width="stretch",
         key="ng_tw_curve_chart",
+        config=ui.CHART_CONFIG,
     )
     st.caption(
         "La predicción del modelo a lo largo del rango de entrenamiento de la entrada, con las "
@@ -204,7 +250,12 @@ def _sensitivity(
         [animal, values],
         lambda: twin.sensitivity(engine, animal, values, base, twin.controls(engine)),
     )
-    st.plotly_chart(twin_plots.sensitivity_figure(rows), width="stretch", key="ng_tw_sens")
+    st.plotly_chart(
+        twin_plots.sensitivity_figure(rows),
+        width="stretch",
+        key="ng_tw_sens",
+        config=ui.CHART_CONFIG,
+    )
     top = next((r for r in rows if r["estimable"]), None)
     if top is not None:
         st.caption(
@@ -222,18 +273,24 @@ def render() -> None:
 
     ui.hero(
         "Gemelo digital",
-        "Cambie la dieta, el aditivo o el huésped y vea la predicción.",
-        "Elija un animal que el modelo no vio al entrenar, mueva sus entradas y compare la "
-        "composición de ácidos grasos de cadena corta (AGCC) predicha con la del mismo animal sin "
-        "cambios. Haga clic en un nodo del grafo para editar sus entradas.",
+        "Simule un cambio de dieta y vea la respuesta del ciego.",
+        "Elija un animal que el modelo no vio al entrenar, mueva sus entradas de dieta, aditivo "
+        "o huésped y compare la composición de ácidos grasos de cadena corta (AGCC) predicha con "
+        "la del mismo animal sin cambios. También puede hacer clic en un nodo del grafo para "
+        "editar sus entradas.",
         badges=[("Datos sintéticos", "synthetic"), ("Predicción en vivo", "real")],
     )
+    ui.steps(STEPS)
 
     if st.session_state.get(ANIMAL_KEY) not in animals:
         st.session_state[ANIMAL_KEY] = animals[0]
-    top = st.columns([2, 1])
+    top = st.columns([2, 1], vertical_alignment="bottom")
     animal = top[0].selectbox(
-        "Animal base (del test de la corrida)", animals, format_func=_short, key=ANIMAL_KEY
+        "Animal base (del test de la corrida)",
+        animals,
+        format_func=_short,
+        key=ANIMAL_KEY,
+        help=f"{len(animals)} animales que el modelo no vio al entrenar.",
     )
     # El animal base tal como lo muestran los controles: con la dosis en 10⁹ UFC/kg redondeada,
     # dejar un control sin tocar no debe contar como intervención.
@@ -250,12 +307,16 @@ def render() -> None:
         on_click=_load,
         args=(controls, base),
         width="stretch",
+        icon=":material/undo:",
+        help="Vuelve a poner cada entrada en el valor del animal base.",
     )
 
     focus = st.session_state.get(FOCUS_KEY)
     left, right = st.columns([1, 2.3], gap="large")
     with left:
-        st.markdown("**Entradas del escenario**")
+        # La etiqueta del panel se dibuja después de los controles, cuando ya se sabe cuántas
+        # entradas cambiaron; el contenedor vacío la deja arriba.
+        heading = st.empty()
         values = _inputs(controls, focus)
         modified = twin.changed(values, base)
         if modified:
@@ -263,6 +324,14 @@ def render() -> None:
             st.caption("Modificadas: " + ", ".join(names[v] for v in modified))
         else:
             st.caption("Sin cambios: el escenario es el animal base (basal).")
+        with heading.container():
+            ui.panel_title(
+                "Entradas del escenario",
+                f"{len(modified)} modificada{'s' if len(modified) != 1 else ''}"
+                if modified
+                else "basal",
+                chip_ok=not modified,
+            )
 
     request = twin.build_request(animal, values, base)
     pair: twin.Pair = _memo(
@@ -270,27 +339,38 @@ def render() -> None:
     )
 
     with right:
+        ui.panel_title("Predicción del modelo")
         if pair.scenario.status != ESTIMABLE:
             st.warning(
                 "**No estimable.** La predicción cae fuera de lo que la corrida vio en su "
                 "entrenamiento, así que no se informa como número: "
-                + "; ".join(pair.scenario.reasons)
+                + "; ".join(_reason(r) for r in pair.scenario.reasons)
+                + ". Acerque alguna entrada a su valor original o pulse «Restablecer las "
+                "entradas del animal».",
+                icon=":material/block:",
             )
         else:
             _metrics(pair, engine)
         # Solo se calcula la vista elegida: la curva y la sensibilidad hacen varias predicciones.
         view = st.segmented_control(
-            "Vista", list(VIEWS), default=VIEWS[0], key=VIEW_KEY, label_visibility="collapsed"
+            "Vista",
+            list(VIEWS),
+            default=VIEWS[0],
+            key=VIEW_KEY,
+            label_visibility="collapsed",
+            format_func=lambda name: f"{VIEW_ICONS[name]} {name}",
+            width="stretch",
         )
-        if view == VIEWS[1]:
-            _curve(engine, animal, values, base)
-        elif view == VIEWS[2]:
-            _sensitivity(engine, animal, values, base)
-        else:
-            changed_types = {v.partition(".")[0] for v in modified}
-            _graph(engine, request, changed_types, focus)
+        with st.container(border=True):
+            if view == VIEWS[1]:
+                _curve(engine, animal, values, base)
+            elif view == VIEWS[2]:
+                _sensitivity(engine, animal, values, base)
+            else:
+                changed_types = {v.partition(".")[0] for v in modified}
+                _graph(engine, request, changed_types, focus)
 
-    with st.expander("Advertencias de la predicción"):
+    with st.expander("Advertencias de la predicción", icon=":material/info:"):
         for note in pair.scenario.warnings:
             st.markdown(f"- {note}")
 
