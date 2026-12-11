@@ -21,6 +21,7 @@
   - [Módulos de la entrega y API pública (A120)](architecture/modules.md)
 - **Demo**
   - [Web App en Streamlit (A88)](demo.md)
+  - [Manual de usuario de la plataforma (PDF y fuente)](manual/README.md)
   - [Casos de prueba E2E de la Web App (#412)](process/e2e-cases.md)
   - [Guion de la demostración: página Gemelo (#412)](process/demo-script.md)
   - [Ambiente de la demostración y plan de contingencia (A134)](process/demo-environment.md)
