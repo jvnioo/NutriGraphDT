@@ -48,8 +48,9 @@ def comparison_figure(rows: Sequence[Mapping[str, Any]]) -> go.Figure:
             hovertemplate="%{x} escenario: %{y:.1f} mmol/kg<extra></extra>",
         )
     )
-    fig.update_layout(barmode="group", yaxis_title="mmol/kg", bargap=0.25)
+    fig.update_layout(barmode="group", yaxis_title="mmol/kg", bargap=0.3, bargroupgap=0.08)
     _layout(fig, height=300)
+    fig.update_traces(marker_line_width=0, selector={"type": "bar"})
     fig.update_layout(legend={"orientation": "h", "y": 1.12, "x": 1, "xanchor": "right"})
     return fig
 
@@ -103,17 +104,22 @@ def sensitivity_figure(rows: Sequence[Mapping[str, Any]]) -> go.Figure:
             marker_color=[TEAL if d >= 0 else CORAL for d in deltas],
             text=[f"{d:+.1f}" for d in deltas],
             textposition="outside",
+            cliponaxis=False,
             hovertemplate="%{y}: %{x:+.1f} mmol/kg del mínimo al máximo<extra></extra>",
         )
     )
     fig.add_vline(x=0, line={"color": MUTED, "width": 1})
+    # Margen a cada lado para que la cifra de la barra más larga no se corte.
+    low, high = min([0.0, *deltas]), max([0.0, *deltas])
+    pad = 0.18 * max(high - low, 1.0)
+    fig.update_xaxes(range=[low - (pad if low < 0 else 0.05 * pad), high + pad])
     fig.update_layout(xaxis_title="Cambio del total de AGCC (mmol/kg), del mínimo al máximo")
     return _layout(fig, height=60 + 34 * max(1, len(shown)))
 
 
 def twin_graph_figure(view: Any, *, changed_types: Collection[str], focus: str | None) -> go.Figure:
     """Grafo del escenario con los nodos cuyas entradas cambiaron resaltados en coral."""
-    fig = graph_figure(view, height=560)
+    fig = graph_figure(view, height=600, label_chars=11)
     ring = [n for n in view.nodes if n["node_type"] in changed_types]
     if ring:
         fig.add_trace(

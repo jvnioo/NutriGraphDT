@@ -58,7 +58,7 @@ def test_entry_point_opens_on_the_twin_without_d1_download() -> None:
 
     assert not at.exception, [str(e.value) for e in at.exception]
     assert layout.SYNTHETIC_LABEL in _text(at)
-    assert "**Entradas del escenario**" in _text(at)
+    assert "Entradas del escenario" in _text(at)
 
 
 def test_entry_point_only_builds_the_navigation() -> None:
@@ -69,8 +69,8 @@ def test_entry_point_only_builds_the_navigation() -> None:
 
 
 def test_navigation_has_the_planned_pages() -> None:
-    assert [spec.url_path for spec in web_app.PAGES] == ["gemelo", "modelo"]
-    assert [spec.default for spec in web_app.PAGES] == [True, False]
+    assert [spec.url_path for spec in web_app.PAGES] == ["gemelo", "modelo", "guia"]
+    assert [spec.default for spec in web_app.PAGES] == [True, False, False]
 
 
 @pytest.mark.parametrize("url_path", [spec.url_path for spec in web_app.PAGES])

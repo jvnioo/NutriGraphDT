@@ -14,9 +14,11 @@ from typing import Final
 import streamlit as st
 
 from nutrigraphdt.demo import layout, ui
-from nutrigraphdt.demo.pages import model, twin
+from nutrigraphdt.demo.pages import guide, model, twin
 
-LOGO: Final[Path] = Path(ui.__file__).parent / "assets" / "logo.svg"
+ASSETS: Final[Path] = Path(ui.__file__).parent / "assets"
+LOGO: Final[Path] = ASSETS / "logo.svg"
+LOGO_MARK: Final[Path] = ASSETS / "logo-mark.svg"
 
 
 @dataclass(frozen=True)
@@ -25,15 +27,18 @@ class PageSpec:
     url_path: str
     render: Callable[[], None]
     default: bool = False
+    icon: str | None = None
 
 
 PAGES: Final[tuple[PageSpec, ...]] = (
-    PageSpec("Gemelo", "gemelo", twin.render, default=True),
-    PageSpec("Modelo y datos", "modelo", model.render),
+    PageSpec("Gemelo", "gemelo", twin.render, default=True, icon=":material/hub:"),
+    PageSpec("Modelo y datos", "modelo", model.render, icon=":material/query_stats:"),
+    PageSpec("Guía de uso", "guia", guide.render, icon=":material/menu_book:"),
 )
 """Páginas de la plataforma (#412). Las páginas anteriores (Escenario, Resultados, Grafo,
 Explicación, Sintético frente a D1 y Simulador A81) quedan en `nutrigraphdt.demo.pages` con sus
-pruebas, fuera del menú: la página Gemelo reúne su flujo en una sola vista."""
+pruebas, fuera del menú: la página Gemelo reúne su flujo en una sola vista. La Guía de uso explica
+la plataforma y ofrece el manual de usuario."""
 
 
 def framed(render: Callable[[], None]) -> Callable[[], None]:
@@ -50,14 +55,29 @@ def framed(render: Callable[[], None]) -> Callable[[], None]:
 
 def main() -> None:
     """Configura la app, dibuja la barra lateral y ejecuta la página elegida."""
-    st.set_page_config(page_title="NutriGraphDT", page_icon="🧬", layout="wide")
-    st.logo(str(LOGO), size="large")
+    st.set_page_config(
+        page_title="NutriGraphDT · Gemelo digital nutricional",
+        page_icon=str(LOGO_MARK),
+        layout="wide",
+        initial_sidebar_state="auto",
+        menu_items={
+            "Get help": layout.REPOSITORY_URL,
+            "Report a bug": f"{layout.REPOSITORY_URL}/issues",
+            "About": "**NutriGraphDT**: gemelo digital nutricional basado en grafos. Prototipo "
+            "académico del proyecto Microbioma Digital (PIA 302, UTEM). Datos sintéticos.",
+        },
+    )
+    st.logo(str(LOGO), size="large", icon_image=str(LOGO_MARK))
     ui.inject_css()
     layout.sidebar()
     navigation = st.navigation(
         [
             st.Page(
-                framed(spec.render), title=spec.title, url_path=spec.url_path, default=spec.default
+                framed(spec.render),
+                title=spec.title,
+                url_path=spec.url_path,
+                default=spec.default,
+                icon=spec.icon,
             )
             for spec in PAGES
         ]

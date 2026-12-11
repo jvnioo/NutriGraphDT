@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import streamlit as st
 
 from nutrigraphdt.data.synthetic.response import (
@@ -20,6 +22,17 @@ RUN_NOTE = (
 )
 
 
+_SUPERSCRIPT = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def _number(value: float) -> str:
+    """Cifra legible: las dosis en UFC/kg se escriben como «2 × 10⁹» y no como «2e+09»."""
+    if value and abs(value) >= 1e5:
+        exponent = math.floor(math.log10(abs(value)))
+        return f"{value / 10**exponent:g} × 10{str(exponent).translate(_SUPERSCRIPT)}"
+    return f"{value:g}"
+
+
 def _rule_rows() -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
     for spec in RESPONSE_INPUTS:
@@ -27,7 +40,7 @@ def _rule_rows() -> list[dict[str, object]]:
         rows.append(
             {
                 "entrada": spec.label,
-                "rango de entrenamiento": f"{spec.low:g} a {spec.high:g} "
+                "rango de entrenamiento": f"{_number(spec.low)} a {_number(spec.high)} "
                 f"{twin.UNIT_LABELS.get(spec.unit, spec.unit)}",
                 "efecto en el total": f"{effect.log_total:+.2f}" if effect else "ninguno",
                 "efecto en propionato": f"{effect.propionate:+.2f}" if effect else "ninguno",
@@ -35,6 +48,16 @@ def _rule_rows() -> list[dict[str, object]]:
             }
         )
     return rows
+
+
+def _format(value: object) -> object:
+    """Cifra con tres decimales; «—» donde la métrica no aplica (por ejemplo, R² de ln T por
+    fracción)."""
+    if value is None:
+        return "—"
+    if isinstance(value, float):
+        return f"{value:.3f}"
+    return value
 
 
 def render() -> None:
@@ -67,8 +90,9 @@ def render() -> None:
         r for r in results.metric_rows(run_dir) if r["clave"] in ("fraction_r2", "log_total_r2")
     ]
     st.dataframe(
-        [{k: v for k, v in r.items() if k not in ("clave", "fuente")} for r in rows],
+        [{k: _format(v) for k, v in r.items() if k not in ("clave", "fuente")} for r in rows],
         hide_index=True,
+        width="stretch",
     )
     st.caption(
         "R² en los animales de test, que el modelo no vio al entrenar: 1 es perfecto, 0 es "
@@ -83,7 +107,7 @@ def render() -> None:
         f"escala logarítmica según su coeficiente (por unidad de rango, de −1 a 1), más un ruido "
         f"de desviación {NOISE_SD:g}."
     )
-    st.dataframe(_rule_rows(), hide_index=True)
+    st.dataframe(_rule_rows(), hide_index=True, width="stretch")
     st.caption(
         "Los coeficientes no son valores científicos: son una convención para demostrar la "
         "plataforma. Grasa, calcio y fósforo varían sin efecto, para comprobar que el modelo "

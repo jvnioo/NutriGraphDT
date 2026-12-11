@@ -1,10 +1,38 @@
-# Tema de la demo (scripts/demo_app.py). Colores de la identidad del proyecto.
+# Tema de la Web App (scripts/demo_app.py). Colores de la identidad del proyecto
+# (nutrigraphdt.demo.ui). Las fuentes (Source Sans y Source Serif) vienen con Streamlit: la app
+# se ve igual en cualquier sistema y funciona sin red.
 [theme]
 base = "light"
 primaryColor = "#0E9987"
 backgroundColor = "#F6F4EE"
-secondaryBackgroundColor = "#EAEFEC"
+secondaryBackgroundColor = "#EDF1EE"
 textColor = "#14232E"
+linkColor = "#087F9E"
+borderColor = "#DDE3DF"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "8px"
+font = "sans-serif"
+headingFont = "serif"
+headingFontWeights = [400, 600, 600, 600, 600, 600]
+metricValueFontSize = "2rem"
+metricValueFontWeight = 600
+dataframeHeaderBackgroundColor = "#EDF1EE"
+chartCategoricalColors = ["#0E9987", "#0767A0", "#D9973B", "#032E54", "#C8553D", "#8FA15B"]
+showSidebarBorder = false
+
+[theme.sidebar]
+backgroundColor = "#032E54"
+secondaryBackgroundColor = "#0B3D66"
+textColor = "#E8F1F2"
+primaryColor = "#7FD3CF"
+borderColor = "#24527A"
+linkColor = "#7FD3CF"
+
+[client]
+# Producción: sin el botón «Deploy» ni las opciones de desarrollo en el menú.
+toolbarMode = "viewer"
+showErrorDetails = "none"
 
 [server]
 headless = true
