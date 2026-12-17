@@ -1,5 +1,6 @@
 # NutriGraphDT
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://nutrigraphdt-ggfqsfttkb5bdxfmxrp2g5.streamlit.app/)
 [![GitDiagram](https://img.shields.io/badge/GitDiagram-architecture-blue)](https://gitdiagram.com/jvnioo/NutriGraphDT)
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/jvnioo/NutriGraphDT)
 
@@ -12,6 +13,16 @@ NutriGraphDT is the software and research framework developed within the academi
 > constraints, scenario simulation with uncertainty, explainability, a versioned API, and an
 > experimental Streamlit web app. The platform and the delivery run on **synthetic data**; see
 > [Data scope](#data-scope).
+
+## Live web app
+
+**<https://nutrigraphdt-ggfqsfttkb5bdxfmxrp2g5.streamlit.app/>**: public, no installation or account needed. It runs
+on synthetic data and is redeployed from `main` on every push.
+
+- How to use it: [user manual](docs/manual/manual-de-usuario.pdf) (in Spanish).
+- If nobody has opened it for a few days it goes to sleep: press "Yes, get this app back up!" and
+  wait about a minute.
+- How it is deployed: [`docs/demo.md`](docs/demo.md#publicar-en-streamlit-community-cloud).
 
 ## Quick start
 
